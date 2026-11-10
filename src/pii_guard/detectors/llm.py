@@ -33,17 +33,15 @@ SCORE_APPROX = 0.6  # review band: masked by default, shown in --review ask
 MAX_ITEMS = 200
 DEFAULT_PARALLEL = 2
 
+# Measured on gemma4:e2b: a longer definition with examples of indirect identifiers
+# raised them from 0/2 to only 1/8 but lowered names and dates from 96% to 93% recall,
+# so the prompt stays short.
 SYSTEM_PROMPT = """You are a privacy filter. Find every piece of personal data in the text \
 between <data> and </data>: names of people (in any language, any grammatical case), \
 nicknames, home or street addresses, phone numbers, e-mails, personal ID / passport / \
 tax / insurance numbers, bank details, dates of birth, usernames, IP addresses, \
-passwords, API keys, and indirect identifiers.
-An indirect identifier describes ONE specific person without naming them, usually a unique \
-role or a tiny group tied to a concrete place or organization: "the only vet in the village \
-of Oakridge", "the new head of HR at Lumen Labs", "my neighbour from flat 7", "the youngest \
-judge at the Westbury court". Quote the whole description (type OTHER). Generic or plural \
-roles are NOT identifiers: "a doctor", "nurses at the hospital", "one of our clients", \
-"a customer from Paris".
+passwords, API keys, and indirect identifiers that single out a person \
+(e.g. "the only female surgeon in clinic X").
 Rules:
 - Copy each item EXACTLY as it appears in the text, character for character.
 - certainty = "certain" when it clearly is personal data, "uncertain" when it might be.
