@@ -1,0 +1,8 @@
+2026-11-10 12:00:01 ERROR user=jdoe ip=8.8.4.4 login failed for anna.beispiel@example.de
+Traceback: File "/home/jdoe/app/db.py", line 12
+DATABASE_URL=postgres://app:Sup3rS3cret@db.internal/app
+Клиент Пётр Тестов, тел. +7 912 345-67-89, ИНН 7701234560, СНИЛС 112-233-445 95
+Hans Muster, IBAN DE89 3704 0044 0532 0130 00, Tel. +49 30 901820, Server 10.1.2.3
+Authorization: Bearer abcdefghijklmnop1234567890
+Встречу перенесли: Мария Иванова из бухгалтерии просила позвонить ей после обеда.
+Le dossier de Jeanne Exemple, née le 3 mai 1990, habite 12 rue Imaginaire, Lyon.

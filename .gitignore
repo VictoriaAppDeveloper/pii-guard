@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+dist/
+.cache/
+
+# Vaults map placeholders back to real personal data: never commit them.
+.pii-vault.json
+*.vault.json
+
+# Local term lists may contain real names.
+allowlist.txt
+denylist.txt
+
+.env
+.env.*
+!.env.example

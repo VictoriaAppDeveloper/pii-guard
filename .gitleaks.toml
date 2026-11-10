@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Fabricated secrets in tests and examples exist to exercise the detectors"
+paths = [
+  '''^tests/''',
+  '''^examples/''',
+]

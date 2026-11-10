@@ -1,0 +1,111 @@
+"""Regex pattern table: structured identifiers, secrets and identifying paths."""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Callable
+from dataclasses import dataclass
+
+from pii_guard.detectors import validators as v
+from pii_guard.types import Label
+
+CERTAIN = 0.98
+STRONG = 0.9
+LIKELY = 0.8
+DOUBTFUL = 0.5
+
+
+@dataclass(frozen=True, slots=True)
+class Pattern:
+    """A regex rule.
+
+    `group` selects the part to mask (0 = whole match). When `validator` fails the
+    match is dropped. `context` keywords found just before the match raise the score
+    to `context_score` (e.g. a bare 10-digit number right after "ИНН").
+    """
+
+    name: str
+    regex: re.Pattern[str]
+    label: Label
+    score: float
+    group: int = 0
+    validator: Callable[[str], bool] | None = None
+    context: tuple[str, ...] = ()
+    context_score: float = 0.0
+
+
+def _re(pattern: str, flags: int = 0) -> re.Pattern[str]:
+    return re.compile(pattern, flags)
+
+
+PATTERNS: tuple[Pattern, ...] = (
+    Pattern("email", _re(r"(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[^\W\d_]{2,}"), Label.EMAIL, CERTAIN),
+    Pattern("card", _re(r"(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)"), Label.FINANCIAL, 0.95, validator=v.luhn),
+    Pattern("iban", _re(r"\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]){11,30}\b"), Label.FINANCIAL, CERTAIN, validator=v.iban),
+    Pattern(
+        "ru_inn",
+        _re(r"(?<!\d)(?:\d{10}|\d{12})(?!\d)"),
+        Label.GOV_ID,
+        DOUBTFUL,
+        validator=v.ru_inn,
+        context=("инн", "inn", "taxpayer"),
+        context_score=0.95,
+    ),
+    Pattern("ru_snils", _re(r"(?<!\d)\d{3}-\d{3}-\d{3}[ -]\d{2}(?!\d)"), Label.GOV_ID, 0.95, validator=v.ru_snils),
+    Pattern(
+        "ru_snils_plain",
+        _re(r"(?<!\d)\d{11}(?!\d)"),
+        Label.GOV_ID,
+        DOUBTFUL * 0.8,
+        validator=v.ru_snils,
+        context=("снилс", "snils"),
+        context_score=0.95,
+    ),
+    Pattern(
+        "passport",
+        _re(r"(?<![\w])[A-Z]{0,2}\d{2} ?\d{2} ?\d{5,6}(?!\w)"),
+        Label.GOV_ID,
+        0.0,
+        context=("паспорт", "passport", "pass no", "reisepass", "passeport"),
+        context_score=STRONG,
+    ),
+    Pattern("ipv4", _re(r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])"), Label.IP, LIKELY, validator=v.public_ip),
+    Pattern(
+        "ipv4_private", _re(r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])"), Label.IP, DOUBTFUL, validator=v.ip_address
+    ),
+    Pattern(
+        "ipv6",
+        _re(r"(?<![\w:])(?:[0-9a-fA-F]{1,4}:){2,7}[0-9a-fA-F]{1,4}(?![\w:])"),
+        Label.IP,
+        LIKELY,
+        validator=v.ip_address,
+    ),
+    # Secrets and credentials.
+    Pattern(
+        "private_key",
+        _re(r"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]+?-----END [A-Z ]*PRIVATE KEY-----"),
+        Label.SECRET,
+        1.0,
+    ),
+    Pattern("aws_key", _re(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b"), Label.SECRET, CERTAIN),
+    Pattern("github_token", _re(r"\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_\w{40,})\b"), Label.SECRET, CERTAIN),
+    Pattern("slack_token", _re(r"\bxox[abprs]-[A-Za-z0-9-]{10,}\b"), Label.SECRET, CERTAIN),
+    Pattern("llm_key", _re(r"\bsk-(?:ant-|proj-)?[A-Za-z0-9_-]{20,}\b"), Label.SECRET, CERTAIN),
+    Pattern("stripe_key", _re(r"\b[rsp]k_(?:live|test)_[A-Za-z0-9]{16,}\b"), Label.SECRET, CERTAIN),
+    Pattern("jwt", _re(r"\beyJ[\w-]{8,}\.eyJ[\w-]{8,}\.[\w-]{8,}\b"), Label.SECRET, 0.95),
+    Pattern("bearer", _re(r"(?i)\bbearer\s+([A-Za-z0-9._~+/-]{16,}=*)"), Label.SECRET, STRONG, group=1),
+    Pattern(
+        "assignment",
+        _re(
+            r"(?i)(?:password|passwd|pwd|secret|api[_-]?key|access[_-]?token|auth[_-]?token|"
+            r"client[_-]?secret|пароль|passwort|mot de passe)[\"']?\s*[:=]\s*[\"']?([^\s\"',;]{6,})"
+        ),
+        Label.SECRET,
+        0.85,
+        group=1,
+    ),
+    Pattern("url_credentials", _re(r"://([^\s/:@]+:[^\s/@]+)@"), Label.SECRET, 0.95, group=1),
+    # Paths that reveal an OS user name.
+    Pattern("home_path", _re(r"/(?:home|Users)/([\w.-]+)"), Label.USERNAME, 0.75, group=1),
+    Pattern("win_home_path", _re(r"(?i)[A-Z]:\\Users\\([^\\\s]+)"), Label.USERNAME, 0.75, group=1),
+)
