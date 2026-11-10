@@ -18,6 +18,7 @@ import httpx
 
 from pii_guard.detectors.base import DetectorError
 from pii_guard.detectors.chunking import chunks, locate, shift
+from pii_guard.detectors.matching import expand_to_words, locate_approx
 from pii_guard.types import Label, Span
 
 log = logging.getLogger("pii_guard.llm")
@@ -27,6 +28,7 @@ CHUNK_OVERLAP = 200
 CONTEXT_TOKENS = 8192
 SCORE_CERTAIN = 0.85
 SCORE_UNCERTAIN = 0.5
+SCORE_APPROX = 0.6  # review band: masked by default, shown in --review ask
 MAX_ITEMS = 200
 DEFAULT_PARALLEL = 2
 
@@ -158,6 +160,7 @@ class LlmDetector:
 
     def _parse(self, chunk: str, items: list[dict[str, Any]]) -> list[Span]:
         spans: list[Span] = []
+        unlocated = 0
         for item in items:
             fragment = str(item.get("text", ""))
             try:
@@ -166,6 +169,18 @@ class LlmDetector:
                 label = Label.OTHER
             score = SCORE_CERTAIN if item.get("certainty") == "certain" else SCORE_UNCERTAIN
             reason = str(item.get("reason", ""))[:200]
-            for start, end in locate(chunk, fragment):
-                spans.append(Span(start, end, label, score, self.name, reason))
+            exact = [expand_to_words(chunk, s, e) for s, e in locate(chunk, fragment)]
+            if exact:
+                spans.extend(Span(s, e, label, score, self.name, reason) for s, e in exact)
+                continue
+            # Not verbatim (transliterated, reformatted): real PII is likely there, but the
+            # match is a guess, so it goes to review instead of being masked silently.
+            approx = locate_approx(chunk, fragment)
+            if approx:
+                why = f"approximate match for the model's quote; {reason}".rstrip("; ")
+                spans.extend(Span(s, e, label, min(score, SCORE_APPROX), self.name, why) for s, e in approx)
+            else:
+                unlocated += 1
+        if unlocated:
+            log.info("llm items not found in text", extra={"model": self._model, "count": unlocated})
         return spans

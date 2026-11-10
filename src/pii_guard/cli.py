@@ -79,6 +79,14 @@ def cmd_mask(args: argparse.Namespace, pipeline: Pipeline) -> int:
     return 0
 
 
+def cmd_eval(args: argparse.Namespace, pipeline: Pipeline) -> int:
+    from pii_guard.evaluation import evaluate, load_cases, render
+
+    report = evaluate(pipeline, load_cases(Path(args.cases)))
+    sys.stdout.write(render(report))
+    return 0
+
+
 def cmd_unmask(args: argparse.Namespace) -> int:
     vault = Vault.load(Path(args.vault))
     text = sys.stdin.read() if args.source == "-" else Path(args.source).read_text(encoding="utf-8")
@@ -125,6 +133,9 @@ def build_parser() -> argparse.ArgumentParser:
     unmask.add_argument("-o", "--output")
     unmask.add_argument("--vault", default=str(DEFAULT_VAULT))
 
+    evaluate = sub.add_parser("eval", help="measure leaks and over-masking on labelled cases")
+    evaluate.add_argument("cases", nargs="?", default="examples/eval/cases.jsonl", help="JSON Lines case file")
+
     serve = sub.add_parser("serve", help="run the masking proxy for Anthropic/OpenAI APIs")
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8787)
@@ -143,7 +154,9 @@ def main(argv: list[str] | None = None) -> int:
         if getattr(args, "review", None) == "ask":
             settings = replace(settings, llm_reasons=True)  # a human will read the reasons
         pipeline = Pipeline(settings)
+        if args.command == "eval":
+            return cmd_eval(args, pipeline)
         return cmd_scan(args, pipeline) if args.command == "scan" else cmd_mask(args, pipeline)
-    except (ConfigError, UnsupportedFileError, FileNotFoundError) as exc:
+    except (ConfigError, UnsupportedFileError, FileNotFoundError, ValueError) as exc:
         print(f"pii-guard: error: {exc}", file=sys.stderr)
         return 2
