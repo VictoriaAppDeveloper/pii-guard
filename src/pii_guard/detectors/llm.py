@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import logging
 import time
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
@@ -106,6 +107,8 @@ class LlmDetector:
         self.redacted_input = redact
         self._prompt = SYSTEM_PROMPT + (REDACT_RULE if redact else "") + (REASON_RULE if reasons else "")
         self._keep_alive = keep_alive
+        # Debug hook for evaluation on fabricated data; production logs only count these.
+        self.on_unlocated: Callable[[str], None] | None = None
 
     def close(self) -> None:
         self._pool.shutdown(wait=False, cancel_futures=True)
@@ -170,17 +173,22 @@ class LlmDetector:
             score = SCORE_CERTAIN if item.get("certainty") == "certain" else SCORE_UNCERTAIN
             reason = str(item.get("reason", ""))[:200]
             exact = [expand_to_words(chunk, s, e) for s, e in locate(chunk, fragment)]
-            if exact:
-                spans.extend(Span(s, e, label, score, self.name, reason) for s, e in exact)
+            spans.extend(Span(s, e, label, score, self.name, reason) for s, e in exact)
+            if exact and len(fragment.split()) < 2:
                 continue
-            # Not verbatim (transliterated, reformatted): real PII is likely there, but the
-            # match is a guess, so it goes to review instead of being masked silently.
-            approx = locate_approx(chunk, fragment)
+            # Not verbatim (transliterated, reformatted, another grammatical case of a
+            # multi-word name quoted once): real PII is likely there, but the match is a
+            # guess, so it goes to review instead of being masked silently.
+            approx = [
+                (s, e) for s, e in locate_approx(chunk, fragment) if not any(s < xe and xs < e for xs, xe in exact)
+            ]
             if approx:
                 why = f"approximate match for the model's quote; {reason}".rstrip("; ")
                 spans.extend(Span(s, e, label, min(score, SCORE_APPROX), self.name, why) for s, e in approx)
-            else:
+            elif not exact:
                 unlocated += 1
+                if self.on_unlocated is not None:
+                    self.on_unlocated(fragment)
         if unlocated:
             log.info("llm items not found in text", extra={"model": self._model, "count": unlocated})
         return spans

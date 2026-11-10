@@ -16,6 +16,8 @@ TOKEN_RE = re.compile(r"\w+")
 TOKEN_RATIO = 0.85  # per-token similarity after folding both sides to Latin ASCII
 MIN_ANCHOR_LENGTH = 4  # at least one token this long, so "de"/"van" alone never match
 MAX_GAP = 3  # characters allowed between consecutive tokens (", " or " - ")
+MAX_ENDING = 3  # letters after the common stem (Ивановa → Ивановой, Jan → Janem)
+MIN_STEM = 3
 MIN_DIGITS = 6
 MAX_LETTERS_IN_NUMBER = 2
 
@@ -51,7 +53,18 @@ def expand_to_words(text: str, start: int, end: int) -> tuple[int, int]:
     return start, end
 
 
-def _similar(a: str, b: str) -> bool:
+def _same_stem(a: str, b: str) -> bool:
+    """Differs only by an inflected ending: models often quote names in nominative case."""
+    shorter = min(len(a), len(b))
+    common = 0
+    while common < shorter and a[common] == b[common]:
+        common += 1
+    return common >= MIN_STEM and len(a) - common <= MAX_ENDING and len(b) - common <= MAX_ENDING
+
+
+def _similar(a: str, b: str, inflect: bool) -> bool:
+    if inflect and _same_stem(a, b):
+        return True
     if len(a) < MIN_ANCHOR_LENGTH or len(b) < MIN_ANCHOR_LENGTH:
         return a == b
     return SequenceMatcher(None, a, b).ratio() >= TOKEN_RATIO
@@ -66,7 +79,10 @@ def _locate_tokens(text: str, fragment: str) -> list[tuple[int, int]]:
     for i in range(len(tokens) - len(wanted) + 1):
         window = tokens[i : i + len(wanted)]
         gaps_ok = all(window[k + 1][0] - window[k][1] <= MAX_GAP for k in range(len(window) - 1))
-        if gaps_ok and all(_similar(w, t[2]) for w, t in zip(wanted, window, strict=True)):
+        # Endings may differ only in multi-word quotes ("Ольга Петровна"), where every
+        # word has to agree; a lone word must match on similarity alone.
+        inflect = len(wanted) > 1
+        if gaps_ok and all(_similar(w, t[2], inflect) for w, t in zip(wanted, window, strict=True)):
             found.append((window[0][0], window[-1][1]))
     return found
 

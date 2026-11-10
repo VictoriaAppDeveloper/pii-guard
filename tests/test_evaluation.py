@@ -44,3 +44,15 @@ def test_rejects_fragment_missing_from_text(tmp_path: Path) -> None:
     path = write(tmp_path, {"id": "bad", "text": "hello", "pii": [{"label": "PERSON", "text": "Nobody"}]})
     with pytest.raises(CaseFileError):
         load_cases(path)
+
+
+def test_reports_unlocated_quotes(tmp_path: Path) -> None:
+    from pii_guard.config import Settings
+    from pii_guard.engine.lists import TermLists
+    from tests.test_pipeline import llm
+
+    path = write(tmp_path, {"id": "c1", "text": "hello world", "pii": [], "keep": []})
+    detector = llm([{"text": "Ghost Person", "type": "PERSON", "certainty": "certain"}])
+    report = evaluate(Pipeline(Settings(cache_size=0), [detector], TermLists()), load_cases(path))
+    assert report.unlocated == [("c1", "Ghost Person")]
+    assert "NOT FOUND" in render(report)

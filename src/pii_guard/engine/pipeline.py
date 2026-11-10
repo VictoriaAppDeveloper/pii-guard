@@ -44,6 +44,10 @@ class Pipeline:
         self._lists = lists or TermLists.load(settings.allowlist_path, settings.denylist_path)
         self._cache: LruTtlCache[Analysis] = LruTtlCache(settings.cache_size, settings.cache_ttl_s)
 
+    @property
+    def detectors(self) -> list[Detector]:
+        return list(self._detectors)
+
     def analyze(self, text: str) -> Analysis:
         if not text.strip():
             return Analysis([])

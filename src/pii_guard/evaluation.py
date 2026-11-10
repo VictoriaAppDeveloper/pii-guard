@@ -17,6 +17,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from pii_guard.detectors.llm import LlmDetector
 from pii_guard.engine.pipeline import Pipeline
 from pii_guard.service import mask_all, resolve
 from pii_guard.types import Decision
@@ -42,6 +43,7 @@ class Report:
     total: Counter[str] = field(default_factory=Counter)
     leaks: list[tuple[str, str, str]] = field(default_factory=list)  # case, label, text
     overmasked: list[tuple[str, str]] = field(default_factory=list)  # case, text
+    unlocated: list[tuple[str, str]] = field(default_factory=list)  # case, model quote not in text
     keep_total: int = 0
 
     @property
@@ -86,7 +88,12 @@ def _touched(start: int, end: int, masked: set[int]) -> bool:
 def evaluate(pipeline: Pipeline, cases: list[Case]) -> Report:
     """Runs the default (fail-closed) policy: review findings count as masked."""
     report = Report()
+    current = [""]
+    for detector in pipeline.detectors:
+        if isinstance(detector, LlmDetector):
+            detector.on_unlocated = lambda quote: report.unlocated.append((current[0], quote))
     for case in cases:
+        current[0] = case.id
         started = time.monotonic()
         findings = resolve(pipeline.analyze(case.text).findings, case.text, mask_all)
         report.seconds += time.monotonic() - started
@@ -127,4 +134,7 @@ def render(report: Report) -> str:
     if report.overmasked:
         lines.append("\nOVER-MASKED (should stay readable):")
         lines.extend(f"  {cid:<18} {text!r}" for cid, text in report.overmasked)
+    if report.unlocated:
+        lines.append("\nMODEL QUOTES NOT FOUND IN TEXT (dropped as hallucinations):")
+        lines.extend(f"  {cid:<18} {quote!r}" for cid, quote in report.unlocated)
     return "\n".join(lines) + "\n"

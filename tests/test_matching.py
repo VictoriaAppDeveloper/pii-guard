@@ -79,3 +79,28 @@ def test_pipeline_expands_partial_word() -> None:
     detector = llm([{"text": "Петров", "type": "PERSON", "certainty": "certain"}])
     findings = Pipeline(Settings(cache_size=0), [detector], TermLists()).analyze(text).findings
     assert [f.text for f in findings] == ["Петрова"]
+
+
+@pytest.mark.parametrize(
+    ("text", "fragment", "expected"),
+    [
+        ("напиши маме Ольге Петровне, что", "Ольга Петровна", ["Ольге Петровне"]),
+        ("z Janem Kowalskim pod", "Jan Kowalski", ["Janem Kowalskim"]),
+        ("Я передал Марии Ивановой документы", "Мария Иванова", ["Марии Ивановой"]),
+        ("прошу Оксані Шевчук", "Оксана Шевчук", ["Оксані Шевчук"]),
+        ("Звонила Марина Петрова", "Мария Иванова", []),  # different people
+        ("Звонила Мария", "Марина", []),  # single words get no ending tolerance
+    ],
+)
+def test_inflected_names(text: str, fragment: str, expected: list[str]) -> None:
+    assert spans(text, fragment) == expected
+
+
+def test_other_case_of_exactly_quoted_name_goes_to_review() -> None:
+    text = "Звонила Мария Иванова. Я передал Марии Ивановой документы."
+    detector = llm([{"text": "Мария Иванова", "type": "PERSON", "certainty": "certain"}])
+    findings = Pipeline(Settings(cache_size=0), [detector], TermLists()).analyze(text).findings
+    assert [(f.text, f.decision) for f in findings] == [
+        ("Мария Иванова", Decision.MASK),
+        ("Марии Ивановой", Decision.REVIEW),
+    ]
