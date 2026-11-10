@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -14,6 +15,7 @@ DEFAULT_OLLAMA_MODEL = "qwen3.5:4b"
 DEFAULT_NER_MODEL = "fastino/gliner2-privacy-filter-PII-multi"
 DEFAULT_LLM_TIMEOUT_S = 120.0
 DEFAULT_LLM_PARALLEL = 2
+KEEP_ALIVE_RE = re.compile(r"^(-1|\d+(ms|s|m|h)?)$")
 DEFAULT_CACHE_SIZE = 2048
 DEFAULT_CACHE_TTL_S = 3600.0
 DEFAULT_PROXY_CONCURRENCY = 2
@@ -50,6 +52,14 @@ def _float(name: str, default: float, lo: float, hi: float) -> float:
     return value
 
 
+def _keep_alive() -> str:
+    """Ollama duration ("30m", "1h", "-1" = forever); empty keeps the server default."""
+    raw = _env("OLLAMA_KEEP_ALIVE", "")
+    if raw and not KEEP_ALIVE_RE.match(raw):
+        raise ConfigError(f"{ENV_PREFIX}OLLAMA_KEEP_ALIVE: expected e.g. 30m, 1h or -1, got {raw!r}")
+    return raw
+
+
 def _path(name: str) -> Path | None:
     raw = _env(name, "")
     return Path(raw).expanduser() if raw else None
@@ -70,6 +80,7 @@ class Settings:
     llm_timeout_s: float = DEFAULT_LLM_TIMEOUT_S
     llm_parallel: int = DEFAULT_LLM_PARALLEL
     llm_reasons: bool = False
+    ollama_keep_alive: str = ""
     allowlist_path: Path | None = None
     denylist_path: Path | None = None
     cache_size: int = DEFAULT_CACHE_SIZE
@@ -99,6 +110,7 @@ class Settings:
             llm_timeout_s=_float("LLM_TIMEOUT_S", DEFAULT_LLM_TIMEOUT_S, 1.0, 3600.0),
             llm_parallel=int(_float("LLM_PARALLEL", DEFAULT_LLM_PARALLEL, 1, 16)),
             llm_reasons=_bool("LLM_REASONS", False),
+            ollama_keep_alive=_keep_alive(),
             allowlist_path=_path("ALLOWLIST"),
             denylist_path=_path("DENYLIST"),
             cache_size=int(_float("CACHE_SIZE", DEFAULT_CACHE_SIZE, 0, 1_000_000)),

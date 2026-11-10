@@ -12,7 +12,11 @@ class DetectorError(RuntimeError):
 
 
 class Detector(Protocol):
-    """Finds PII spans in text. Implementations must be safe to call from worker threads."""
+    """Finds PII spans in text. Implementations must be safe to call from worker threads.
+
+    A detector may set `redacted_input = True` to receive the text with already-certain
+    findings replaced by `[LABEL]` tags; its spans are mapped back by the pipeline.
+    """
 
     name: str
 

@@ -12,6 +12,7 @@ from pii_guard.detectors.regex import RegexDetector
 from pii_guard.engine.cache import LruTtlCache
 from pii_guard.engine.lists import TermLists
 from pii_guard.engine.merge import merge, propagate
+from pii_guard.engine.redact import RedactedView, redact
 from pii_guard.types import Decision, Finding, Span
 
 log = logging.getLogger("pii_guard.pipeline")
@@ -63,9 +64,17 @@ class Pipeline:
     def _detect(self, text: str) -> tuple[list[Span], list[str]]:
         spans = self._lists.deny_spans(text)
         degraded: list[str] = []
-        for detector in self._detectors:
+        # Detectors that read a redacted view run last, after the others have found
+        # what they can prove (see engine/redact.py).
+        ordered = sorted(self._detectors, key=lambda d: getattr(d, "redacted_input", False))
+        view: RedactedView | None = None
+        for detector in ordered:
             try:
-                spans.extend(detector.detect(text))
+                if getattr(detector, "redacted_input", False):
+                    view = view or redact(text, spans, self._settings.mask_threshold)
+                    spans.extend(view.map_spans(detector.detect(view.text)))
+                else:
+                    spans.extend(detector.detect(text))
             except DetectorError as exc:
                 if detector.name == "llm" and not self._settings.llm_required:
                     log.warning("detector skipped", extra={"detector": detector.name, "error": str(exc)})
@@ -100,6 +109,7 @@ def build_detectors(settings: Settings) -> list[Detector]:
                 settings.llm_timeout_s,
                 parallel=settings.llm_parallel,
                 reasons=settings.llm_reasons,
+                keep_alive=settings.ollama_keep_alive,
             )
         )
     return detectors
