@@ -10,6 +10,7 @@ from pathlib import Path
 
 from pii_guard import logs
 from pii_guard.config import ConfigError, Settings
+from pii_guard.detectors.base import DetectorError
 from pii_guard.documents.extract import Document, UnsupportedFileError, load
 from pii_guard.engine.pipeline import Pipeline
 from pii_guard.service import REVIEWED, Reviewer, mask_all, mask_document
@@ -20,6 +21,7 @@ from pii_guard.vault import Vault
 DEFAULT_VAULT = Path(os.environ.get("XDG_STATE_HOME", "~/.local/state")).expanduser() / "pii-guard" / "vault.json"
 VAULT_DIR_MODE = 0o700
 PREVIEW_CHARS = 2
+EXIT_DETECTOR = 3
 
 
 def _read(source: str) -> Document:
@@ -179,3 +181,7 @@ def main(argv: list[str] | None = None) -> int:
     except (ConfigError, UnsupportedFileError, FileNotFoundError, ValueError) as exc:
         print(f"pii-guard: error: {exc}", file=sys.stderr)
         return 2
+    except DetectorError as exc:
+        # Nothing was written: masking without a required detector would be unsafe.
+        print(f"pii-guard: detector failed, nothing was masked: {exc}", file=sys.stderr)
+        return EXIT_DETECTOR

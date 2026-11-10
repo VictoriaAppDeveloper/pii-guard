@@ -7,6 +7,7 @@ import pytest
 
 from pii_guard.cli import main
 from pii_guard.config import Settings
+from pii_guard.detectors.base import DetectorError
 from pii_guard.detectors.llm import LlmDetector, parse_items
 from pii_guard.engine.lists import TermLists
 from pii_guard.engine.pipeline import Pipeline
@@ -77,3 +78,21 @@ def test_unstructured_mode_omits_format_and_asks_for_json() -> None:
     LlmDetector("http://ollama.test", "m", 5.0, transport=fake_ollama([], seen), structured=False).detect("hi")
     assert "format" not in seen[0]
     assert "Answer with JSON only" in seen[0]["messages"][0]["content"]
+
+
+def test_cli_reports_detector_failure_without_traceback(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    class Broken:
+        name = "llm"
+
+        def detect(self, text: str) -> list[Any]:
+            raise DetectorError("Ollama call failed: 402 Payment Required")
+
+    monkeypatch.setattr("pii_guard.cli.Pipeline", lambda settings: Pipeline(settings, [Broken()], TermLists()))
+    source = tmp_path / "in.txt"
+    source.write_text("hello", encoding="utf-8")
+    assert main(["mask", str(source), "--vault", str(tmp_path / "v.json")]) == 3
+    err = capsys.readouterr().err
+    assert "nothing was masked" in err and "Traceback" not in err
+    assert not (tmp_path / "v.json").exists()
