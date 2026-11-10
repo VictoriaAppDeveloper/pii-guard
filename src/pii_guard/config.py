@@ -81,6 +81,7 @@ class Settings:
     llm_parallel: int = DEFAULT_LLM_PARALLEL
     llm_reasons: bool = False
     ollama_keep_alive: str = ""
+    llm_redact: bool = False
     allowlist_path: Path | None = None
     denylist_path: Path | None = None
     cache_size: int = DEFAULT_CACHE_SIZE
@@ -111,6 +112,7 @@ class Settings:
             llm_parallel=int(_float("LLM_PARALLEL", DEFAULT_LLM_PARALLEL, 1, 16)),
             llm_reasons=_bool("LLM_REASONS", False),
             ollama_keep_alive=_keep_alive(),
+            llm_redact=_bool("LLM_REDACT", False),
             allowlist_path=_path("ALLOWLIST"),
             denylist_path=_path("DENYLIST"),
             cache_size=int(_float("CACHE_SIZE", DEFAULT_CACHE_SIZE, 0, 1_000_000)),

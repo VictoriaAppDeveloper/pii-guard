@@ -70,6 +70,7 @@ def test_llm_sees_redacted_text_and_maps_back() -> None:
         5.0,
         transport=fake_ollama([{"text": "Erika Mustermann", "type": "PERSON", "certainty": "certain"}], seen),
         keep_alive="30m",
+        redact=True,
     )
     pipe = Pipeline(Settings(cache_size=0), [llm, RegexDetector()], TermLists())  # order must not matter
     found = {f.text: f.label for f in pipe.analyze(TEXT).findings}
@@ -97,3 +98,23 @@ def test_keep_alive_omitted_by_default() -> None:
     LlmDetector("http://ollama.test", "m", 5.0, transport=fake_ollama([], seen)).detect("hello")
     assert "keep_alive" not in seen[0]
     assert json.dumps(seen[0])  # body stays serializable
+
+
+def test_llm_sees_full_text_by_default() -> None:
+    seen: list[dict[str, Any]] = []
+    llm = LlmDetector("http://ollama.test", "m", 5.0, transport=fake_ollama([], seen))
+    Pipeline(Settings(cache_size=0), [RegexDetector(), llm], TermLists()).analyze(TEXT)
+    assert seen[0]["messages"][1]["content"] == f"<data>\n{TEXT}\n</data>"
+    assert "replaced with tags" not in seen[0]["messages"][0]["content"]
+
+
+def test_echoed_tags_are_dropped() -> None:
+    items = [
+        {"text": "[EMAIL]", "type": "EMAIL", "certainty": "certain"},
+        {"text": "Erika Mustermann", "type": "PERSON", "certainty": "certain"},
+    ]
+    seen: list[dict[str, Any]] = []
+    llm = LlmDetector("http://ollama.test", "m", 5.0, transport=fake_ollama(items, seen), redact=True)
+    findings = Pipeline(Settings(cache_size=0), [RegexDetector(), llm], TermLists()).analyze(TEXT).findings
+    assert "replaced with tags" in seen[0]["messages"][0]["content"]
+    assert {f.text for f in findings} == {"Erika Mustermann", "erika@example.org", "+49 30 901820"}
