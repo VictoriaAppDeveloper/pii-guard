@@ -115,6 +115,7 @@ def build_detectors(settings: Settings) -> list[Detector]:
                 reasons=settings.llm_reasons,
                 keep_alive=settings.ollama_keep_alive,
                 redact=settings.llm_redact,
+                structured=settings.llm_structured,
             )
         )
     return detectors

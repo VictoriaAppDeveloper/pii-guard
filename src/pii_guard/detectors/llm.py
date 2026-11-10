@@ -55,6 +55,11 @@ REDACT_RULE = (
     "\n- Some values were already replaced with tags like [PHONE]. Skip the tags, but still "
     "report EVERY other item: names, street addresses, dates of birth, usernames, IDs."
 )
+# Without schema-constrained decoding (Ollama cloud models) the format is only requested.
+JSON_RULE = (
+    '\n- Answer with JSON only, no prose: {"items": [{"text": "...", "type": "PERSON", '
+    '"certainty": "certain"}]}; type is one of: ' + ", ".join(label.value for label in Label) + "."
+)
 REASON_RULE = "\n- reason = a few words on why it is personal data (shown to a human reviewer)."
 
 
@@ -80,6 +85,20 @@ def response_schema(reasons: bool) -> dict[str, Any]:
     }
 
 
+def parse_items(content: str) -> list[Any]:
+    """Read `{"items": [...]}`, tolerating code fences or prose around the JSON object."""
+    try:
+        data = json.loads(content)
+    except ValueError:
+        start, end = content.find("{"), content.rfind("}")
+        if start == -1 or end <= start:
+            raise
+        data = json.loads(content[start : end + 1])
+    if not isinstance(data, dict) or not isinstance(data.get("items", []), list):
+        raise ValueError("expected an object with an `items` list")
+    return list(data.get("items", []))
+
+
 class LlmDetector:
     """Calls Ollama `/api/chat` with a JSON-schema constrained response.
 
@@ -99,6 +118,7 @@ class LlmDetector:
         reasons: bool = False,
         keep_alive: str = "",
         redact: bool = False,
+        structured: bool = True,
     ) -> None:
         self._model = model
         self._client = httpx.Client(
@@ -108,7 +128,13 @@ class LlmDetector:
         self._schema = response_schema(reasons)
         # Opt-in: faster, but small models lose recall on redacted text (see README).
         self.redacted_input = redact
-        self._prompt = SYSTEM_PROMPT + (REDACT_RULE if redact else "") + (REASON_RULE if reasons else "")
+        self._structured = structured
+        self._prompt = (
+            SYSTEM_PROMPT
+            + (REDACT_RULE if redact else "")
+            + (REASON_RULE if reasons else "")
+            + ("" if structured else JSON_RULE)
+        )
         self._keep_alive = keep_alive
         # Debug hook for evaluation on fabricated data; production logs only count these.
         self.on_unlocated: Callable[[str], None] | None = None
@@ -135,11 +161,12 @@ class LlmDetector:
                 {"role": "system", "content": self._prompt},
                 {"role": "user", "content": f"<data>\n{chunk}\n</data>"},
             ],
-            "format": self._schema,
             "stream": False,
             "think": False,
             "options": {"temperature": 0, "num_ctx": CONTEXT_TOKENS},
         }
+        if self._structured:
+            body["format"] = self._schema
         if self._keep_alive:
             body["keep_alive"] = self._keep_alive
         started = time.monotonic()
@@ -147,7 +174,7 @@ class LlmDetector:
             response = self._client.post("/api/chat", json=body)
             response.raise_for_status()
             content = response.json()["message"]["content"]
-            items = json.loads(content).get("items", [])
+            items = parse_items(content)
         except (httpx.HTTPError, KeyError, ValueError) as exc:
             log.warning(
                 "ollama call failed",

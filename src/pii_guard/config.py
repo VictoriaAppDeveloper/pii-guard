@@ -6,6 +6,7 @@ import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ENV_PREFIX = "PII_GUARD_"
 DEFAULT_MASK_THRESHOLD = 0.7
@@ -15,6 +16,8 @@ DEFAULT_OLLAMA_MODEL = "qwen3.5:4b"
 DEFAULT_NER_MODEL = "fastino/gliner2-privacy-filter-PII-multi"
 DEFAULT_LLM_TIMEOUT_S = 120.0
 DEFAULT_LLM_PARALLEL = 2
+LOOPBACK_HOSTS = {"localhost", "::1"}
+CLOUD_SUFFIXES = (":cloud", "-cloud")
 KEEP_ALIVE_RE = re.compile(r"^(-1|\d+(ms|s|m|h)?)$")
 DEFAULT_CACHE_SIZE = 2048
 DEFAULT_CACHE_TTL_S = 3600.0
@@ -82,6 +85,8 @@ class Settings:
     llm_reasons: bool = False
     ollama_keep_alive: str = ""
     llm_redact: bool = False
+    llm_structured: bool = True
+    allow_remote_llm: bool = False
     allowlist_path: Path | None = None
     denylist_path: Path | None = None
     cache_size: int = DEFAULT_CACHE_SIZE
@@ -92,6 +97,18 @@ class Settings:
     anthropic_upstream: str = DEFAULT_ANTHROPIC_UPSTREAM
     openai_upstream: str = DEFAULT_OPENAI_UPSTREAM
     upstream_timeout_s: float = DEFAULT_UPSTREAM_TIMEOUT_S
+
+    @property
+    def llm_is_remote(self) -> bool:
+        """True when text would leave the machine: a non-loopback Ollama URL or a cloud model.
+
+        Ollama serves cloud models through the same local address, so the model name has
+        to be checked too, not only the URL.
+        """
+        host = urlsplit(self.ollama_url).hostname or ""
+        local = host in LOOPBACK_HOSTS or host.startswith("127.")
+        name = self.ollama_model.lower()
+        return not local or name.endswith(CLOUD_SUFFIXES) or name.startswith("cloud/")
 
     @classmethod
     def from_env(cls) -> Settings:
@@ -113,6 +130,8 @@ class Settings:
             llm_reasons=_bool("LLM_REASONS", False),
             ollama_keep_alive=_keep_alive(),
             llm_redact=_bool("LLM_REDACT", False),
+            llm_structured=_bool("LLM_STRUCTURED", True),
+            allow_remote_llm=_bool("ALLOW_REMOTE_LLM", False),
             allowlist_path=_path("ALLOWLIST"),
             denylist_path=_path("DENYLIST"),
             cache_size=int(_float("CACHE_SIZE", DEFAULT_CACHE_SIZE, 0, 1_000_000)),

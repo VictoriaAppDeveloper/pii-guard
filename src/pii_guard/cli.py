@@ -108,6 +108,24 @@ def _report_degraded(degraded: list[str]) -> None:
         print(f"pii-guard: WARNING detectors skipped: {', '.join(degraded)}", file=sys.stderr)
 
 
+def _guard_remote(command: str, settings: Settings) -> None:
+    """A remote LLM would receive the unmasked text: the opposite of what this tool is for."""
+    if not settings.llm_enabled or not settings.llm_is_remote:
+        return
+    if command == "eval":
+        print(
+            "pii-guard: WARNING the LLM is remote (cloud model or non-local URL); "
+            "the case file is sent there unmasked. Use fabricated data only.",
+            file=sys.stderr,
+        )
+        return
+    if not settings.allow_remote_llm:
+        raise ConfigError(
+            f"model {settings.ollama_model!r} at {settings.ollama_url} is remote: the unmasked text would "
+            "leave this machine. Use a local model, or set PII_GUARD_ALLOW_REMOTE_LLM=1 if you really mean it."
+        )
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="pii-guard", description="Mask personal data before it leaves your machine.")
     parser.add_argument("--debug", action="store_true", help="verbose logs to stderr")
@@ -147,6 +165,7 @@ def main(argv: list[str] | None = None) -> int:
     logs.setup(args.debug)
     try:
         settings = Settings.from_env()
+        _guard_remote(args.command, settings)
         if args.command == "unmask":
             return cmd_unmask(args)
         if args.command == "serve":
