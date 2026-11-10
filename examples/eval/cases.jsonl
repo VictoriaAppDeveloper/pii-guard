@@ -33,3 +33,13 @@
 {"id": "neg-product", "lang": "en", "text": "The Ford Mustang and the Tesla Model 3 were compared at the Geneva Motor Show 2025.", "pii": [], "keep": ["Ford Mustang", "Tesla Model 3", "Geneva Motor Show 2025"]}
 {"id": "neg-numbers", "lang": "en", "text": "Build 1.24.3 fixed issue #123456; the test ran 987654 iterations in 12.5 s on port 8080.", "pii": [], "keep": ["1.24.3", "#123456", "987654", "8080"]}
 {"id": "neg-generic", "lang": "de", "text": "Der Kunde hat am Montag angerufen und nach dem Status der Bestellung gefragt.", "pii": [], "keep": ["Kunde", "Montag", "Bestellung"]}
+{"id": "ru-indirect-flat", "lang": "ru", "text": "Деньги из кассы взял сосед из квартиры 14, это видели двое свидетелей.", "pii": [{"label": "OTHER", "text": "сосед из квартиры 14"}], "keep": ["двое свидетелей"]}
+{"id": "ru-indirect-role", "lang": "ru", "text": "Новый главный бухгалтер ООО «Ромашка», пришедший в мае, отказался подписывать акт.", "pii": [{"label": "OTHER", "text": "Новый главный бухгалтер ООО «Ромашка»"}], "keep": ["акт"]}
+{"id": "en-indirect-ceo", "lang": "en", "text": "The CEO of Brightfield Analytics, hired last week, forwarded the memo to a journalist.", "pii": [{"label": "OTHER", "text": "The CEO of Brightfield Analytics"}], "keep": ["memo", "journalist"]}
+{"id": "de-indirect", "lang": "de", "text": "Die einzige Hebamme im Dorf Kleinwalde hat sich beim Amt beschwert.", "pii": [{"label": "OTHER", "text": "Die einzige Hebamme im Dorf Kleinwalde"}], "keep": ["Amt"]}
+{"id": "fr-indirect", "lang": "fr", "text": "Le seul boulanger de Saint-Imaginaire a porté plainte contre la mairie.", "pii": [{"label": "OTHER", "text": "Le seul boulanger de Saint-Imaginaire"}], "keep": ["mairie"]}
+{"id": "es-indirect", "lang": "es", "text": "La directora del colegio San Ficticio de Toledo renunció ayer por la tarde.", "pii": [{"label": "OTHER", "text": "La directora del colegio San Ficticio de Toledo"}], "keep": ["ayer por la tarde"]}
+{"id": "ru-neg-group", "lang": "ru", "text": "Врачи городской больницы жалуются на нагрузку и нехватку персонала.", "pii": [], "keep": ["Врачи городской больницы", "нехватку персонала"]}
+{"id": "en-neg-group", "lang": "en", "text": "Several engineers at the plant reported the same issue on Monday.", "pii": [], "keep": ["Several engineers at the plant", "Monday"]}
+{"id": "de-neg-client", "lang": "de", "text": "Ein Kunde aus Hamburg hat gestern wegen der Rechnung angerufen.", "pii": [], "keep": ["Ein Kunde aus Hamburg", "Rechnung"]}
+{"id": "en-neg-team", "lang": "en", "text": "Our support team answered 300 tickets during the outage.", "pii": [], "keep": ["Our support team", "300 tickets"]}

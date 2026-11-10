@@ -37,8 +37,13 @@ SYSTEM_PROMPT = """You are a privacy filter. Find every piece of personal data i
 between <data> and </data>: names of people (in any language, any grammatical case), \
 nicknames, home or street addresses, phone numbers, e-mails, personal ID / passport / \
 tax / insurance numbers, bank details, dates of birth, usernames, IP addresses, \
-passwords, API keys, and indirect identifiers that single out a person \
-(e.g. "the only female surgeon in clinic X").
+passwords, API keys, and indirect identifiers.
+An indirect identifier describes ONE specific person without naming them, usually a unique \
+role or a tiny group tied to a concrete place or organization: "the only vet in the village \
+of Oakridge", "the new head of HR at Lumen Labs", "my neighbour from flat 7", "the youngest \
+judge at the Westbury court". Quote the whole description (type OTHER). Generic or plural \
+roles are NOT identifiers: "a doctor", "nurses at the hospital", "one of our clients", \
+"a customer from Paris".
 Rules:
 - Copy each item EXACTLY as it appears in the text, character for character.
 - certainty = "certain" when it clearly is personal data, "uncertain" when it might be.
