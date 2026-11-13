@@ -75,3 +75,49 @@ def test_snils_formatted() -> None:
 )
 def test_no_false_positives(text: str) -> None:
     assert not [s for s in RegexDetector().detect(text) if s.score >= 0.7]
+
+
+# Fabricated or published specimen identifiers; each passes its own checksum.
+FOREIGN_IDS = [
+    ("PESEL 44051401359", "44051401359"),  # Wikipedia example
+    ("DNI 12345678Z", "12345678Z"),
+    ("NIE X1234567L", "X1234567L"),
+    ("codice fiscale RSSMRA85T10A562S", "RSSMRA85T10A562S"),  # Wikipedia example
+    ("Steuer-ID 86095742719", "86095742719"),  # BZSt documentation example
+    ("SSN 078-05-1120", "078-05-1120"),  # published specimen
+    ("078-05-1120", "078-05-1120"),
+    ("NI number JG 12 34 56 C", "JG 12 34 56 C"),
+    ("водительское удостоверение 99 04 123456", "99 04 123456"),
+    ("серия 45 12 номер 345678", "серия 45 12 номер 345678"),
+]
+
+
+@pytest.mark.parametrize(("text", "fragment"), FOREIGN_IDS)
+def test_foreign_ids_reach_mask_threshold(text: str, fragment: str) -> None:
+    spans = RegexDetector().detect(text)
+    assert any(text[s.start : s.end] == fragment and s.label is Label.GOV_ID and s.score >= 0.7 for s in spans), spans
+
+
+def test_french_nir_checksum() -> None:
+    value = "2 84 12 76 451 089 93"
+    assert labels(f"sécurité sociale {value}")[value][0] is Label.GOV_ID
+    assert not v.fr_nir("2 84 12 76 451 089 94")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "ABC123456",  # no checksum, indistinguishable from an order number
+        "номер документа ABC123456",
+        "заказ AB123456 отправлен",
+        "DNI 12345678A",  # wrong control letter
+        "PESEL 44051401358",  # wrong checksum
+        "SSN 666-12-3456",  # never issued
+        "SSN 900-12-3456",
+        "NI number BG 12 34 56 C",  # prefix never allocated
+        "999 99 9999",
+        "траву 99 04 123456",  # no licence keyword within reach
+    ],
+)
+def test_foreign_ids_no_false_positives(text: str) -> None:
+    assert not [s for s in RegexDetector().detect(text) if s.score >= 0.7 and s.label is Label.GOV_ID]
