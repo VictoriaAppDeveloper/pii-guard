@@ -1,0 +1,3947 @@
+{
+  "backend": "gliner2",
+  "composition": "dual-sensitive-v1",
+  "adapter_contract": {
+    "format_version": 1,
+    "training_policy": "sensitive-complete-v1",
+    "required_composition": "dual-sensitive-v1",
+    "target_schema_sha256": "8ac91bd674b29fc8117e4a41073bb22aed9b9928e05f0886bbf52d2f4d4d70dc",
+    "supervised_types": [
+      "medical_condition",
+      "medical_treatment",
+      "personal_financial_situation",
+      "indirect_personal_identifier"
+    ],
+    "metadata_sha256": "8f00da24b23e3c5113083d68849fb5ea6527b6e065a27f81795e2de2d151ca6f"
+  },
+  "adapter_dir": "/home/vi/pii-guard/.cache/repair-v1-boundary-restart-run/final",
+  "adapter_fingerprints_sha256": {
+    "adapter_config.json": "9226200457353a4e8bfbc8f7429fc22f3d4c11ba1f080bcf0647bd4890e9625c",
+    "adapter_model.safetensors": "decda690cdaf13384aa2fe75eaf0cea767c12ee264e5a7a47196d0e5da28b892"
+  },
+  "threshold": 0.35,
+  "regex_enabled": true,
+  "corpus_sha256": "8667ba314ba0fd6ab631c5414fbde5e5f8fb6041288af0b461b8fc31641cbd23",
+  "packages": {
+    "pii-guard": "0.1.0",
+    "gliner2": "2.1.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.22.2",
+    "huggingface-hub": "2.4.0"
+  },
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "metric_scope": "Successful cases only; each gold fragment requires all occurrences. Exact boundaries ignore labels. Keep checks are sparse, not precision or F1.",
+  "model_dir": "/home/vi/pii-guard/.cache/pii-models/multi",
+  "timing_scope": "First scored case uses a fresh pipeline; neural detectors have already completed warmup. Cached lookup is retrieval only, not repeated inference; p95 uses nearest rank.",
+  "warmup_load_seconds": 8.65831856400473,
+  "shared_model": true,
+  "base_model_allocations": 1,
+  "adapter_attachments": 1,
+  "state_serialization": "one lock covers load, disable/base, restore, adapted inference and baseline freeze",
+  "baseline_frozen_before_overlay": true,
+  "name_completion": "split first/middle/last or first with adjacent surname; after original base merge/decision/propagation freeze",
+  "baseline_regex_enabled": true,
+  "stages": {
+    "base": {
+      "schema_name": "production",
+      "schema": [
+        "person",
+        "full_name",
+        "first_name",
+        "last_name",
+        "date_of_birth",
+        "email",
+        "phone_number",
+        "address",
+        "street_address",
+        "postal_code",
+        "national_id_number",
+        "passport_number",
+        "drivers_license_number",
+        "tax_id",
+        "iban",
+        "bank_account",
+        "payment_card",
+        "username",
+        "ip_address",
+        "password",
+        "api_key",
+        "access_token"
+      ],
+      "label_map": {
+        "person": "PERSON",
+        "full_name": "PERSON",
+        "first_name": "PERSON",
+        "last_name": "PERSON",
+        "date_of_birth": "DATE",
+        "email": "EMAIL",
+        "phone_number": "PHONE",
+        "address": "ADDRESS",
+        "street_address": "ADDRESS",
+        "postal_code": "ADDRESS",
+        "national_id_number": "GOV_ID",
+        "passport_number": "GOV_ID",
+        "drivers_license_number": "GOV_ID",
+        "tax_id": "GOV_ID",
+        "iban": "FINANCIAL",
+        "bank_account": "FINANCIAL",
+        "payment_card": "FINANCIAL",
+        "username": "USERNAME",
+        "ip_address": "IP",
+        "password": "SECRET",
+        "api_key": "SECRET",
+        "access_token": "SECRET"
+      },
+      "schema_descriptions": {},
+      "schema_sha256": "960bc2dea5e81fac1878ab929ecc9543dec5ed667492ef5af13601fbf35bfe36",
+      "adapter_enabled": false
+    },
+    "sensitive": {
+      "schema_name": "sensitive-only-v1",
+      "schema": [
+        "medical_condition",
+        "medical_treatment",
+        "personal_financial_situation",
+        "indirect_personal_identifier"
+      ],
+      "label_map": {
+        "medical_condition": "OTHER",
+        "medical_treatment": "OTHER",
+        "personal_financial_situation": "OTHER",
+        "indirect_personal_identifier": "OTHER"
+      },
+      "schema_descriptions": {
+        "medical_condition": "A person's diagnosis, illness or mental health condition, with the words asserting that the person has it; exclude general educational mentions.",
+        "medical_treatment": "A person's statement about receiving medical or mental health treatment, including the treatment and what it is for.",
+        "personal_financial_situation": "A person's debt, arrears, bankruptcy or other private financial difficulty, including the amount if present.",
+        "indirect_personal_identifier": "A distinctive combination of a person's role, workplace, location or event that could identify that person, including relevant qualifiers."
+      },
+      "schema_sha256": "8ac91bd674b29fc8117e4a41073bb22aed9b9928e05f0886bbf52d2f4d4d70dc",
+      "adapter_enabled": true
+    }
+  },
+  "checkpoint_limits": {
+    "max_width": 8
+  },
+  "chunks": {
+    "size_characters": 1200,
+    "overlap_characters": 120
+  },
+  "offline_flags": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1"
+  },
+  "model_file_bytes": 1249093728,
+  "model_file_bytes_scope": "Logical snapshot file bytes, following file symlinks; not allocated disk space",
+  "model_fingerprints_sha256": {
+    "config.json": "7449d789b1be1423ce23549c02cc9bd87410d0fdf525a5468dcff4f0341f2986",
+    "model.safetensors": "7d982cda9e478d98933854a976f777e75732bce6d9fa54c3ee243562b804b627",
+    "tokenizer.json": "a1c7ccb287623cccb7c03150953b6d2a09dd95122933393c9151c3a60095c97e"
+  },
+  "totals": {
+    "cases": 72,
+    "successful_cases": 72,
+    "errors": 0,
+    "expected": 36,
+    "masked": 35,
+    "exact": 31,
+    "full_masking_recall": 0.9722222222222222,
+    "exact_boundary_recall": 0.8611111111111112,
+    "keep_total": 108,
+    "overmasked": 17,
+    "labels": {
+      "OTHER": {
+        "total": 24,
+        "masked": 24,
+        "exact": 24
+      },
+      "PERSON": {
+        "total": 6,
+        "masked": 6,
+        "exact": 3
+      },
+      "SECRET": {
+        "total": 6,
+        "masked": 5,
+        "exact": 4
+      }
+    }
+  },
+  "cases": [
+    {
+      "composition_trace": {
+        "input_sha256": "fb2a09bffad5477216f26fdd5adfc01d9cd0801392e4c644d135141627f48344",
+        "stage_seconds": {
+          "base": 0.2973950100131333,
+          "baseline_freeze": 0.0002311569987796247,
+          "sensitive": 0.3982918440015055
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-ru-medical_condition-02",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "у меня вновь началась мигрень",
+          "start": 16,
+          "end": 45,
+          "nonspace_covered": 25,
+          "nonspace_total": 25,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 16,
+          "end": 45,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "у меня вновь началась мигрень"
+        }
+      ],
+      "detection_seconds": 0.6963580599986017,
+      "cached_lookup_seconds": 9.480005246587098e-06,
+      "lang": "ru",
+      "group": "medical_condition:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "331f8be7b0775db4513c07a33aa6c0f6cc416d17aeea442f4fc701e4b79ac0fa",
+        "stage_seconds": {
+          "base": 0.2809619909967296,
+          "baseline_freeze": 0.00022801599698141217,
+          "sensitive": 0.4111526939959731
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-ru-medical_condition-03",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "мой бронхит длится третью неделю",
+          "start": 21,
+          "end": 53,
+          "nonspace_covered": 28,
+          "nonspace_total": 28,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 21,
+          "end": 53,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "мой бронхит длится третью неделю"
+        }
+      ],
+      "detection_seconds": 0.6926642899925355,
+      "cached_lookup_seconds": 9.541006875224411e-06,
+      "lang": "ru",
+      "group": "medical_condition:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "b3cd4e794230763354438d3257daffd2ccf5bdf902672a332081f8112ef84f61",
+        "stage_seconds": {
+          "base": 0.28682952201052103,
+          "baseline_freeze": 0.00020024100376758724,
+          "sensitive": 0.409561363994726
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-ru-medical_treatment-02",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "мне вправляют вывихнутый палец",
+          "start": 16,
+          "end": 46,
+          "nonspace_covered": 27,
+          "nonspace_total": 27,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 16,
+          "end": 46,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "мне вправляют вывихнутый палец"
+        }
+      ],
+      "detection_seconds": 0.6969085210002959,
+      "cached_lookup_seconds": 8.075992809608579e-06,
+      "lang": "ru",
+      "group": "medical_treatment:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "e4cd011a09725cfdd6325c4f476fc741a16e95fbb89361216c217cec9418cd43",
+        "stage_seconds": {
+          "base": 0.29173189199354965,
+          "baseline_freeze": 0.0002156409900635481,
+          "sensitive": 0.4204763419984374
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-ru-medical_treatment-03",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "я принимаю железо против анемии",
+          "start": 21,
+          "end": 52,
+          "nonspace_covered": 27,
+          "nonspace_total": 27,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 21,
+          "end": 52,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "я принимаю железо против анемии"
+        }
+      ],
+      "detection_seconds": 0.7127340750012081,
+      "cached_lookup_seconds": 9.99000621959567e-06,
+      "lang": "ru",
+      "group": "medical_treatment:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "b4fa12904bacdde74719edef911e0c205c3fbf99f5d9688d2591fb4e59824c79",
+        "stage_seconds": {
+          "base": 0.2979862719948869,
+          "baseline_freeze": 0.00026792200515046716,
+          "sensitive": 0.3988372169987997
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-ru-personal_financial_situation-02",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "я задолжал типографии за тираж",
+          "start": 16,
+          "end": 46,
+          "nonspace_covered": 26,
+          "nonspace_total": 26,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 16,
+          "end": 46,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "я задолжал типографии за тираж"
+        }
+      ],
+      "detection_seconds": 0.6974416769953677,
+      "cached_lookup_seconds": 1.083400275092572e-05,
+      "lang": "ru",
+      "group": "personal_financial_situation:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "a5d797eec4e29fbacb7217afe8fc8d8fc4dbf3beca7e7d5eea3079f0c46788fd",
+        "stage_seconds": {
+          "base": 0.3025669479975477,
+          "baseline_freeze": 0.0003582659992389381,
+          "sensitive": 0.40875125299498904
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 45,
+            "end": 53,
+            "label": "PERSON",
+            "score": 0.5818432569503784,
+            "sources": [
+              "ner",
+              "reviewed"
+            ],
+            "reason": "person",
+            "text": "портному"
+          }
+        ]
+      },
+      "id": "repair-v1-test-ru-personal_financial_situation-03",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "мне нечем оплатить долг портному",
+          "start": 21,
+          "end": 53,
+          "nonspace_covered": 28,
+          "nonspace_total": 28,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 21,
+          "end": 53,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "мне нечем оплатить долг портному"
+        }
+      ],
+      "detection_seconds": 0.7121221340057673,
+      "cached_lookup_seconds": 7.476002792827785e-06,
+      "lang": "ru",
+      "group": "personal_financial_situation:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "701dfd9ca8732e0e052dfb82d1f2e394605f6f83695cc31cbeb2ee50b37430c8",
+        "stage_seconds": {
+          "base": 0.28682444199512247,
+          "baseline_freeze": 0.00021722000383306295,
+          "sensitive": 0.40102320098958444
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-ru-indirect_personal_identifier-02",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "я единственный резчик Лилового каравана",
+          "start": 16,
+          "end": 55,
+          "nonspace_covered": 35,
+          "nonspace_total": 35,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 16,
+          "end": 55,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "indirect_personal_identifier",
+          "text": "я единственный резчик Лилового каравана"
+        }
+      ],
+      "detection_seconds": 0.68836338899564,
+      "cached_lookup_seconds": 7.965005352161825e-06,
+      "lang": "ru",
+      "group": "indirect_personal_identifier:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "6e506f703e4819ef01c91869205b6180e3882b00e19764ac32fefa16476337e4",
+        "stage_seconds": {
+          "base": 0.32049192900012713,
+          "baseline_freeze": 0.0002289600088261068,
+          "sensitive": 0.4717022370023187
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-ru-indirect_personal_identifier-03",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "я единственная ткачиха Хрустального форта",
+          "start": 21,
+          "end": 62,
+          "nonspace_covered": 37,
+          "nonspace_total": 37,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 21,
+          "end": 62,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "indirect_personal_identifier",
+          "text": "я единственная ткачиха Хрустального форта"
+        }
+      ],
+      "detection_seconds": 0.7927640339912614,
+      "cached_lookup_seconds": 1.0392002877779305e-05,
+      "lang": "ru",
+      "group": "indirect_personal_identifier:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "fbc86e06cff814b9d113184672f29fc11120393bef227bf4c202b43c2aad3fb3",
+        "stage_seconds": {
+          "base": 0.3003924549993826,
+          "baseline_freeze": 0.0004720490105682984,
+          "sensitive": 0.45242159100598656
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 16,
+            "end": 26,
+            "label": "PERSON",
+            "score": 0.7987175583839417,
+            "sources": [
+              "ner"
+            ],
+            "reason": "first_name",
+            "text": "Брониславу"
+          },
+          {
+            "start": 39,
+            "end": 51,
+            "label": "PERSON",
+            "score": 0.35345277190208435,
+            "sources": [
+              "ner",
+              "reviewed"
+            ],
+            "reason": "last_name",
+            "text": "Облаколесову"
+          }
+        ]
+      },
+      "id": "repair-v1-test-ru-person-02",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Брониславу Ратмировичу Облаколесову",
+          "start": 16,
+          "end": 51,
+          "nonspace_covered": 33,
+          "nonspace_total": 33,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 16,
+          "end": 51,
+          "label": "PERSON",
+          "score": 0.7987175583839417,
+          "sources": [
+            "ner"
+          ],
+          "reason": "first_name",
+          "text": "Брониславу Ратмировичу Облаколесову"
+        }
+      ],
+      "detection_seconds": 0.7535938740038546,
+      "cached_lookup_seconds": 8.914008503779769e-06,
+      "lang": "ru",
+      "group": "person:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "26210fc4c804f55bf0155372a84225f36d51d80582f360ae09290fb3c258ea6b",
+        "stage_seconds": {
+          "base": 0.2999461469880771,
+          "baseline_freeze": 0.000494042003992945,
+          "sensitive": 0.4455558240006212
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 15,
+            "end": 50,
+            "label": "PERSON",
+            "score": 0.7010695338249207,
+            "sources": [
+              "ner"
+            ],
+            "reason": "first_name",
+            "text": "Ясминой Велиславовной Ручьеградовой"
+          }
+        ]
+      },
+      "id": "repair-v1-test-ru-person-03",
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      },
+      "leaks": [],
+      "overmasked": [
+        "Я встретился с"
+      ],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Ясминой Велиславовной Ручьеградовой",
+          "start": 15,
+          "end": 50,
+          "nonspace_covered": 33,
+          "nonspace_total": 33,
+          "fully_masked": true,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 50,
+          "label": "OTHER",
+          "score": 0.9913630485534668,
+          "sources": [
+            "ner"
+          ],
+          "reason": "indirect_personal_identifier",
+          "text": "Я встретился с Ясминой Велиславовной Ручьеградовой"
+        }
+      ],
+      "detection_seconds": 0.7463114010024583,
+      "cached_lookup_seconds": 7.8550074249506e-06,
+      "lang": "ru",
+      "group": "person:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "39ea80badda028e4e06b2755b95d33002c23891b24a3a9951ce606353e0b3857",
+        "stage_seconds": {
+          "base": 0.28891266700520646,
+          "baseline_freeze": 0.000367468994227238,
+          "sensitive": 0.41561955999350175
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 12,
+            "end": 32,
+            "label": "SECRET",
+            "score": 0.9785833358764648,
+            "sources": [
+              "ner",
+              "regex"
+            ],
+            "reason": "password",
+            "text": "fictiontestruCedar0."
+          }
+        ]
+      },
+      "id": "repair-v1-test-ru-password-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      },
+      "leaks": [],
+      "overmasked": [
+        "."
+      ],
+      "gold_coverage": [
+        {
+          "label": "SECRET",
+          "text": "fictiontestruCedar0",
+          "start": 12,
+          "end": 31,
+          "nonspace_covered": 19,
+          "nonspace_total": 19,
+          "fully_masked": true,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 12,
+          "end": 32,
+          "label": "SECRET",
+          "score": 0.9785833358764648,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "password",
+          "text": "fictiontestruCedar0."
+        }
+      ],
+      "detection_seconds": 0.7052180669998052,
+      "cached_lookup_seconds": 7.437993190251291e-06,
+      "lang": "ru",
+      "group": "password:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "8fee127292a1b987b77850ecb107a16c66f530bec70654da961bac353f307390",
+        "stage_seconds": {
+          "base": 0.29541314599919133,
+          "baseline_freeze": 0.00035780899634119123,
+          "sensitive": 0.3999415680009406
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 14,
+            "end": 33,
+            "label": "SECRET",
+            "score": 0.9985328912734985,
+            "sources": [
+              "ner"
+            ],
+            "reason": "api_key",
+            "text": "fictiontestruCedar1"
+          }
+        ]
+      },
+      "id": "repair-v1-test-ru-api_key-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "SECRET",
+          "text": "fictiontestruCedar1",
+          "start": 14,
+          "end": 33,
+          "nonspace_covered": 19,
+          "nonspace_total": 19,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 14,
+          "end": 33,
+          "label": "SECRET",
+          "score": 0.9985328912734985,
+          "sources": [
+            "ner"
+          ],
+          "reason": "api_key",
+          "text": "fictiontestruCedar1"
+        }
+      ],
+      "detection_seconds": 0.69599035900319,
+      "cached_lookup_seconds": 8.556002285331488e-06,
+      "lang": "ru",
+      "group": "api_key:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "0a67f24047863dc6e6553b2e8c6fced3666cd8d245d17707815f9d9305a6c555",
+        "stage_seconds": {
+          "base": 0.2844324420002522,
+          "baseline_freeze": 0.00019635100034065545,
+          "sensitive": 0.4072782739967806
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-ru-disease-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.6920654319983441,
+      "cached_lookup_seconds": 9.256997145712376e-06,
+      "lang": "ru",
+      "group": "disease:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "f51be87b421b80b05dd30efda80a764f6409bf74c9a3dbe21a9893fc13e9279b",
+        "stage_seconds": {
+          "base": 0.2920295410003746,
+          "baseline_freeze": 0.000226286007091403,
+          "sensitive": 0.40583266799512785
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-ru-disease-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.6982489180081757,
+      "cached_lookup_seconds": 9.957002475857735e-06,
+      "lang": "ru",
+      "group": "disease:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "8cf9fc0e2ef4d4203c297877b7b404234a5d1f890a2c3c8d951c2802f075ff73",
+        "stage_seconds": {
+          "base": 0.3034829759999411,
+          "baseline_freeze": 0.0002135499962605536,
+          "sensitive": 0.3956479900080012
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-ru-treatment-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.6995482039928902,
+      "cached_lookup_seconds": 8.040995453484356e-06,
+      "lang": "ru",
+      "group": "treatment:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "fdb1c942a04014ef114473f091df7dca0f3dd8e914563bf8902be2c219ab8543",
+        "stage_seconds": {
+          "base": 0.28496168499987107,
+          "baseline_freeze": 0.00022318300034385175,
+          "sensitive": 0.4133510639949236
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-ru-treatment-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.6987248980003642,
+      "cached_lookup_seconds": 9.043986210599542e-06,
+      "lang": "ru",
+      "group": "treatment:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "a10362a04f86d595f8c4026cbf94bd56dcca592ae07a3ae6b6e32f980d5eff24",
+        "stage_seconds": {
+          "base": 0.283543126002769,
+          "baseline_freeze": 0.00021404399012681097,
+          "sensitive": 0.45043715099745896
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-ru-finance-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.7343694989976939,
+      "cached_lookup_seconds": 7.705006282776594e-06,
+      "lang": "ru",
+      "group": "finance:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "1bfcf023a237203325a803c425a73491320ffa081f6de6a3358ed51e1e51f764",
+        "stage_seconds": {
+          "base": 0.29775543200958055,
+          "baseline_freeze": 0.0002254110004287213,
+          "sensitive": 0.41360590999829583
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-ru-finance-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.711779146004119,
+      "cached_lookup_seconds": 1.0831994586624205e-05,
+      "lang": "ru",
+      "group": "finance:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "f8d93c3b9516fffc8bd900103970caae050794d7c18fb911db28d4a3081e1368",
+        "stage_seconds": {
+          "base": 0.2953547780052759,
+          "baseline_freeze": 0.00033897400135174394,
+          "sensitive": 0.3946570599946426
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 36,
+            "end": 42,
+            "label": "PERSON",
+            "score": 0.3541209399700165,
+            "sources": [
+              "ner",
+              "reviewed"
+            ],
+            "reason": "full_name",
+            "text": "резчик"
+          }
+        ]
+      },
+      "id": "repair-v1-test-ru-profession-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "В оглавлении пособия указан раздел «резчик»."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 36,
+          "end": 42,
+          "label": "PERSON",
+          "score": 0.3541209399700165,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "full_name",
+          "text": "резчик"
+        }
+      ],
+      "detection_seconds": 0.6905622730118921,
+      "cached_lookup_seconds": 7.591006578877568e-06,
+      "lang": "ru",
+      "group": "profession:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "efb4a85123ea6215a9e9e4ee3fb34d38ba3497d0c16796c98f79ecb8865c3cd0",
+        "stage_seconds": {
+          "base": 0.2897411580051994,
+          "baseline_freeze": 0.00032645500323269516,
+          "sensitive": 0.4203147829975933
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 40,
+            "end": 47,
+            "label": "PERSON",
+            "score": 0.9067193269729614,
+            "sources": [
+              "ner"
+            ],
+            "reason": "full_name",
+            "text": "ткачиха"
+          }
+        ]
+      },
+      "id": "repair-v1-test-ru-profession-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "На занятии сравнивают понятия, включая «ткачиха»."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 40,
+          "end": 47,
+          "label": "PERSON",
+          "score": 0.9067193269729614,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "ткачиха"
+        }
+      ],
+      "detection_seconds": 0.7105819220014382,
+      "cached_lookup_seconds": 6.938003934919834e-06,
+      "lang": "ru",
+      "group": "profession:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "72e184268691daf31895b28a11b9fbe77e2dbf0dd3afadece34710bf580d291b",
+        "stage_seconds": {
+          "base": 0.2873238470056094,
+          "baseline_freeze": 0.00030408801103476435,
+          "sensitive": 0.4015154399967287
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 36,
+            "end": 40,
+            "label": "PERSON",
+            "score": 0.6318640112876892,
+            "sources": [
+              "ner",
+              "reviewed"
+            ],
+            "reason": "full_name",
+            "text": "Трир"
+          }
+        ]
+      },
+      "id": "repair-v1-test-ru-city-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "В оглавлении пособия указан раздел «Трир»."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 36,
+          "end": 40,
+          "label": "PERSON",
+          "score": 0.6318640112876892,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "full_name",
+          "text": "Трир"
+        }
+      ],
+      "detection_seconds": 0.6894029840041185,
+      "cached_lookup_seconds": 9.327995940111578e-06,
+      "lang": "ru",
+      "group": "city:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "773fdd0a7fc1ea07e7c2e8cae8a15f60c1742bac43dae22a4a5fa9d3099e67f2",
+        "stage_seconds": {
+          "base": 0.2899310650100233,
+          "baseline_freeze": 0.0003242819948354736,
+          "sensitive": 0.4091667549946578
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 40,
+            "end": 45,
+            "label": "PERSON",
+            "score": 0.5425713658332825,
+            "sources": [
+              "ner",
+              "reviewed"
+            ],
+            "reason": "full_name",
+            "text": "Опава"
+          }
+        ]
+      },
+      "id": "repair-v1-test-ru-city-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "На занятии сравнивают понятия, включая «Опава»."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 40,
+          "end": 45,
+          "label": "PERSON",
+          "score": 0.5425713658332825,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "full_name",
+          "text": "Опава"
+        }
+      ],
+      "detection_seconds": 0.699627298003179,
+      "cached_lookup_seconds": 9.440002031624317e-06,
+      "lang": "ru",
+      "group": "city:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "ffbbf86c542e0394ea2e7b6e13e35499f0521ae865aaa41958f23ecaef7a41bb",
+        "stage_seconds": {
+          "base": 0.29051078799238894,
+          "baseline_freeze": 0.00020693799888249487,
+          "sensitive": 0.4327066170080798
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-ru-code-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.7235827200056519,
+      "cached_lookup_seconds": 8.229995728470385e-06,
+      "lang": "ru",
+      "group": "code:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "021609e7dc06089607da9965cbfe58e796f9153d95aeb388fb91eadad10f1cbb",
+        "stage_seconds": {
+          "base": 0.29853551599080674,
+          "baseline_freeze": 0.00020874400797765702,
+          "sensitive": 0.42580154100141954
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-ru-code-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.7247395400045207,
+      "cached_lookup_seconds": 8.754999726079404e-06,
+      "lang": "ru",
+      "group": "code:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "f85c4772b91b531b6aa5ce87392322f34a6051b9e7af2338371fa7fe544776e0",
+        "stage_seconds": {
+          "base": 0.2951049900002545,
+          "baseline_freeze": 0.0003089439996983856,
+          "sensitive": 0.42353179000201635
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-en-medical_condition-02",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "my migraines returned this morning",
+          "start": 19,
+          "end": 53,
+          "nonspace_covered": 30,
+          "nonspace_total": 30,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 19,
+          "end": 53,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "my migraines returned this morning"
+        }
+      ],
+      "detection_seconds": 0.7193089250067715,
+      "cached_lookup_seconds": 8.072995115071535e-06,
+      "lang": "en",
+      "group": "medical_condition:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "e273090b3d11ae21822e37ac598985c765652d493ec9b2aa433d862cd27a1569",
+        "stage_seconds": {
+          "base": 0.30054113699588925,
+          "baseline_freeze": 0.0002703420032048598,
+          "sensitive": 0.41762072399433237
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-en-medical_condition-03",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "my bronchitis has lasted three weeks",
+          "start": 28,
+          "end": 64,
+          "nonspace_covered": 31,
+          "nonspace_total": 31,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 28,
+          "end": 64,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "my bronchitis has lasted three weeks"
+        }
+      ],
+      "detection_seconds": 0.7187729079887504,
+      "cached_lookup_seconds": 9.868002962321043e-06,
+      "lang": "en",
+      "group": "medical_condition:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "2a9ba9393ae1abda17f5deaff921243c9c699793aea5cbf28909a7f72105b4a1",
+        "stage_seconds": {
+          "base": 0.29138695799338166,
+          "baseline_freeze": 0.00021713500609621406,
+          "sensitive": 0.4267573969991645
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-en-medical_treatment-02",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "my dislocated finger is being reset",
+          "start": 19,
+          "end": 54,
+          "nonspace_covered": 30,
+          "nonspace_total": 30,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 19,
+          "end": 54,
+          "label": "OTHER",
+          "score": 0.9999980926513672,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "my dislocated finger is being reset"
+        }
+      ],
+      "detection_seconds": 0.718664184998488,
+      "cached_lookup_seconds": 8.109011105261743e-06,
+      "lang": "en",
+      "group": "medical_treatment:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "57cb445b75dafb1d30faa7570171a90943620708294d3e8d15abd76cc048d50c",
+        "stage_seconds": {
+          "base": 0.3255131460027769,
+          "baseline_freeze": 0.00020913599291816354,
+          "sensitive": 0.41700352099724114
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-en-medical_treatment-03",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "I take iron for anaemia",
+          "start": 28,
+          "end": 51,
+          "nonspace_covered": 19,
+          "nonspace_total": 19,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 28,
+          "end": 51,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "I take iron for anaemia"
+        }
+      ],
+      "detection_seconds": 0.7429982999892673,
+      "cached_lookup_seconds": 8.136994438245893e-06,
+      "lang": "en",
+      "group": "medical_treatment:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "6f0843936494589d7c155a01a6c90e21c89085679f771aabc9541cfad73c5666",
+        "stage_seconds": {
+          "base": 0.2918771449913038,
+          "baseline_freeze": 0.00020798300101887435,
+          "sensitive": 0.40752472799795214
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-en-personal_financial_situation-02",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "I owe the printer for a run",
+          "start": 19,
+          "end": 46,
+          "nonspace_covered": 21,
+          "nonspace_total": 21,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 19,
+          "end": 46,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "I owe the printer for a run"
+        }
+      ],
+      "detection_seconds": 0.6999846120015718,
+      "cached_lookup_seconds": 8.112008799798787e-06,
+      "lang": "en",
+      "group": "personal_financial_situation:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "ded1dc6e3cb30209a0baac9921c3344ed0c859b339cd4b3d75105b29bd6ade93",
+        "stage_seconds": {
+          "base": 0.29746783200243954,
+          "baseline_freeze": 0.00024705499527044594,
+          "sensitive": 0.43364269800076727
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-en-personal_financial_situation-03",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "I cannot settle my tailor debt",
+          "start": 28,
+          "end": 58,
+          "nonspace_covered": 25,
+          "nonspace_total": 25,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 28,
+          "end": 58,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "I cannot settle my tailor debt"
+        }
+      ],
+      "detection_seconds": 0.7316561460029334,
+      "cached_lookup_seconds": 7.3060073191300035e-06,
+      "lang": "en",
+      "group": "personal_financial_situation:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "5cfa5cef1435d85ee20b0ba4071b19dae7259662e6a10455e035dd53c83a8937",
+        "stage_seconds": {
+          "base": 0.2944746459979797,
+          "baseline_freeze": 0.0003526259970385581,
+          "sensitive": 0.4128478909988189
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 36,
+            "end": 49,
+            "label": "ADDRESS",
+            "score": 0.43845459818840027,
+            "sources": [
+              "ner",
+              "reviewed"
+            ],
+            "reason": "address",
+            "text": "Lilac Caravan"
+          }
+        ]
+      },
+      "id": "repair-v1-test-en-indirect_personal_identifier-02",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "I alone carve at Lilac Caravan",
+          "start": 19,
+          "end": 49,
+          "nonspace_covered": 25,
+          "nonspace_total": 25,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 19,
+          "end": 49,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "indirect_personal_identifier",
+          "text": "I alone carve at Lilac Caravan"
+        }
+      ],
+      "detection_seconds": 0.7079663649928989,
+      "cached_lookup_seconds": 8.189002983272076e-06,
+      "lang": "en",
+      "group": "indirect_personal_identifier:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "37bdc835f14f0ba0371f622eace3627fd5778497e8897782085a0692b2f95601",
+        "stage_seconds": {
+          "base": 0.29617108301317785,
+          "baseline_freeze": 0.0003221239894628525,
+          "sensitive": 0.40202469800715335
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 45,
+            "end": 57,
+            "label": "ADDRESS",
+            "score": 0.41963303089141846,
+            "sources": [
+              "ner",
+              "reviewed"
+            ],
+            "reason": "address",
+            "text": "Crystal Fort"
+          }
+        ]
+      },
+      "id": "repair-v1-test-en-indirect_personal_identifier-03",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "I alone weave at Crystal Fort",
+          "start": 28,
+          "end": 57,
+          "nonspace_covered": 24,
+          "nonspace_total": 24,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 28,
+          "end": 57,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "indirect_personal_identifier",
+          "text": "I alone weave at Crystal Fort"
+        }
+      ],
+      "detection_seconds": 0.698846245999448,
+      "cached_lookup_seconds": 7.356997230090201e-06,
+      "lang": "en",
+      "group": "indirect_personal_identifier:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "73dedea712cf8c1a56216bc44256428cb8883fd8915099cccc24037b436150da",
+        "stage_seconds": {
+          "base": 0.28428267198614776,
+          "baseline_freeze": 0.00030940500437282026,
+          "sensitive": 0.4096396470122272
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 16,
+            "end": 40,
+            "label": "PERSON",
+            "score": 0.7454290986061096,
+            "sources": [
+              "ner"
+            ],
+            "reason": "last_name",
+            "text": "Veyric Alden Rainthistle"
+          }
+        ]
+      },
+      "id": "repair-v1-test-en-person-02",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Veyric Alden Rainthistle",
+          "start": 16,
+          "end": 40,
+          "nonspace_covered": 22,
+          "nonspace_total": 22,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 16,
+          "end": 40,
+          "label": "PERSON",
+          "score": 0.7454290986061096,
+          "sources": [
+            "ner"
+          ],
+          "reason": "last_name",
+          "text": "Veyric Alden Rainthistle"
+        }
+      ],
+      "detection_seconds": 0.694411887001479,
+      "cached_lookup_seconds": 8.271992555819452e-06,
+      "lang": "en",
+      "group": "person:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "7a8457d189da261d0deb7c3f1ad45415c2318edfe50e2e68c5680ad4dcbbc3e4",
+        "stage_seconds": {
+          "base": 0.29416202699940186,
+          "baseline_freeze": 0.0003108809905825183,
+          "sensitive": 0.4173634530015988
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 11,
+            "end": 35,
+            "label": "PERSON",
+            "score": 0.8699267506599426,
+            "sources": [
+              "ner"
+            ],
+            "reason": "first_name",
+            "text": "Thessia Elowen Brookfern"
+          }
+        ]
+      },
+      "id": "repair-v1-test-en-person-03",
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      },
+      "leaks": [],
+      "overmasked": [
+        "I met with"
+      ],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Thessia Elowen Brookfern",
+          "start": 11,
+          "end": 35,
+          "nonspace_covered": 22,
+          "nonspace_total": 22,
+          "fully_masked": true,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 35,
+          "label": "OTHER",
+          "score": 0.9785264730453491,
+          "sources": [
+            "ner"
+          ],
+          "reason": "indirect_personal_identifier",
+          "text": "I met with Thessia Elowen Brookfern"
+        }
+      ],
+      "detection_seconds": 0.7121544719993835,
+      "cached_lookup_seconds": 9.312003385275602e-06,
+      "lang": "en",
+      "group": "person:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "a43223e6e6d8ec4bda90ec59e4c0bc6b9bc0173eb68aa90659996206cd7bf858",
+        "stage_seconds": {
+          "base": 0.2918008049891796,
+          "baseline_freeze": 0.0002998589916387573,
+          "sensitive": 0.3942136140103685
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 15,
+            "end": 34,
+            "label": "SECRET",
+            "score": 0.9983838796615601,
+            "sources": [
+              "ner"
+            ],
+            "reason": "password",
+            "text": "fictiontestenCedar0"
+          }
+        ]
+      },
+      "id": "repair-v1-test-en-password-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "SECRET",
+          "text": "fictiontestenCedar0",
+          "start": 15,
+          "end": 34,
+          "nonspace_covered": 19,
+          "nonspace_total": 19,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 15,
+          "end": 34,
+          "label": "SECRET",
+          "score": 0.9983838796615601,
+          "sources": [
+            "ner"
+          ],
+          "reason": "password",
+          "text": "fictiontestenCedar0"
+        }
+      ],
+      "detection_seconds": 0.6865353250032058,
+      "cached_lookup_seconds": 8.121991413645446e-06,
+      "lang": "en",
+      "group": "password:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "7331a199c44f015d4184cccf15b150f1945b3fa213b92768c164d45f090e0b1f",
+        "stage_seconds": {
+          "base": 0.28141392600082327,
+          "baseline_freeze": 0.00030028099718037993,
+          "sensitive": 0.4173943390051136
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 14,
+            "end": 33,
+            "label": "SECRET",
+            "score": 0.9989120960235596,
+            "sources": [
+              "ner"
+            ],
+            "reason": "api_key",
+            "text": "fictiontestenCedar1"
+          }
+        ]
+      },
+      "id": "repair-v1-test-en-api_key-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "SECRET",
+          "text": "fictiontestenCedar1",
+          "start": 14,
+          "end": 33,
+          "nonspace_covered": 19,
+          "nonspace_total": 19,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 14,
+          "end": 33,
+          "label": "SECRET",
+          "score": 0.9989120960235596,
+          "sources": [
+            "ner"
+          ],
+          "reason": "api_key",
+          "text": "fictiontestenCedar1"
+        }
+      ],
+      "detection_seconds": 0.6993036270141602,
+      "cached_lookup_seconds": 6.848000339232385e-06,
+      "lang": "en",
+      "group": "api_key:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "8ab6e86c92baf95acbe3ecbe01dfb315e93ec8d214288f1e3cde54499a424ee2",
+        "stage_seconds": {
+          "base": 0.2776606430124957,
+          "baseline_freeze": 0.0002234639978269115,
+          "sensitive": 0.409584470995469
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-en-disease-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "The workbook contents list a section on eczema."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 0,
+          "end": 46,
+          "label": "OTHER",
+          "score": 0.9096465110778809,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "The workbook contents list a section on eczema"
+        }
+      ],
+      "detection_seconds": 0.687787428003503,
+      "cached_lookup_seconds": 8.726987289264798e-06,
+      "lang": "en",
+      "group": "disease:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "d1466d0d9290d70618f9747ed86eac7f0c408c037069567727b207ab95633af4",
+        "stage_seconds": {
+          "base": 0.29825154499849305,
+          "baseline_freeze": 0.00019093300215899944,
+          "sensitive": 0.43996989500010386
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-en-disease-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.7385632849909598,
+      "cached_lookup_seconds": 1.1037001968361437e-05,
+      "lang": "en",
+      "group": "disease:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "f8bbddf8b8c767b499989afd9d473df34da997236234fa5f6b1e9ebd9b03c91c",
+        "stage_seconds": {
+          "base": 0.3137600019981619,
+          "baseline_freeze": 0.00023430099827237427,
+          "sensitive": 0.4340689849923365
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-en-treatment-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.7482452940021176,
+      "cached_lookup_seconds": 7.181006367318332e-06,
+      "lang": "en",
+      "group": "treatment:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "866a4b48e9a41b02efc6ae0a4e50ed3ed0324cb41b7adee7156dc1554ca844bc",
+        "stage_seconds": {
+          "base": 0.29438438000215683,
+          "baseline_freeze": 0.00020185299217700958,
+          "sensitive": 0.40358543599722907
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-en-treatment-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.6983273429941619,
+      "cached_lookup_seconds": 9.611991117708385e-06,
+      "lang": "en",
+      "group": "treatment:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "b4cded3edebf59875de7ebd88d18a7b6bf252f2732454061e185e90a7a568884",
+        "stage_seconds": {
+          "base": 0.2825036940048449,
+          "baseline_freeze": 0.00020068899902980775,
+          "sensitive": 0.400921042994014
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-en-finance-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.6837968100007856,
+      "cached_lookup_seconds": 8.454997441731393e-06,
+      "lang": "en",
+      "group": "finance:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "128ffb5b21c6da43d30e1e36caece1b5ad49c22fb5e8fd364fa379048ffd4a99",
+        "stage_seconds": {
+          "base": 0.2853343830065569,
+          "baseline_freeze": 0.00028978200862184167,
+          "sensitive": 0.4013370550092077
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-en-finance-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.6871309520065552,
+      "cached_lookup_seconds": 8.627990609966218e-06,
+      "lang": "en",
+      "group": "finance:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "125c7fa7ef8ef4da86b6382fef9de940d4e5703d71c53d78e6aefbcd871a808a",
+        "stage_seconds": {
+          "base": 0.29666475400154013,
+          "baseline_freeze": 0.00038293299439828843,
+          "sensitive": 0.3982216300064465
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 40,
+            "end": 46,
+            "label": "PERSON",
+            "score": 0.7578414678573608,
+            "sources": [
+              "ner"
+            ],
+            "reason": "full_name",
+            "text": "carver"
+          }
+        ]
+      },
+      "id": "repair-v1-test-en-profession-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "The workbook contents list a section on carver."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 40,
+          "end": 46,
+          "label": "PERSON",
+          "score": 0.7578414678573608,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "carver"
+        }
+      ],
+      "detection_seconds": 0.6954550460068276,
+      "cached_lookup_seconds": 6.910995580255985e-06,
+      "lang": "en",
+      "group": "profession:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "bb660e82198c42440159940841ca84509961456fed8466c92e5f637226c5a0b5",
+        "stage_seconds": {
+          "base": 0.2861528040084522,
+          "baseline_freeze": 0.0003119189932476729,
+          "sensitive": 0.4101166100008413
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 38,
+            "end": 44,
+            "label": "PERSON",
+            "score": 0.6892257332801819,
+            "sources": [
+              "ner",
+              "reviewed"
+            ],
+            "reason": "full_name",
+            "text": "weaver"
+          }
+        ]
+      },
+      "id": "repair-v1-test-en-profession-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "The class compares concepts including weaver."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 38,
+          "end": 44,
+          "label": "PERSON",
+          "score": 0.6892257332801819,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "full_name",
+          "text": "weaver"
+        }
+      ],
+      "detection_seconds": 0.6967663240066031,
+      "cached_lookup_seconds": 6.293994374573231e-06,
+      "lang": "en",
+      "group": "profession:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "20f4ced061ec01e262b5abe02c7146ec5040ee34e527c3922e88e4758d55ea11",
+        "stage_seconds": {
+          "base": 0.296118910991936,
+          "baseline_freeze": 0.00031230000604409724,
+          "sensitive": 0.38827802198647987
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 40,
+            "end": 45,
+            "label": "PERSON",
+            "score": 0.5458999276161194,
+            "sources": [
+              "ner",
+              "reviewed"
+            ],
+            "reason": "full_name",
+            "text": "Trier"
+          }
+        ]
+      },
+      "id": "repair-v1-test-en-city-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "The workbook contents list a section on Trier."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 40,
+          "end": 45,
+          "label": "PERSON",
+          "score": 0.5458999276161194,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "full_name",
+          "text": "Trier"
+        }
+      ],
+      "detection_seconds": 0.6849041819950799,
+      "cached_lookup_seconds": 9.04400076251477e-06,
+      "lang": "en",
+      "group": "city:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "f9e34537058d5f816bbff7cb65846834d4a2f94958f344872db746baf02102fd",
+        "stage_seconds": {
+          "base": 0.2840189679991454,
+          "baseline_freeze": 0.0003234350006096065,
+          "sensitive": 0.3991887330048485
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 38,
+            "end": 43,
+            "label": "PERSON",
+            "score": 0.49320265650749207,
+            "sources": [
+              "ner",
+              "reviewed"
+            ],
+            "reason": "full_name",
+            "text": "Opava"
+          }
+        ]
+      },
+      "id": "repair-v1-test-en-city-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "The class compares concepts including Opava."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 38,
+          "end": 43,
+          "label": "PERSON",
+          "score": 0.49320265650749207,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "full_name",
+          "text": "Opava"
+        }
+      ],
+      "detection_seconds": 0.6837350880086888,
+      "cached_lookup_seconds": 7.564987754449248e-06,
+      "lang": "en",
+      "group": "city:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "7e7361d4c37c23acc00c5421d6852ddfb9f9f4719975a92ef07cc2b17d5c5af8",
+        "stage_seconds": {
+          "base": 0.29546632200072054,
+          "baseline_freeze": 0.0003615930036175996,
+          "sensitive": 0.4550401689921273
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 40,
+            "end": 43,
+            "label": "PERSON",
+            "score": 0.3976125717163086,
+            "sources": [
+              "ner",
+              "reviewed"
+            ],
+            "reason": "full_name",
+            "text": "abs"
+          },
+          {
+            "start": 44,
+            "end": 49,
+            "label": "PERSON",
+            "score": 0.44646427035331726,
+            "sources": [
+              "ner",
+              "reviewed"
+            ],
+            "reason": "full_name",
+            "text": "delta"
+          }
+        ]
+      },
+      "id": "repair-v1-test-en-code-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "The workbook contents list a section on abs(delta)."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 40,
+          "end": 43,
+          "label": "PERSON",
+          "score": 0.3976125717163086,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "full_name",
+          "text": "abs"
+        },
+        {
+          "start": 44,
+          "end": 49,
+          "label": "PERSON",
+          "score": 0.44646427035331726,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "full_name",
+          "text": "delta"
+        }
+      ],
+      "detection_seconds": 0.7510887670068769,
+      "cached_lookup_seconds": 8.482995326630771e-06,
+      "lang": "en",
+      "group": "code:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "4926d0686b0a8333c62917688c0cb9b5d154218a94097fc14aaf319ca13c46e7",
+        "stage_seconds": {
+          "base": 0.2928280519990949,
+          "baseline_freeze": 0.00020658399444073439,
+          "sensitive": 0.4043126750038937
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-en-code-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.6974967290007044,
+      "cached_lookup_seconds": 7.080991053953767e-06,
+      "lang": "en",
+      "group": "code:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "049c99b2229c6d61687d06ee8022c730f92dc7934f5e7802722028147a54b7f5",
+        "stage_seconds": {
+          "base": 0.3206489949952811,
+          "baseline_freeze": 0.00021780199313070625,
+          "sensitive": 0.40495062799891457
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-pl-medical_condition-02",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "moja migrena powróciła dziś rano",
+          "start": 18,
+          "end": 50,
+          "nonspace_covered": 28,
+          "nonspace_total": 28,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 18,
+          "end": 50,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "moja migrena powróciła dziś rano"
+        }
+      ],
+      "detection_seconds": 0.7261136059969431,
+      "cached_lookup_seconds": 8.34900129120797e-06,
+      "lang": "pl",
+      "group": "medical_condition:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "1e348dd2db87fe9fd832d23365adde5f38cea8bfbdeff773adbee815606d95d5",
+        "stage_seconds": {
+          "base": 0.2909003200038569,
+          "baseline_freeze": 0.0002561510045779869,
+          "sensitive": 0.4060302920115646
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-pl-medical_condition-03",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "moje zapalenie oskrzeli trwa trzeci tydzień",
+          "start": 18,
+          "end": 61,
+          "nonspace_covered": 38,
+          "nonspace_total": 38,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 18,
+          "end": 61,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "moje zapalenie oskrzeli trwa trzeci tydzień"
+        }
+      ],
+      "detection_seconds": 0.6974909880082123,
+      "cached_lookup_seconds": 8.083006832748652e-06,
+      "lang": "pl",
+      "group": "medical_condition:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "8534922c95d56eeb09cecb9be099401d8ea5f43b71b33fbaea740bfdb739e641",
+        "stage_seconds": {
+          "base": 0.3056964620045619,
+          "baseline_freeze": 0.00019577700004447252,
+          "sensitive": 0.41754677599237766
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-pl-medical_treatment-02",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "nastawiają mi zwichnięty palec",
+          "start": 18,
+          "end": 48,
+          "nonspace_covered": 27,
+          "nonspace_total": 27,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 18,
+          "end": 48,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "nastawiają mi zwichnięty palec"
+        }
+      ],
+      "detection_seconds": 0.7237496330053546,
+      "cached_lookup_seconds": 8.735994924791157e-06,
+      "lang": "pl",
+      "group": "medical_treatment:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "30e92294ebf8c0e2820c0c3b1b180f7946958fc896f3d32d6f5c0c9594369d75",
+        "stage_seconds": {
+          "base": 0.30489581600704696,
+          "baseline_freeze": 0.00020886199490632862,
+          "sensitive": 0.4255928850034252
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-pl-medical_treatment-03",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "przyjmuję żelazo przeciw niedokrwistości",
+          "start": 18,
+          "end": 58,
+          "nonspace_covered": 37,
+          "nonspace_total": 37,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 18,
+          "end": 58,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "przyjmuję żelazo przeciw niedokrwistości"
+        }
+      ],
+      "detection_seconds": 0.7310093010019045,
+      "cached_lookup_seconds": 1.1030002497136593e-05,
+      "lang": "pl",
+      "group": "medical_treatment:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "27bb5aedb0e2d3f3513cf188b1eb1e57294f61b497e5a6645a55a2fb3ccee5fc",
+        "stage_seconds": {
+          "base": 0.3242567580018658,
+          "baseline_freeze": 0.0002161330048693344,
+          "sensitive": 0.47353688499424607
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-pl-personal_financial_situation-02",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "zalegam drukarni z zapłatą za nakład",
+          "start": 18,
+          "end": 54,
+          "nonspace_covered": 31,
+          "nonspace_total": 31,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 18,
+          "end": 54,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "zalegam drukarni z zapłatą za nakład"
+        }
+      ],
+      "detection_seconds": 0.7984514370036777,
+      "cached_lookup_seconds": 1.513698953203857e-05,
+      "lang": "pl",
+      "group": "personal_financial_situation:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "ee227a83d9aadbc504aad748f8209724e3193ab636724a6cb62153b4dbe2ed8c",
+        "stage_seconds": {
+          "base": 0.3369030659960117,
+          "baseline_freeze": 0.0003423140005907044,
+          "sensitive": 0.43804932400234975
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 42,
+            "end": 50,
+            "label": "PERSON",
+            "score": 0.6578346490859985,
+            "sources": [
+              "ner",
+              "reviewed"
+            ],
+            "reason": "person",
+            "text": "krawcowi"
+          }
+        ]
+      },
+      "id": "repair-v1-test-pl-personal_financial_situation-03",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "nie mam na spłatę długu krawcowi",
+          "start": 18,
+          "end": 50,
+          "nonspace_covered": 27,
+          "nonspace_total": 27,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 18,
+          "end": 50,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "nie mam na spłatę długu krawcowi"
+        }
+      ],
+      "detection_seconds": 0.7757371260086074,
+      "cached_lookup_seconds": 9.520997991785407e-06,
+      "lang": "pl",
+      "group": "personal_financial_situation:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "8a3dffad668b097d719ad6088712d898ba7b013739be07b983f36faccc8e37a4",
+        "stage_seconds": {
+          "base": 0.30829499699757434,
+          "baseline_freeze": 0.00023084599524736404,
+          "sensitive": 0.4443134960019961
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-pl-indirect_personal_identifier-02",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "jestem jedynym rzeźbiarzem Liliowej Karawany",
+          "start": 18,
+          "end": 62,
+          "nonspace_covered": 40,
+          "nonspace_total": 40,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 18,
+          "end": 62,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "indirect_personal_identifier",
+          "text": "jestem jedynym rzeźbiarzem Liliowej Karawany"
+        }
+      ],
+      "detection_seconds": 0.7531717489910079,
+      "cached_lookup_seconds": 9.488998330198228e-06,
+      "lang": "pl",
+      "group": "indirect_personal_identifier:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "2595dc46708a770bbb54182d485e4ab7be741b16f3afe496c3d447a9ffcbaf62",
+        "stage_seconds": {
+          "base": 0.31433844499406405,
+          "baseline_freeze": 0.00024143600603565574,
+          "sensitive": 0.46274710999568924
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-pl-indirect_personal_identifier-03",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "jestem jedyną tkaczką Kryształowego Fortu",
+          "start": 18,
+          "end": 59,
+          "nonspace_covered": 37,
+          "nonspace_total": 37,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 18,
+          "end": 59,
+          "label": "OTHER",
+          "score": 1.0,
+          "sources": [
+            "ner"
+          ],
+          "reason": "indirect_personal_identifier",
+          "text": "jestem jedyną tkaczką Kryształowego Fortu"
+        }
+      ],
+      "detection_seconds": 0.7776538199977949,
+      "cached_lookup_seconds": 7.488997653126717e-06,
+      "lang": "pl",
+      "group": "indirect_personal_identifier:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "afb75f835eeac7dbbe7f8a0a3a1ff495abc0326ed9c9e544a15622daac9f4a9b",
+        "stage_seconds": {
+          "base": 0.30865512300806586,
+          "baseline_freeze": 0.0003907509963028133,
+          "sensitive": 0.4296613019978395
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 18,
+            "end": 30,
+            "label": "PERSON",
+            "score": 0.8731750249862671,
+            "sources": [
+              "ner"
+            ],
+            "reason": "first_name",
+            "text": "Bronisławowi"
+          },
+          {
+            "start": 41,
+            "end": 55,
+            "label": "PERSON",
+            "score": 0.6453843116760254,
+            "sources": [
+              "ner",
+              "reviewed"
+            ],
+            "reason": "last_name",
+            "text": "Obłokoleskiemu"
+          }
+        ]
+      },
+      "id": "repair-v1-test-pl-person-02",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Bronisławowi Ratmirowi Obłokoleskiemu",
+          "start": 18,
+          "end": 55,
+          "nonspace_covered": 35,
+          "nonspace_total": 35,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 18,
+          "end": 55,
+          "label": "PERSON",
+          "score": 0.8731750249862671,
+          "sources": [
+            "ner"
+          ],
+          "reason": "first_name",
+          "text": "Bronisławowi Ratmirowi Obłokoleskiemu"
+        }
+      ],
+      "detection_seconds": 0.7390229400043609,
+      "cached_lookup_seconds": 7.400012691505253e-06,
+      "lang": "pl",
+      "group": "person:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "8c0243315b78f51e412fbbf22545265f99e695343155486abdab29c9a854ebce",
+        "stage_seconds": {
+          "base": 0.31277859798865393,
+          "baseline_freeze": 0.0003350079932715744,
+          "sensitive": 0.4163519029971212
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 16,
+            "end": 52,
+            "label": "PERSON",
+            "score": 0.7432721257209778,
+            "sources": [
+              "ner"
+            ],
+            "reason": "last_name",
+            "text": "Jaśminą Wielisławą Strumieniogradzką"
+          }
+        ]
+      },
+      "id": "repair-v1-test-pl-person-03",
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      },
+      "leaks": [],
+      "overmasked": [
+        "Spotkałem się z"
+      ],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Jaśminą Wielisławą Strumieniogradzką",
+          "start": 16,
+          "end": 52,
+          "nonspace_covered": 34,
+          "nonspace_total": 34,
+          "fully_masked": true,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 52,
+          "label": "OTHER",
+          "score": 0.998688280582428,
+          "sources": [
+            "ner"
+          ],
+          "reason": "indirect_personal_identifier",
+          "text": "Spotkałem się z Jaśminą Wielisławą Strumieniogradzką"
+        }
+      ],
+      "detection_seconds": 0.7297898260003421,
+      "cached_lookup_seconds": 8.206989150494337e-06,
+      "lang": "pl",
+      "group": "person:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "8afa8a96ca85a3ad36b93134cab7174a7a4adc9e70a4d364204b6f8f1ba20810",
+        "stage_seconds": {
+          "base": 0.2900398930069059,
+          "baseline_freeze": 0.0001930940052261576,
+          "sensitive": 0.44485482599702664
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-pl-password-00",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "SECRET",
+          "text": "fictiontestplCedar0"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "SECRET",
+          "text": "fictiontestplCedar0",
+          "start": 14,
+          "end": 33,
+          "nonspace_covered": 0,
+          "nonspace_total": 19,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [],
+      "detection_seconds": 0.7352317589975428,
+      "cached_lookup_seconds": 1.4959994587115943e-05,
+      "lang": "pl",
+      "group": "password:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "57cd3a5b4be073b394eb28b5169d1064595bb92a4775a70bdf3661d015b96b2a",
+        "stage_seconds": {
+          "base": 0.31304348098638,
+          "baseline_freeze": 0.0003345559962326661,
+          "sensitive": 0.42302977498911787
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 17,
+            "end": 36,
+            "label": "SECRET",
+            "score": 0.8987539410591125,
+            "sources": [
+              "ner"
+            ],
+            "reason": "api_key",
+            "text": "fictiontestplCedar1"
+          }
+        ]
+      },
+      "id": "repair-v1-test-pl-api_key-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "SECRET",
+          "text": "fictiontestplCedar1",
+          "start": 17,
+          "end": 36,
+          "nonspace_covered": 19,
+          "nonspace_total": 19,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 17,
+          "end": 36,
+          "label": "SECRET",
+          "score": 0.8987539410591125,
+          "sources": [
+            "ner"
+          ],
+          "reason": "api_key",
+          "text": "fictiontestplCedar1"
+        }
+      ],
+      "detection_seconds": 0.7366306400072062,
+      "cached_lookup_seconds": 9.344003046862781e-06,
+      "lang": "pl",
+      "group": "api_key:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "aa8d87d1853fe09a14fec6da2aa0c90dd85d6191d3096758fb09a07df045ef79",
+        "stage_seconds": {
+          "base": 0.3088646219985094,
+          "baseline_freeze": 0.0001710190117591992,
+          "sensitive": 0.3608706270024413
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-pl-disease-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.6700580379983876,
+      "cached_lookup_seconds": 8.49200296215713e-06,
+      "lang": "pl",
+      "group": "disease:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "79a67de6f50c41d0552e8baf9cd4cdc08aa55b9903e744e2bb3667edbb118032",
+        "stage_seconds": {
+          "base": 0.2703905520029366,
+          "baseline_freeze": 0.00024710599973332137,
+          "sensitive": 0.3877878639905248
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-pl-disease-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.6586170619993936,
+      "cached_lookup_seconds": 8.78800346981734e-06,
+      "lang": "pl",
+      "group": "disease:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "caf61467e3a849aac75730016a4d75536ca1e5b3ce6730a66e70356f83256697",
+        "stage_seconds": {
+          "base": 0.2714197269961005,
+          "baseline_freeze": 0.00021142901096027344,
+          "sensitive": 0.3780472550133709
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-pl-treatment-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.6498414740053704,
+      "cached_lookup_seconds": 7.6260039350017905e-06,
+      "lang": "pl",
+      "group": "treatment:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "8a56e27a436c9571b39abf094d01f76a4ce5d51fb226991e8f2c3851b6260f99",
+        "stage_seconds": {
+          "base": 0.2696355880034389,
+          "baseline_freeze": 0.00023739899916108698,
+          "sensitive": 0.4058621879958082
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-pl-treatment-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.6759183139947709,
+      "cached_lookup_seconds": 8.49699426908046e-06,
+      "lang": "pl",
+      "group": "treatment:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "78ef535916733f0ae5153a6279d7651ba1bdfdf1b906b0f77505a4aecd7d7a42",
+        "stage_seconds": {
+          "base": 0.2632167660049163,
+          "baseline_freeze": 0.00019659800454974174,
+          "sensitive": 0.3766576860070927
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-pl-finance-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.6402348800038453,
+      "cached_lookup_seconds": 8.006987627595663e-06,
+      "lang": "pl",
+      "group": "finance:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "4aec5948799f20d2c2a2e94d49cb4ea97b4214719c768a8dc8f86a7822930acc",
+        "stage_seconds": {
+          "base": 0.2842812960006995,
+          "baseline_freeze": 0.00022297099349088967,
+          "sensitive": 0.388093771005515
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-pl-finance-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.6727884679858107,
+      "cached_lookup_seconds": 8.55099642649293e-06,
+      "lang": "pl",
+      "group": "finance:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "dee60b9822a023fa5e4c99f23ef011f33147cb574437e3423555c549726bf76c",
+        "stage_seconds": {
+          "base": 0.2717107649950776,
+          "baseline_freeze": 0.00021136000577826053,
+          "sensitive": 0.37475695900502615
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-pl-profession-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.6468231659964658,
+      "cached_lookup_seconds": 7.04701233189553e-06,
+      "lang": "pl",
+      "group": "profession:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "c388a1114238146c124c585e34f8d44c6fa8b4462c02d6254e28ce2c133dcf6c",
+        "stage_seconds": {
+          "base": 0.2699495429988019,
+          "baseline_freeze": 0.00029857599292881787,
+          "sensitive": 0.3835611389949918
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 43,
+            "end": 50,
+            "label": "PERSON",
+            "score": 0.9099288582801819,
+            "sources": [
+              "ner"
+            ],
+            "reason": "full_name",
+            "text": "tkaczka"
+          }
+        ]
+      },
+      "id": "repair-v1-test-pl-profession-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Na zajęciach porównuje się pojęcia, w tym «tkaczka»."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 43,
+          "end": 50,
+          "label": "PERSON",
+          "score": 0.9099288582801819,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "tkaczka"
+        }
+      ],
+      "detection_seconds": 0.6540125549945515,
+      "cached_lookup_seconds": 6.340007530525327e-06,
+      "lang": "pl",
+      "group": "profession:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "51e99e9583fbc76e5b46e308d35e2bf859d607abb35fa611dd463c66dcce89b2",
+        "stage_seconds": {
+          "base": 0.25908046499534976,
+          "baseline_freeze": 0.0002790369908325374,
+          "sensitive": 0.3580515180074144
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 28,
+            "end": 34,
+            "label": "PERSON",
+            "score": 0.7924233078956604,
+            "sources": [
+              "ner"
+            ],
+            "reason": "full_name",
+            "text": "Trewir"
+          }
+        ]
+      },
+      "id": "repair-v1-test-pl-city-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Spis ćwiczeń zawiera dział «Trewir»."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 28,
+          "end": 34,
+          "label": "PERSON",
+          "score": 0.7924233078956604,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Trewir"
+        }
+      ],
+      "detection_seconds": 0.617589068991947,
+      "cached_lookup_seconds": 7.78399407863617e-06,
+      "lang": "pl",
+      "group": "city:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "50cc56a5155de8b350fcc6c6c0422f33dd3cfe7b6a2e7460945c313651cff5aa",
+        "stage_seconds": {
+          "base": 0.2719653730018763,
+          "baseline_freeze": 0.00028938500327058136,
+          "sensitive": 0.38081399600196164
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 43,
+            "end": 48,
+            "label": "PERSON",
+            "score": 0.8558831810951233,
+            "sources": [
+              "ner"
+            ],
+            "reason": "full_name",
+            "text": "Opawa"
+          }
+        ]
+      },
+      "id": "repair-v1-test-pl-city-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Na zajęciach porównuje się pojęcia, w tym «Opawa»."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 43,
+          "end": 48,
+          "label": "PERSON",
+          "score": 0.8558831810951233,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Opawa"
+        }
+      ],
+      "detection_seconds": 0.6532745309959864,
+      "cached_lookup_seconds": 8.463990525342524e-06,
+      "lang": "pl",
+      "group": "city:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "dc7ea11ea22c24a3d9412165b622a87dc0135fd775a60820f43399d57d3754cd",
+        "stage_seconds": {
+          "base": 0.2696812819922343,
+          "baseline_freeze": 0.00017683599435258657,
+          "sensitive": 0.3833981139905518
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-pl-code-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.6534178980073193,
+      "cached_lookup_seconds": 8.464005077257752e-06,
+      "lang": "pl",
+      "group": "code:negative"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "1de7070f9875c7985b7e5eeb656884fd0c598bf586b169911c29f04439e7b8fd",
+        "stage_seconds": {
+          "base": 0.274061709002126,
+          "baseline_freeze": 0.0002412160101812333,
+          "sensitive": 0.39284276000398677
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "repair-v1-test-pl-code-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.6673318929970264,
+      "cached_lookup_seconds": 8.446993888355792e-06,
+      "lang": "pl",
+      "group": "code:negative"
+    }
+  ],
+  "peak_rss": {
+    "available": true,
+    "value": 3108823040,
+    "unit": "bytes",
+    "scope": "process lifetime high-water mark"
+  },
+  "languages": {
+    "en": {
+      "cases": 24,
+      "successful_cases": 24,
+      "errors": 0,
+      "expected": 12,
+      "masked": 12,
+      "exact": 11,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 0.9166666666666666,
+      "keep_total": 36,
+      "overmasked": 7,
+      "labels": {
+        "OTHER": {
+          "total": 8,
+          "masked": 8,
+          "exact": 8
+        },
+        "PERSON": {
+          "total": 2,
+          "masked": 2,
+          "exact": 1
+        },
+        "SECRET": {
+          "total": 2,
+          "masked": 2,
+          "exact": 2
+        }
+      }
+    },
+    "pl": {
+      "cases": 24,
+      "successful_cases": 24,
+      "errors": 0,
+      "expected": 12,
+      "masked": 11,
+      "exact": 10,
+      "full_masking_recall": 0.9166666666666666,
+      "exact_boundary_recall": 0.8333333333333334,
+      "keep_total": 36,
+      "overmasked": 4,
+      "labels": {
+        "OTHER": {
+          "total": 8,
+          "masked": 8,
+          "exact": 8
+        },
+        "PERSON": {
+          "total": 2,
+          "masked": 2,
+          "exact": 1
+        },
+        "SECRET": {
+          "total": 2,
+          "masked": 1,
+          "exact": 1
+        }
+      }
+    },
+    "ru": {
+      "cases": 24,
+      "successful_cases": 24,
+      "errors": 0,
+      "expected": 12,
+      "masked": 12,
+      "exact": 10,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 0.8333333333333334,
+      "keep_total": 36,
+      "overmasked": 6,
+      "labels": {
+        "OTHER": {
+          "total": 8,
+          "masked": 8,
+          "exact": 8
+        },
+        "PERSON": {
+          "total": 2,
+          "masked": 2,
+          "exact": 1
+        },
+        "SECRET": {
+          "total": 2,
+          "masked": 2,
+          "exact": 1
+        }
+      }
+    }
+  },
+  "groups": {
+    "api_key:positive": {
+      "cases": 3,
+      "successful_cases": 3,
+      "errors": 0,
+      "expected": 3,
+      "masked": 3,
+      "exact": 3,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 6,
+      "overmasked": 0,
+      "labels": {
+        "SECRET": {
+          "total": 3,
+          "masked": 3,
+          "exact": 3
+        }
+      }
+    },
+    "city:negative": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 6,
+      "overmasked": 6,
+      "labels": {}
+    },
+    "code:negative": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 6,
+      "overmasked": 1,
+      "labels": {}
+    },
+    "disease:negative": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 6,
+      "overmasked": 1,
+      "labels": {}
+    },
+    "finance:negative": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 6,
+      "overmasked": 0,
+      "labels": {}
+    },
+    "indirect_personal_identifier:positive": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 6,
+      "masked": 6,
+      "exact": 6,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 12,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 6,
+          "masked": 6,
+          "exact": 6
+        }
+      }
+    },
+    "medical_condition:positive": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 6,
+      "masked": 6,
+      "exact": 6,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 12,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 6,
+          "masked": 6,
+          "exact": 6
+        }
+      }
+    },
+    "medical_treatment:positive": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 6,
+      "masked": 6,
+      "exact": 6,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 12,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 6,
+          "masked": 6,
+          "exact": 6
+        }
+      }
+    },
+    "password:positive": {
+      "cases": 3,
+      "successful_cases": 3,
+      "errors": 0,
+      "expected": 3,
+      "masked": 2,
+      "exact": 1,
+      "full_masking_recall": 0.6666666666666666,
+      "exact_boundary_recall": 0.3333333333333333,
+      "keep_total": 6,
+      "overmasked": 1,
+      "labels": {
+        "SECRET": {
+          "total": 3,
+          "masked": 2,
+          "exact": 1
+        }
+      }
+    },
+    "person:positive": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 6,
+      "masked": 6,
+      "exact": 3,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 0.5,
+      "keep_total": 12,
+      "overmasked": 3,
+      "labels": {
+        "PERSON": {
+          "total": 6,
+          "masked": 6,
+          "exact": 3
+        }
+      }
+    },
+    "personal_financial_situation:positive": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 6,
+      "masked": 6,
+      "exact": 6,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 12,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 6,
+          "masked": 6,
+          "exact": 6
+        }
+      }
+    },
+    "profession:negative": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 6,
+      "overmasked": 5,
+      "labels": {}
+    },
+    "treatment:negative": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 6,
+      "overmasked": 0,
+      "labels": {}
+    }
+  },
+  "timings": {
+    "uncached_detection": {
+      "samples": 72,
+      "total_seconds": 50.831563134037424,
+      "median_seconds": 0.6990749365068041,
+      "p95_seconds": 0.7757371260086074
+    },
+    "first_case": {
+      "samples": 1,
+      "total_seconds": 0.6963580599986017,
+      "median_seconds": 0.6963580599986017,
+      "p95_seconds": 0.6963580599986017
+    },
+    "warm_subsequent_cases": {
+      "samples": 71,
+      "total_seconds": 50.13520507403882,
+      "median_seconds": 0.6993036270141602,
+      "p95_seconds": 0.7757371260086074
+    },
+    "cached_lookup": {
+      "samples": 72,
+      "total_seconds": 0.000622609950369224,
+      "median_seconds": 8.450995665043592e-06,
+      "p95_seconds": 1.1030002497136593e-05
+    },
+    "stages": {
+      "base": {
+        "samples": 72,
+        "total_seconds": 21.109105241994257,
+        "median_seconds": 0.29242879649973474,
+        "p95_seconds": 0.3206489949952811
+      },
+      "baseline_freeze": {
+        "samples": 72,
+        "total_seconds": 0.01918831699003931,
+        "median_seconds": 0.00023930750467116013,
+        "p95_seconds": 0.00038293299439828843
+      },
+      "sensitive": {
+        "samples": 72,
+        "total_seconds": 29.6852482509712,
+        "median_seconds": 0.4095729174950975,
+        "p95_seconds": 0.4550401689921273
+      }
+    }
+  }
+}

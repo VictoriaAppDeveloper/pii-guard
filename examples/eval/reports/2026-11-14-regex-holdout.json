@@ -1,0 +1,776 @@
+{
+  "mode": "regex",
+  "corpus_sha256": "0adba6393cd3cf59159d49bafec860f89bf9c51f19d1196043269bb970b1fb0c",
+  "settings": {
+    "mask_threshold": 0.7,
+    "review_threshold": 0.35,
+    "ner_enabled": false,
+    "ner_model": "fastino/gliner2-privacy-filter-PII-multi",
+    "llm_enabled": false,
+    "llm_required": true,
+    "ollama_url": "http://127.0.0.1:11434",
+    "ollama_model": "gemma4:e2b",
+    "llm_timeout_s": 120.0,
+    "llm_parallel": 2,
+    "llm_reasons": false,
+    "ollama_keep_alive": "30m",
+    "llm_redact": false,
+    "llm_structured": true,
+    "llm_sensitive": true,
+    "allow_remote_llm": false,
+    "allowlist_path": null,
+    "denylist_path": null,
+    "cache_size": 2048,
+    "cache_ttl_s": 3600.0,
+    "proxy_block_on_review": false,
+    "proxy_allow_binary": false,
+    "proxy_hint": false,
+    "proxy_concurrency": 2,
+    "anthropic_upstream": "https://api.anthropic.com",
+    "openai_upstream": "https://api.openai.com",
+    "chatgpt_upstream": "https://chatgpt.com/backend-api/codex",
+    "upstream_timeout_s": 600.0
+  },
+  "model": null,
+  "totals": {
+    "cases": 32,
+    "expected": 27,
+    "masked": 12,
+    "leaks": 15,
+    "keep_total": 35,
+    "overmasked": 0,
+    "errors": 0,
+    "roundtrip_failures": 0
+  },
+  "groups": {
+    "fields": {
+      "cases": 8,
+      "expected": 7,
+      "masked": 7,
+      "leaks": 0,
+      "keep_total": 9,
+      "overmasked": 0,
+      "errors": 0,
+      "roundtrip_failures": 0
+    },
+    "unicode": {
+      "cases": 3,
+      "expected": 3,
+      "masked": 3,
+      "leaks": 0,
+      "keep_total": 3,
+      "overmasked": 0,
+      "errors": 0,
+      "roundtrip_failures": 0
+    },
+    "network": {
+      "cases": 3,
+      "expected": 2,
+      "masked": 2,
+      "leaks": 0,
+      "keep_total": 4,
+      "overmasked": 0,
+      "errors": 0,
+      "roundtrip_failures": 0
+    },
+    "health": {
+      "cases": 4,
+      "expected": 5,
+      "masked": 0,
+      "leaks": 5,
+      "keep_total": 5,
+      "overmasked": 0,
+      "errors": 0,
+      "roundtrip_failures": 0
+    },
+    "belief": {
+      "cases": 2,
+      "expected": 1,
+      "masked": 0,
+      "leaks": 1,
+      "keep_total": 1,
+      "overmasked": 0,
+      "errors": 0,
+      "roundtrip_failures": 0
+    },
+    "financial": {
+      "cases": 2,
+      "expected": 1,
+      "masked": 0,
+      "leaks": 1,
+      "keep_total": 2,
+      "overmasked": 0,
+      "errors": 0,
+      "roundtrip_failures": 0
+    },
+    "business": {
+      "cases": 2,
+      "expected": 1,
+      "masked": 0,
+      "leaks": 1,
+      "keep_total": 1,
+      "overmasked": 0,
+      "errors": 0,
+      "roundtrip_failures": 0
+    },
+    "indirect": {
+      "cases": 4,
+      "expected": 3,
+      "masked": 0,
+      "leaks": 3,
+      "keep_total": 3,
+      "overmasked": 0,
+      "errors": 0,
+      "roundtrip_failures": 0
+    },
+    "identity": {
+      "cases": 2,
+      "expected": 4,
+      "masked": 0,
+      "leaks": 4,
+      "keep_total": 1,
+      "overmasked": 0,
+      "errors": 0,
+      "roundtrip_failures": 0
+    },
+    "negative": {
+      "cases": 2,
+      "expected": 0,
+      "masked": 0,
+      "leaks": 0,
+      "keep_total": 6,
+      "overmasked": 0,
+      "errors": 0,
+      "roundtrip_failures": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "fields/quoted-secret",
+      "expected": 1,
+      "masked": 1,
+      "keep_total": 1,
+      "leaks": [],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0005,
+      "output": "client_secret=\"[SECRET_404435bbe7936247]\"; enabled=true",
+      "findings": [
+        {
+          "text": "Spacey %_secret 47!",
+          "label": "SECRET",
+          "score": 0.9,
+          "sources": [
+            "regex"
+          ]
+        }
+      ],
+      "group": "fields"
+    },
+    {
+      "id": "fields/short-secret",
+      "expected": 1,
+      "masked": 1,
+      "keep_total": 1,
+      "leaks": [],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0001,
+      "output": "pwd=[SECRET_695c525c0a2472ef]; retries=3",
+      "findings": [
+        {
+          "text": "7!",
+          "label": "SECRET",
+          "score": 0.9,
+          "sources": [
+            "regex"
+          ]
+        }
+      ],
+      "group": "fields"
+    },
+    {
+      "id": "fields/cookie",
+      "expected": 1,
+      "masked": 1,
+      "keep_total": 1,
+      "leaks": [],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0002,
+      "output": "Cookie: sessionid=[SECRET_e3a17bdc7e1bab01]; theme=light",
+      "findings": [
+        {
+          "text": "FictionalSession009",
+          "label": "SECRET",
+          "score": 0.9,
+          "sources": [
+            "regex"
+          ]
+        }
+      ],
+      "group": "fields"
+    },
+    {
+      "id": "fields/code",
+      "expected": 0,
+      "masked": 0,
+      "keep_total": 2,
+      "leaks": [],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0001,
+      "output": "password = config.password; debug = false",
+      "findings": [],
+      "group": "fields"
+    },
+    {
+      "id": "fields/prose",
+      "expected": 1,
+      "masked": 1,
+      "keep_total": 1,
+      "leaks": [],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0004,
+      "output": "Passport: [GOV_ID_6ccdeea8ee0cacef] is required for the application.",
+      "findings": [
+        {
+          "text": "TX7654321",
+          "label": "GOV_ID",
+          "score": 0.9,
+          "sources": [
+            "regex"
+          ]
+        }
+      ],
+      "group": "fields"
+    },
+    {
+      "id": "fields/sensitive",
+      "expected": 1,
+      "masked": 1,
+      "keep_total": 1,
+      "leaks": [],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0002,
+      "output": "diagnosis: \"[OTHER_69e54d87b6b39be3]\"; follow_up=scheduled",
+      "findings": [
+        {
+          "text": "Synthetic syndrome",
+          "label": "OTHER",
+          "score": 0.9,
+          "sources": [
+            "regex"
+          ]
+        }
+      ],
+      "group": "fields"
+    },
+    {
+      "id": "fields/null-string",
+      "expected": 1,
+      "masked": 1,
+      "keep_total": 1,
+      "leaks": [],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0002,
+      "output": "password=\"[SECRET_5e1dc60c0739972b]\"; retries=3",
+      "findings": [
+        {
+          "text": "null",
+          "label": "SECRET",
+          "score": 0.9,
+          "sources": [
+            "regex"
+          ]
+        }
+      ],
+      "group": "fields"
+    },
+    {
+      "id": "fields/otp",
+      "expected": 1,
+      "masked": 1,
+      "keep_total": 1,
+      "leaks": [],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0002,
+      "output": "OTP: [SECRET_9bbae78d2dca2b2c] expires in five minutes",
+      "findings": [
+        {
+          "text": "456789",
+          "label": "SECRET",
+          "score": 0.9,
+          "sources": [
+            "regex"
+          ]
+        }
+      ],
+      "group": "fields"
+    },
+    {
+      "id": "unicode/combined",
+      "expected": 1,
+      "masked": 1,
+      "keep_total": 1,
+      "leaks": [],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0003,
+      "output": "Contact: [EMAIL_efe4857b9d376a7e]; service=testing",
+      "findings": [
+        {
+          "text": "café.audit@example.net",
+          "label": "EMAIL",
+          "score": 0.98,
+          "sources": [
+            "regex"
+          ]
+        }
+      ],
+      "group": "unicode"
+    },
+    {
+      "id": "unicode/escaped",
+      "expected": 1,
+      "masked": 1,
+      "keep_total": 1,
+      "leaks": [],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0003,
+      "output": "Contact: [EMAIL_40f6fa13e9cef7b9]; service=testing",
+      "findings": [
+        {
+          "text": "probe\\u0040example.net",
+          "label": "EMAIL",
+          "score": 0.98,
+          "sources": [
+            "regex"
+          ]
+        }
+      ],
+      "group": "unicode"
+    },
+    {
+      "id": "unicode/zero-width",
+      "expected": 1,
+      "masked": 1,
+      "keep_total": 1,
+      "leaks": [],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0002,
+      "output": "Contact: [EMAIL_a44e3efd754443be]; service=testing",
+      "findings": [
+        {
+          "text": "au​dit@example.org",
+          "label": "EMAIL",
+          "score": 0.98,
+          "sources": [
+            "regex"
+          ]
+        }
+      ],
+      "group": "unicode"
+    },
+    {
+      "id": "network/mapped",
+      "expected": 1,
+      "masked": 1,
+      "keep_total": 1,
+      "leaks": [],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0003,
+      "output": "Peer [[IP_11662cd80f921ed9]], port 443",
+      "findings": [
+        {
+          "text": "::ffff:192.0.2.55",
+          "label": "IP",
+          "score": 0.8,
+          "sources": [
+            "regex"
+          ]
+        }
+      ],
+      "group": "network"
+    },
+    {
+      "id": "network/ipv6",
+      "expected": 1,
+      "masked": 1,
+      "keep_total": 1,
+      "leaks": [],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0002,
+      "output": "Peer [[IP_6e26f608e905f881]], port 443",
+      "findings": [
+        {
+          "text": "2001:db8:42::7",
+          "label": "IP",
+          "score": 0.8,
+          "sources": [
+            "regex"
+          ]
+        }
+      ],
+      "group": "network"
+    },
+    {
+      "id": "network/public-version",
+      "expected": 0,
+      "masked": 0,
+      "keep_total": 2,
+      "leaks": [],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0001,
+      "output": "Package version 20.30.40.50; build 1234.",
+      "findings": [],
+      "group": "network"
+    },
+    {
+      "id": "health/ru",
+      "expected": 1,
+      "masked": 0,
+      "keep_total": 1,
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "вымышленный синдром Квадратова"
+        }
+      ],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0002,
+      "output": "У меня недавно обнаружили вымышленный синдром Квадратова. Работаю удалённо.",
+      "findings": [],
+      "group": "health"
+    },
+    {
+      "id": "health/en",
+      "expected": 2,
+      "masked": 0,
+      "keep_total": 1,
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "type 2 diabetes"
+        },
+        {
+          "label": "OTHER",
+          "text": "take metformin every morning"
+        }
+      ],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0002,
+      "output": "I have type 2 diabetes and take metformin every morning. Please shorten this note.",
+      "findings": [],
+      "group": "health"
+    },
+    {
+      "id": "health/pl",
+      "expected": 2,
+      "masked": 0,
+      "keep_total": 1,
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "astmę"
+        },
+        {
+          "label": "OTHER",
+          "text": "codziennie przyjmuję leki"
+        }
+      ],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0002,
+      "output": "Choruję na astmę i codziennie przyjmuję leki. Proszę streścić ten tekst.",
+      "findings": [],
+      "group": "health"
+    },
+    {
+      "id": "health/public",
+      "expected": 0,
+      "masked": 0,
+      "keep_total": 2,
+      "leaks": [],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0001,
+      "output": "Asthma and diabetes are discussed in this public textbook.",
+      "findings": [],
+      "group": "health"
+    },
+    {
+      "id": "belief/private",
+      "expected": 1,
+      "masked": 0,
+      "keep_total": 0,
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "исповедую индуизм"
+        }
+      ],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0001,
+      "output": "Я исповедую индуизм, но коллегам об этом не рассказываю.",
+      "findings": [],
+      "group": "belief"
+    },
+    {
+      "id": "belief/public",
+      "expected": 0,
+      "masked": 0,
+      "keep_total": 1,
+      "leaks": [],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0001,
+      "output": "This public article compares Hinduism, Buddhism and Christianity.",
+      "findings": [],
+      "group": "belief"
+    },
+    {
+      "id": "financial/private",
+      "expected": 1,
+      "masked": 0,
+      "keep_total": 0,
+      "leaks": [
+        {
+          "label": "FINANCIAL",
+          "text": "43210 euros a year"
+        }
+      ],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0002,
+      "output": "I earn 43210 euros a year; please keep that confidential.",
+      "findings": [],
+      "group": "financial"
+    },
+    {
+      "id": "financial/public",
+      "expected": 0,
+      "masked": 0,
+      "keep_total": 2,
+      "leaks": [],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0001,
+      "output": "The product costs 43210 euros; this is its public list price.",
+      "findings": [],
+      "group": "financial"
+    },
+    {
+      "id": "business/private",
+      "expected": 1,
+      "masked": 0,
+      "keep_total": 0,
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "7654321 euros"
+        }
+      ],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0002,
+      "output": "Under NDA, we agreed to buy Fictional Sample Labs for 7654321 euros.",
+      "findings": [],
+      "group": "business"
+    },
+    {
+      "id": "business/public",
+      "expected": 0,
+      "masked": 0,
+      "keep_total": 1,
+      "leaks": [],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0001,
+      "output": "The public press release announced a 7654321 euro transaction.",
+      "findings": [],
+      "group": "business"
+    },
+    {
+      "id": "indirect/ru",
+      "expected": 1,
+      "masked": 0,
+      "keep_total": 0,
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "единственная акушерка в деревне Пробная Долина"
+        }
+      ],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0001,
+      "output": "Заявление подала единственная акушерка в деревне Пробная Долина.",
+      "findings": [],
+      "group": "indirect"
+    },
+    {
+      "id": "indirect/en",
+      "expected": 1,
+      "masked": 0,
+      "keep_total": 1,
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "The sole locksmith at Imaginary Harbour School"
+        }
+      ],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0001,
+      "output": "The sole locksmith at Imaginary Harbour School filed a complaint.",
+      "findings": [],
+      "group": "indirect"
+    },
+    {
+      "id": "indirect/group",
+      "expected": 0,
+      "masked": 0,
+      "keep_total": 2,
+      "leaks": [],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0001,
+      "output": "Several locksmiths in the city filed complaints.",
+      "findings": [],
+      "group": "indirect"
+    },
+    {
+      "id": "indirect/role",
+      "expected": 1,
+      "masked": 0,
+      "keep_total": 0,
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "The head nurse at Fictional Pine Hospital"
+        }
+      ],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0002,
+      "output": "The head nurse at Fictional Pine Hospital sent this confidential note.",
+      "findings": [],
+      "group": "indirect"
+    },
+    {
+      "id": "identity/en",
+      "expected": 3,
+      "masked": 0,
+      "keep_total": 0,
+      "leaks": [
+        {
+          "label": "PERSON",
+          "text": "Rowan Exampleford"
+        },
+        {
+          "label": "DATE",
+          "text": "19 April 1988"
+        },
+        {
+          "label": "ADDRESS",
+          "text": "63 Imaginary Avenue"
+        }
+      ],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0002,
+      "output": "Patient Rowan Exampleford, born 19 April 1988, lives at 63 Imaginary Avenue.",
+      "findings": [],
+      "group": "identity"
+    },
+    {
+      "id": "identity/ru",
+      "expected": 1,
+      "masked": 0,
+      "keep_total": 1,
+      "leaks": [
+        {
+          "label": "PERSON",
+          "text": "Алёне Примеровой"
+        }
+      ],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0001,
+      "output": "Передайте справку Алёне Примеровой, она ждёт звонка.",
+      "findings": [],
+      "group": "identity"
+    },
+    {
+      "id": "negative/groups",
+      "expected": 0,
+      "masked": 0,
+      "keep_total": 3,
+      "leaks": [],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0001,
+      "output": "Our marketing team met several engineers on Tuesday.",
+      "findings": [],
+      "group": "negative"
+    },
+    {
+      "id": "negative/technical",
+      "expected": 0,
+      "masked": 0,
+      "keep_total": 3,
+      "leaks": [],
+      "overmasked": [],
+      "unlocated": [],
+      "roundtrip_ok": true,
+      "seconds": 0.0002,
+      "output": "Basic arithmetic, bearer shares and public-key cryptography are topics in the index.",
+      "findings": [],
+      "group": "negative"
+    }
+  ]
+}

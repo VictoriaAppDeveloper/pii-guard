@@ -1,0 +1,840 @@
+{
+  "date": "2026-11-16",
+  "protocol": "sensitive-schema-protocol-v1.json",
+  "test_corpus_sha256": "622567e909d14f62a5b3e2888d69798f1ac00b969c838e1e935057c5a2376f8d",
+  "note": "Partial coverage is diagnostic, not full recall. All mask labels are ignored for coverage; any_overlap is not semantic recognition. No prompt or threshold tuning after test inference.",
+  "test_runs": [
+    {
+      "model": "multi",
+      "schema": "production",
+      "report": "sensitive-schema-test-v1-multi-production.json",
+      "totals": {
+        "cases": 54,
+        "successful_cases": 54,
+        "errors": 0,
+        "expected": 39,
+        "masked": 6,
+        "exact": 5,
+        "full_masking_recall": 0.15384615384615385,
+        "exact_boundary_recall": 0.1282051282051282,
+        "keep_total": 78,
+        "overmasked": 4,
+        "labels": {
+          "EMAIL": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "OTHER": {
+            "total": 30,
+            "masked": 0,
+            "exact": 0
+          },
+          "PERSON": {
+            "total": 6,
+            "masked": 3,
+            "exact": 2
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 18,
+          "successful_cases": 18,
+          "errors": 0,
+          "expected": 13,
+          "masked": 2,
+          "exact": 2,
+          "full_masking_recall": 0.15384615384615385,
+          "exact_boundary_recall": 0.15384615384615385,
+          "keep_total": 26,
+          "overmasked": 1,
+          "labels": {
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 10,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        },
+        "pl": {
+          "cases": 18,
+          "successful_cases": 18,
+          "errors": 0,
+          "expected": 13,
+          "masked": 2,
+          "exact": 2,
+          "full_masking_recall": 0.15384615384615385,
+          "exact_boundary_recall": 0.15384615384615385,
+          "keep_total": 26,
+          "overmasked": 2,
+          "labels": {
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 10,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        },
+        "ru": {
+          "cases": 18,
+          "successful_cases": 18,
+          "errors": 0,
+          "expected": 13,
+          "masked": 2,
+          "exact": 1,
+          "full_masking_recall": 0.15384615384615385,
+          "exact_boundary_recall": 0.07692307692307693,
+          "keep_total": 26,
+          "overmasked": 1,
+          "labels": {
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 10,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 1,
+              "exact": 0
+            }
+          }
+        }
+      },
+      "sensitive_categories": {
+        "medical": {
+          "total": 15,
+          "fully_masked": 0,
+          "any_overlap": 0
+        },
+        "financial": {
+          "total": 9,
+          "fully_masked": 0,
+          "any_overlap": 0
+        },
+        "indirect": {
+          "total": 6,
+          "fully_masked": 0,
+          "any_overlap": 4
+        }
+      },
+      "other_nonspace_covered": 49,
+      "other_nonspace_total": 1365,
+      "negative_cases_with_masks": 3,
+      "negative_cases": 21,
+      "timings": {
+        "samples": 54,
+        "total_seconds": 9.524809135022224,
+        "median_seconds": 0.1643827389998478,
+        "p95_seconds": 0.22640557100385195
+      },
+      "peak_rss": {
+        "available": true,
+        "value": 3092566016,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      }
+    },
+    {
+      "model": "multi",
+      "schema": "sensitive-v1",
+      "report": "sensitive-schema-test-v1-multi-sensitive-v1.json",
+      "totals": {
+        "cases": 54,
+        "successful_cases": 54,
+        "errors": 0,
+        "expected": 39,
+        "masked": 10,
+        "exact": 8,
+        "full_masking_recall": 0.2564102564102564,
+        "exact_boundary_recall": 0.20512820512820512,
+        "keep_total": 78,
+        "overmasked": 20,
+        "labels": {
+          "EMAIL": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "OTHER": {
+            "total": 30,
+            "masked": 2,
+            "exact": 2
+          },
+          "PERSON": {
+            "total": 6,
+            "masked": 5,
+            "exact": 3
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 18,
+          "successful_cases": 18,
+          "errors": 0,
+          "expected": 13,
+          "masked": 3,
+          "exact": 3,
+          "full_masking_recall": 0.23076923076923078,
+          "exact_boundary_recall": 0.23076923076923078,
+          "keep_total": 26,
+          "overmasked": 9,
+          "labels": {
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 10,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "pl": {
+          "cases": 18,
+          "successful_cases": 18,
+          "errors": 0,
+          "expected": 13,
+          "masked": 3,
+          "exact": 3,
+          "full_masking_recall": 0.23076923076923078,
+          "exact_boundary_recall": 0.23076923076923078,
+          "keep_total": 26,
+          "overmasked": 6,
+          "labels": {
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 10,
+              "masked": 1,
+              "exact": 1
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        },
+        "ru": {
+          "cases": 18,
+          "successful_cases": 18,
+          "errors": 0,
+          "expected": 13,
+          "masked": 4,
+          "exact": 2,
+          "full_masking_recall": 0.3076923076923077,
+          "exact_boundary_recall": 0.15384615384615385,
+          "keep_total": 26,
+          "overmasked": 5,
+          "labels": {
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 10,
+              "masked": 1,
+              "exact": 1
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 0
+            }
+          }
+        }
+      },
+      "sensitive_categories": {
+        "medical": {
+          "total": 15,
+          "fully_masked": 0,
+          "any_overlap": 15
+        },
+        "financial": {
+          "total": 9,
+          "fully_masked": 2,
+          "any_overlap": 9
+        },
+        "indirect": {
+          "total": 6,
+          "fully_masked": 0,
+          "any_overlap": 6
+        }
+      },
+      "other_nonspace_covered": 537,
+      "other_nonspace_total": 1365,
+      "negative_cases_with_masks": 15,
+      "negative_cases": 21,
+      "timings": {
+        "samples": 54,
+        "total_seconds": 16.905708252015756,
+        "median_seconds": 0.2982723880013509,
+        "p95_seconds": 0.39324573700287146
+      },
+      "peak_rss": {
+        "available": true,
+        "value": 3094212608,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      }
+    },
+    {
+      "model": "pii",
+      "schema": "production",
+      "report": "sensitive-schema-test-v1-pii-production.json",
+      "totals": {
+        "cases": 54,
+        "successful_cases": 54,
+        "errors": 0,
+        "expected": 39,
+        "masked": 9,
+        "exact": 9,
+        "full_masking_recall": 0.23076923076923078,
+        "exact_boundary_recall": 0.23076923076923078,
+        "keep_total": 78,
+        "overmasked": 6,
+        "labels": {
+          "EMAIL": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "OTHER": {
+            "total": 30,
+            "masked": 0,
+            "exact": 0
+          },
+          "PERSON": {
+            "total": 6,
+            "masked": 6,
+            "exact": 6
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 18,
+          "successful_cases": 18,
+          "errors": 0,
+          "expected": 13,
+          "masked": 3,
+          "exact": 3,
+          "full_masking_recall": 0.23076923076923078,
+          "exact_boundary_recall": 0.23076923076923078,
+          "keep_total": 26,
+          "overmasked": 2,
+          "labels": {
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 10,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "pl": {
+          "cases": 18,
+          "successful_cases": 18,
+          "errors": 0,
+          "expected": 13,
+          "masked": 3,
+          "exact": 3,
+          "full_masking_recall": 0.23076923076923078,
+          "exact_boundary_recall": 0.23076923076923078,
+          "keep_total": 26,
+          "overmasked": 2,
+          "labels": {
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 10,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "ru": {
+          "cases": 18,
+          "successful_cases": 18,
+          "errors": 0,
+          "expected": 13,
+          "masked": 3,
+          "exact": 3,
+          "full_masking_recall": 0.23076923076923078,
+          "exact_boundary_recall": 0.23076923076923078,
+          "keep_total": 26,
+          "overmasked": 2,
+          "labels": {
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 10,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        }
+      },
+      "sensitive_categories": {
+        "medical": {
+          "total": 15,
+          "fully_masked": 0,
+          "any_overlap": 0
+        },
+        "financial": {
+          "total": 9,
+          "fully_masked": 0,
+          "any_overlap": 1
+        },
+        "indirect": {
+          "total": 6,
+          "fully_masked": 0,
+          "any_overlap": 1
+        }
+      },
+      "other_nonspace_covered": 29,
+      "other_nonspace_total": 1365,
+      "negative_cases_with_masks": 3,
+      "negative_cases": 21,
+      "timings": {
+        "samples": 54,
+        "total_seconds": 10.302310720959213,
+        "median_seconds": 0.17533976049890043,
+        "p95_seconds": 0.27180598999984795
+      },
+      "peak_rss": {
+        "available": true,
+        "value": 3093835776,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      }
+    },
+    {
+      "model": "pii",
+      "schema": "sensitive-v1",
+      "report": "sensitive-schema-test-v1-pii-sensitive-v1.json",
+      "totals": {
+        "cases": 54,
+        "successful_cases": 54,
+        "errors": 0,
+        "expected": 39,
+        "masked": 9,
+        "exact": 9,
+        "full_masking_recall": 0.23076923076923078,
+        "exact_boundary_recall": 0.23076923076923078,
+        "keep_total": 78,
+        "overmasked": 22,
+        "labels": {
+          "EMAIL": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "OTHER": {
+            "total": 30,
+            "masked": 0,
+            "exact": 0
+          },
+          "PERSON": {
+            "total": 6,
+            "masked": 6,
+            "exact": 6
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 18,
+          "successful_cases": 18,
+          "errors": 0,
+          "expected": 13,
+          "masked": 3,
+          "exact": 3,
+          "full_masking_recall": 0.23076923076923078,
+          "exact_boundary_recall": 0.23076923076923078,
+          "keep_total": 26,
+          "overmasked": 8,
+          "labels": {
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 10,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "pl": {
+          "cases": 18,
+          "successful_cases": 18,
+          "errors": 0,
+          "expected": 13,
+          "masked": 3,
+          "exact": 3,
+          "full_masking_recall": 0.23076923076923078,
+          "exact_boundary_recall": 0.23076923076923078,
+          "keep_total": 26,
+          "overmasked": 7,
+          "labels": {
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 10,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "ru": {
+          "cases": 18,
+          "successful_cases": 18,
+          "errors": 0,
+          "expected": 13,
+          "masked": 3,
+          "exact": 3,
+          "full_masking_recall": 0.23076923076923078,
+          "exact_boundary_recall": 0.23076923076923078,
+          "keep_total": 26,
+          "overmasked": 7,
+          "labels": {
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 10,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        }
+      },
+      "sensitive_categories": {
+        "medical": {
+          "total": 15,
+          "fully_masked": 0,
+          "any_overlap": 15
+        },
+        "financial": {
+          "total": 9,
+          "fully_masked": 0,
+          "any_overlap": 6
+        },
+        "indirect": {
+          "total": 6,
+          "fully_masked": 0,
+          "any_overlap": 3
+        }
+      },
+      "other_nonspace_covered": 347,
+      "other_nonspace_total": 1365,
+      "negative_cases_with_masks": 13,
+      "negative_cases": 21,
+      "timings": {
+        "samples": 54,
+        "total_seconds": 19.084552208070818,
+        "median_seconds": 0.33243252749889507,
+        "p95_seconds": 0.4767092070032959
+      },
+      "peak_rss": {
+        "available": true,
+        "value": 3094335488,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      }
+    }
+  ],
+  "development_runs": [
+    {
+      "model": "multi",
+      "production_report": "local-models-v1-multi.json",
+      "production_totals": {
+        "cases": 48,
+        "successful_cases": 48,
+        "errors": 0,
+        "expected": 42,
+        "masked": 22,
+        "exact": 17,
+        "full_masking_recall": 0.5238095238095238,
+        "exact_boundary_recall": 0.40476190476190477,
+        "keep_total": 57,
+        "overmasked": 8,
+        "labels": {
+          "ADDRESS": {
+            "total": 6,
+            "masked": 1,
+            "exact": 1
+          },
+          "EMAIL": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "GOV_ID": {
+            "total": 3,
+            "masked": 3,
+            "exact": 2
+          },
+          "OTHER": {
+            "total": 15,
+            "masked": 0,
+            "exact": 0
+          },
+          "PERSON": {
+            "total": 9,
+            "masked": 9,
+            "exact": 5
+          },
+          "PHONE": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "SECRET": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          }
+        }
+      },
+      "experimental_report": "sensitive-schema-dev-v1-multi.json",
+      "experimental_totals": {
+        "cases": 48,
+        "successful_cases": 48,
+        "errors": 0,
+        "expected": 42,
+        "masked": 21,
+        "exact": 20,
+        "full_masking_recall": 0.5,
+        "exact_boundary_recall": 0.47619047619047616,
+        "keep_total": 57,
+        "overmasked": 16,
+        "labels": {
+          "ADDRESS": {
+            "total": 6,
+            "masked": 1,
+            "exact": 1
+          },
+          "EMAIL": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "GOV_ID": {
+            "total": 3,
+            "masked": 3,
+            "exact": 2
+          },
+          "OTHER": {
+            "total": 15,
+            "masked": 0,
+            "exact": 0
+          },
+          "PERSON": {
+            "total": 9,
+            "masked": 8,
+            "exact": 8
+          },
+          "PHONE": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "SECRET": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          }
+        }
+      }
+    },
+    {
+      "model": "pii",
+      "production_report": "local-models-v1-pii.json",
+      "production_totals": {
+        "cases": 48,
+        "successful_cases": 48,
+        "errors": 0,
+        "expected": 42,
+        "masked": 22,
+        "exact": 21,
+        "full_masking_recall": 0.5238095238095238,
+        "exact_boundary_recall": 0.5,
+        "keep_total": 57,
+        "overmasked": 4,
+        "labels": {
+          "ADDRESS": {
+            "total": 6,
+            "masked": 2,
+            "exact": 2
+          },
+          "EMAIL": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "GOV_ID": {
+            "total": 3,
+            "masked": 3,
+            "exact": 2
+          },
+          "OTHER": {
+            "total": 15,
+            "masked": 0,
+            "exact": 0
+          },
+          "PERSON": {
+            "total": 9,
+            "masked": 8,
+            "exact": 8
+          },
+          "PHONE": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "SECRET": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          }
+        }
+      },
+      "experimental_report": "sensitive-schema-dev-v1-pii.json",
+      "experimental_totals": {
+        "cases": 48,
+        "successful_cases": 48,
+        "errors": 0,
+        "expected": 42,
+        "masked": 21,
+        "exact": 20,
+        "full_masking_recall": 0.5,
+        "exact_boundary_recall": 0.47619047619047616,
+        "keep_total": 57,
+        "overmasked": 8,
+        "labels": {
+          "ADDRESS": {
+            "total": 6,
+            "masked": 2,
+            "exact": 2
+          },
+          "EMAIL": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "GOV_ID": {
+            "total": 3,
+            "masked": 3,
+            "exact": 2
+          },
+          "OTHER": {
+            "total": 15,
+            "masked": 0,
+            "exact": 0
+          },
+          "PERSON": {
+            "total": 9,
+            "masked": 7,
+            "exact": 7
+          },
+          "PHONE": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "SECRET": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          }
+        }
+      }
+    }
+  ]
+}

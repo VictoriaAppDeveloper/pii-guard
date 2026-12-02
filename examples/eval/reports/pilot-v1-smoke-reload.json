@@ -1,0 +1,295 @@
+{
+  "backend": "gliner2",
+  "adapter_dir": "/home/vi/pii-guard/.cache/pilot-v1-smoke/final",
+  "adapter_fingerprints_sha256": {
+    "adapter_config.json": "9bfecc85e86a9d8dbe5ca33a713bf256981006496b81de9f0c6431e642b448c2",
+    "adapter_model.safetensors": "c5aa39cbe571eb9cce0500a2231f6c0068fb34be14594a2f1cdbc83a94833b1e"
+  },
+  "threshold": 0.35,
+  "regex_enabled": true,
+  "corpus_sha256": "9a92cbd1dd12c9c5b341dbe9a08a822d11caa329f29536f325146b713302327c",
+  "packages": {
+    "pii-guard": "0.1.0",
+    "gliner2": "2.1.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.22.2",
+    "huggingface-hub": "2.4.0"
+  },
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "metric_scope": "Successful cases only; each gold fragment requires all occurrences. Exact boundaries ignore labels. Keep checks are sparse, not precision or F1.",
+  "model_dir": "/home/vi/pii-guard/.cache/pii-models/multi",
+  "timing_scope": "First scored case uses a fresh pipeline; neural detectors have already completed warmup. Cached lookup is retrieval only, not repeated inference; p95 uses nearest rank.",
+  "warmup_load_seconds": 25.826613388002443,
+  "schema_name": "sensitive-v1",
+  "schema": [
+    "person",
+    "full_name",
+    "first_name",
+    "last_name",
+    "date_of_birth",
+    "email",
+    "phone_number",
+    "address",
+    "street_address",
+    "postal_code",
+    "national_id_number",
+    "passport_number",
+    "drivers_license_number",
+    "tax_id",
+    "iban",
+    "bank_account",
+    "payment_card",
+    "username",
+    "ip_address",
+    "password",
+    "api_key",
+    "access_token",
+    "medical_condition",
+    "medical_treatment",
+    "personal_financial_situation",
+    "indirect_personal_identifier"
+  ],
+  "label_map": {
+    "person": "PERSON",
+    "full_name": "PERSON",
+    "first_name": "PERSON",
+    "last_name": "PERSON",
+    "date_of_birth": "DATE",
+    "email": "EMAIL",
+    "phone_number": "PHONE",
+    "address": "ADDRESS",
+    "street_address": "ADDRESS",
+    "postal_code": "ADDRESS",
+    "national_id_number": "GOV_ID",
+    "passport_number": "GOV_ID",
+    "drivers_license_number": "GOV_ID",
+    "tax_id": "GOV_ID",
+    "iban": "FINANCIAL",
+    "bank_account": "FINANCIAL",
+    "payment_card": "FINANCIAL",
+    "username": "USERNAME",
+    "ip_address": "IP",
+    "password": "SECRET",
+    "api_key": "SECRET",
+    "access_token": "SECRET",
+    "medical_condition": "OTHER",
+    "medical_treatment": "OTHER",
+    "personal_financial_situation": "OTHER",
+    "indirect_personal_identifier": "OTHER"
+  },
+  "schema_descriptions": {
+    "medical_condition": "A person's diagnosis, illness or mental health condition, with the words asserting that the person has it; exclude general educational mentions.",
+    "medical_treatment": "A person's statement about receiving medical or mental health treatment, including the treatment and what it is for.",
+    "personal_financial_situation": "A person's debt, arrears, bankruptcy or other private financial difficulty, including the amount if present.",
+    "indirect_personal_identifier": "A distinctive combination of a person's role, workplace, location or event that could identify that person, including relevant qualifiers."
+  },
+  "schema_sha256": "170686a72fc67acf19876a2ea0df03013ca154ea4533cde3f9062f8a9ace55f3",
+  "checkpoint_limits": {
+    "max_width": 8
+  },
+  "chunks": {
+    "size_characters": 1200,
+    "overlap_characters": 120
+  },
+  "offline_flags": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1"
+  },
+  "model_file_bytes": 1249093728,
+  "model_file_bytes_scope": "Logical snapshot file bytes, following file symlinks; not allocated disk space",
+  "model_fingerprints_sha256": {
+    "config.json": "7449d789b1be1423ce23549c02cc9bd87410d0fdf525a5468dcff4f0341f2986",
+    "model.safetensors": "7d982cda9e478d98933854a976f777e75732bce6d9fa54c3ee243562b804b627",
+    "tokenizer.json": "a1c7ccb287623cccb7c03150953b6d2a09dd95122933393c9151c3a60095c97e"
+  },
+  "totals": {
+    "cases": 2,
+    "successful_cases": 2,
+    "errors": 0,
+    "expected": 1,
+    "masked": 0,
+    "exact": 0,
+    "full_masking_recall": 0.0,
+    "exact_boundary_recall": 0.0,
+    "keep_total": 1,
+    "overmasked": 1,
+    "labels": {
+      "OTHER": {
+        "total": 1,
+        "masked": 0,
+        "exact": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "pilot-v1-train-ru-medical_condition-positive-00",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "у меня диагностирована экзема"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "у меня диагностирована экзема",
+          "start": 8,
+          "end": 37,
+          "nonspace_covered": 6,
+          "nonspace_total": 26,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 31,
+          "end": 37,
+          "label": "OTHER",
+          "score": 0.9845038652420044,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "экзема"
+        }
+      ],
+      "detection_seconds": 0.9003084529977059,
+      "cached_lookup_seconds": 4.8600995796732605e-05,
+      "lang": "ru",
+      "group": "medical_condition:positive"
+    },
+    {
+      "id": "pilot-v1-train-ru-medical_condition-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Справка: Экзема описана в учебном словаре."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 9,
+          "end": 15,
+          "label": "OTHER",
+          "score": 0.9850198030471802,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "Экзема"
+        }
+      ],
+      "detection_seconds": 0.9127867220013286,
+      "cached_lookup_seconds": 7.928999548312277e-05,
+      "lang": "ru",
+      "group": "medical_condition:negative"
+    }
+  ],
+  "peak_rss": {
+    "available": true,
+    "value": 3102023680,
+    "unit": "bytes",
+    "scope": "process lifetime high-water mark"
+  },
+  "languages": {
+    "ru": {
+      "cases": 2,
+      "successful_cases": 2,
+      "errors": 0,
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": 0.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 1,
+      "overmasked": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      }
+    }
+  },
+  "groups": {
+    "medical_condition:negative": {
+      "cases": 1,
+      "successful_cases": 1,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 1,
+      "overmasked": 1,
+      "labels": {}
+    },
+    "medical_condition:positive": {
+      "cases": 1,
+      "successful_cases": 1,
+      "errors": 0,
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": 0.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 0,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      }
+    }
+  },
+  "timings": {
+    "uncached_detection": {
+      "samples": 2,
+      "total_seconds": 1.8130951749990345,
+      "median_seconds": 0.9065475874995172,
+      "p95_seconds": 0.9127867220013286
+    },
+    "first_case": {
+      "samples": 1,
+      "total_seconds": 0.9003084529977059,
+      "median_seconds": 0.9003084529977059,
+      "p95_seconds": 0.9003084529977059
+    },
+    "warm_subsequent_cases": {
+      "samples": 1,
+      "total_seconds": 0.9127867220013286,
+      "median_seconds": 0.9127867220013286,
+      "p95_seconds": 0.9127867220013286
+    },
+    "cached_lookup": {
+      "samples": 2,
+      "total_seconds": 0.00012789099127985537,
+      "median_seconds": 6.394549563992769e-05,
+      "p95_seconds": 7.928999548312277e-05
+    }
+  }
+}

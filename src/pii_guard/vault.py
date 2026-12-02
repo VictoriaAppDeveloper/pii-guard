@@ -23,15 +23,12 @@ from pathlib import Path
 from pii_guard.engine.cache import LruTtlCache
 from pii_guard.types import Decision, Finding
 
-HASH_CHARS = 6
+HASH_CHARS = 16
 SECRET_BYTES = 32
-PLACEHOLDER_RE = re.compile(r"\[[A-Z_]+_[0-9a-f]{6,64}\]")
+# Models sometimes retype a token with other case or stray spaces: `[person_3F9A1C…]`, `[ PERSON_3f9a1c… ]`.
+LOOSE_PLACEHOLDER_RE = re.compile(r"\[ ?([A-Za-z_]+)_([0-9A-Fa-f]{6,64}) ?\]")
 MAX_PLACEHOLDER_LENGTH = 80
 VAULT_FILE_MODE = 0o600
-
-
-def _normalize(value: str) -> str:
-    return " ".join(value.split()).casefold()
 
 
 class Vault:
@@ -48,7 +45,9 @@ class Vault:
         self._by_key: dict[str, str] = {}
 
     def placeholder(self, value: str, label: str) -> str:
-        key = _normalize(value)
+        # Case and whitespace are significant in secrets, paths and tool arguments.
+        # Normalizing here would restore distinct originals to the first seen value.
+        key = value
         existing = self._by_key.get(key)
         if existing is not None:
             return existing
@@ -84,12 +83,12 @@ class Vault:
         """Restore values. With `json_escape` the value is safe inside a JSON string literal."""
 
         def restore(match: re.Match[str]) -> str:
-            value = self._by_placeholder.get(match.group(0))
+            value = self._by_placeholder.get(f"[{match.group(1).upper()}_{match.group(2).lower()}]")
             if value is None:
                 return match.group(0)
             return json.dumps(value)[1:-1] if json_escape else value
 
-        return PLACEHOLDER_RE.sub(restore, text)
+        return LOOSE_PLACEHOLDER_RE.sub(restore, text)
 
     def __len__(self) -> int:
         return len(self._by_placeholder)
@@ -108,7 +107,7 @@ class Vault:
         vault = cls(bytes.fromhex(data["secret"]))
         for token, value in data["map"].items():
             vault._by_placeholder[token] = value
-            vault._by_key[_normalize(value)] = token
+            vault._by_key[value] = token
         return vault
 
 

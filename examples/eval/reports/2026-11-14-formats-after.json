@@ -1,0 +1,102 @@
+[
+  {
+    "file": "contact.txt",
+    "leaks": [],
+    "omitted_by_extractor": [],
+    "keep_missing": [],
+    "empty_output": false,
+    "output": "{\"email\": \"[EMAIL_aaebaed9e89e563e]\", \"city\": \"Berlin\"}"
+  },
+  {
+    "file": "contact.log",
+    "leaks": [],
+    "omitted_by_extractor": [],
+    "keep_missing": [],
+    "empty_output": false,
+    "output": "{\"email\": \"[EMAIL_fb38b45834562c9b]\", \"city\": \"Berlin\"}"
+  },
+  {
+    "file": "contact.json",
+    "leaks": [],
+    "omitted_by_extractor": [],
+    "keep_missing": [],
+    "empty_output": false,
+    "output": "{\"email\": \"[EMAIL_6443933799f9a9de]\", \"city\": \"Berlin\"}"
+  },
+  {
+    "file": "contact.csv",
+    "leaks": [],
+    "omitted_by_extractor": [],
+    "keep_missing": [],
+    "empty_output": false,
+    "output": "Email,City\n[EMAIL_3e0f6a40157fd183],Berlin\n"
+  },
+  {
+    "file": "contact.tsv",
+    "leaks": [],
+    "omitted_by_extractor": [],
+    "keep_missing": [],
+    "empty_output": false,
+    "output": "Email,City\n[EMAIL_30b28671a13c6784],Berlin\n"
+  },
+  {
+    "file": "report.docx",
+    "leaks": [],
+    "omitted_by_extractor": [
+      "header.audit@example.com",
+      "footer.audit@example.com"
+    ],
+    "keep_missing": [],
+    "empty_output": false,
+    "output": "Contact: [EMAIL_b329e920d553bc44]. City: Berlin.\nEmail\tCity\n[EMAIL_b329e920d553bc44]\tBerlin"
+  },
+  {
+    "file": "contacts.xlsx",
+    "leaks": [],
+    "omitted_by_extractor": [
+      "footer.audit@example.com",
+      "comment.audit@example.com"
+    ],
+    "keep_missing": [],
+    "empty_output": false,
+    "output": "### Sheet: [EMAIL_b2b8814ad44daba7]\nEmail,City\n[EMAIL_b2b8814ad44daba7],Berlin\n\n### Sheet: Hidden\nEmail\n[EMAIL_b6b2c4a7940af8f2]\n\n### Sheet: Formula\nEmail\n\"\"\n"
+  },
+  {
+    "file": "product.csv",
+    "leaks": [],
+    "omitted_by_extractor": [],
+    "keep_missing": [
+      "Test Widget"
+    ],
+    "empty_output": false,
+    "output": "Product name,filename,City\n[PERSON_1d41fadfcf2b4335],readme.txt,Berlin\n"
+  },
+  {
+    "file": "multiline.csv",
+    "leaks": [],
+    "omitted_by_extractor": [],
+    "keep_missing": [],
+    "empty_output": false,
+    "output": "Email,Note\n[EMAIL_274dce3776039481],Line one Line two\n"
+  },
+  {
+    "file": "contacts-utf16.csv",
+    "blocked": "UnsupportedFileError: contacts-utf16.csv: looks binary, refusing to treat it as text"
+  },
+  {
+    "file": "contact.pdf",
+    "leaks": [],
+    "omitted_by_extractor": [],
+    "keep_missing": [],
+    "empty_output": false,
+    "output": "[EMAIL_b7d90034fd8fe0e5] Berlin"
+  },
+  {
+    "file": "image-only-standin.pdf",
+    "leaks": [],
+    "omitted_by_extractor": [],
+    "keep_missing": [],
+    "empty_output": true,
+    "output": ""
+  }
+]

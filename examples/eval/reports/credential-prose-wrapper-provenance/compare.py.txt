@@ -1,0 +1,72 @@
+import dataclasses
+import hashlib
+import importlib.machinery
+import importlib.util
+import json
+from pathlib import Path
+
+from pii_guard.config import Settings
+from pii_guard.detectors.credential_prose import DeclaredCredentialDetector
+from pii_guard.detectors.dual_ner import _Precomputed
+from pii_guard.engine.pipeline import Pipeline
+from pii_guard.service import mask_all, resolve
+from pii_guard.types import Decision, Span
+
+root = Path.cwd()
+before_path = root / 'examples/eval/reports/credential-prose-wrapper-provenance/before.py.txt'
+loader = importlib.machinery.SourceFileLoader('credential_before_wrappers', str(before_path))
+spec = importlib.util.spec_from_loader('credential_before_wrappers', loader)
+assert spec is not None and spec.loader is not None
+old = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(old)
+before = old.DeclaredCredentialDetector()
+after = DeclaredCredentialDetector()
+report_dir = root / 'examples/eval/reports'
+protocol = json.loads((report_dir / 'credential-prose-v1-integration-protocol.json').read_text())
+assert hashlib.sha256(before_path.read_bytes()).hexdigest() == protocol['frozen_credential_rule_sha256']
+
+corpora = [
+    ('examples/eval/local-models-v1.jsonl', 'repair-v2-regression-local.json'),
+    ('examples/eval/dual-pass-test-v1.jsonl', 'repair-v2-regression-dual.json'),
+    ('examples/eval/sensitive-schema-test-v1.jsonl', 'repair-v2-regression-sensitive.json'),
+    ('examples/train/repair-v1/test.jsonl', 'repair-v2-exposed-test.json'),
+    ('examples/train/repair-v1/validation.jsonl', 'repair-v2-exposed-validation.json'),
+    ('examples/eval/credential-prose-v1.jsonl', 'credential-prose-v1-after.json'),
+]
+
+def normalized(spans):
+    return sorted((s.start, s.end, s.label.value, s.score, s.source, s.reason) for s in spans)
+
+def frozen(text, spans):
+    pipeline = Pipeline(Settings(review_threshold=.35, cache_size=0), detectors=[_Precomputed(spans)])
+    return [Span(f.start, f.end, f.label, f.score, 'regex', f.reason)
+            for f in resolve(pipeline.analyze(text).findings, text, mask_all)
+            if f.decision is Decision.MASK]
+
+results = []
+for corpus, historical in corpora:
+    path = root / corpus
+    recorded = json.loads((report_dir / historical).read_text())
+    sha = hashlib.sha256(path.read_bytes()).hexdigest()
+    assert sha == recorded['corpus_sha256']
+    rows = [json.loads(line) for line in path.read_text().splitlines()]
+    assert [r['id'] for r in rows] == [c['id'] for c in recorded['cases']]
+    raw_mismatches, frozen_mismatches = [], []
+    for row in rows:
+        previous = before.detect(row['text'])
+        current = after.detect(row['text'])
+        if normalized(previous) != normalized(current):
+            raw_mismatches.append(row['id'])
+        if normalized(frozen(row['text'], previous)) != normalized(frozen(row['text'], current)):
+            frozen_mismatches.append(row['id'])
+    results.append({'corpus': corpus, 'sha256': sha, 'case_count': len(rows),
+                    'case_ids': [r['id'] for r in rows], 'historical_report': historical,
+                    'raw_span_mismatches': raw_mismatches, 'frozen_span_mismatches': frozen_mismatches})
+
+summary = {'before_rule_sha256': hashlib.sha256(before_path.read_bytes()).hexdigest(),
+           'after_rule_sha256': hashlib.sha256((root / 'src/pii_guard/detectors/credential_prose.py').read_bytes()).hexdigest(),
+           'case_count': sum(r['case_count'] for r in results), 'corpora': results}
+(root / '.cache/credential-wrapper-comparison.json').write_text(json.dumps(summary, indent=2) + '\n')
+print(json.dumps({'case_count': summary['case_count'], 'results': [
+    {k: v for k, v in r.items() if k in ('corpus', 'raw_span_mismatches', 'frozen_span_mismatches')}
+    for r in results]}))

@@ -77,5 +77,11 @@ def mask_document(pipeline: Pipeline, vault: Vault, doc: Document, reviewer: Rev
         degraded.update(result.degraded)
         buf = io.StringIO()
         csv.writer(buf, lineterminator="\n").writerows(masked_rows)
-        parts.append(f"### Sheet: {name}\n{buf.getvalue()}" if len(doc.sheets) > 1 else buf.getvalue())
+        if len(doc.sheets) > 1:
+            title = mask_text(pipeline, vault, name, reviewer)
+            findings.extend(title.findings)
+            degraded.update(title.degraded)
+            parts.append(f"### Sheet: {title.text}\n{buf.getvalue()}")
+        else:
+            parts.append(buf.getvalue())
     return MaskResult("\n".join(parts), findings, sorted(degraded))

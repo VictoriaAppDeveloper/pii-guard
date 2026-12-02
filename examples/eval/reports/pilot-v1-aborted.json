@@ -1,0 +1,10 @@
+{
+  "status": "interrupted_before_final_checkpoint",
+  "reason": "Review found false negative supervision for unannotated overlapping/alias types because all26 types were declared empty.",
+  "protocol": "pilot-v1-protocol.json",
+  "output_dir": ".cache/pilot-v1-run",
+  "last_observed_completed_steps": 96,
+  "process_exit_code": 130,
+  "held_out_predictions_viewed": false,
+  "action": "Preserve artifacts, fix per-record query declarations, restart from original base under a new protocol and output directory."
+}

@@ -13,6 +13,7 @@ from pii_guard.config import ConfigError, Settings
 from pii_guard.detectors.base import DetectorError
 from pii_guard.documents.extract import Document, UnsupportedFileError, load
 from pii_guard.engine.pipeline import Pipeline
+from pii_guard.launcher import LaunchError, launch
 from pii_guard.service import REVIEWED, Reviewer, mask_all, mask_document
 from pii_guard.types import Finding
 from pii_guard.vault import Vault
@@ -101,7 +102,7 @@ def cmd_serve(args: argparse.Namespace, settings: Settings) -> int:
 
     from pii_guard.proxy.app import create_app
 
-    uvicorn.run(create_app(settings), host=args.host, port=args.port, log_config=None)
+    uvicorn.run(create_app(settings), host=args.host, port=args.port, fd=args.fd, log_config=None)
     return 0
 
 
@@ -159,6 +160,10 @@ def build_parser() -> argparse.ArgumentParser:
     serve = sub.add_parser("serve", help="run the masking proxy for Anthropic/OpenAI APIs")
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8787)
+    serve.add_argument("--fd", type=int, help=argparse.SUPPRESS)
+    for name in ("claude", "codex"):
+        agent = sub.add_parser(name, help=f"start {name} with a managed local PII proxy")
+        agent.add_argument("agent_args", nargs=argparse.REMAINDER, help="agent options after --")
     return parser
 
 
@@ -167,6 +172,8 @@ def main(argv: list[str] | None = None) -> int:
     logs.setup(args.debug)
     try:
         settings = Settings.from_env()
+        if args.command in {"claude", "codex"}:
+            return launch(args.command, args.agent_args, settings)
         _guard_remote(args.command, settings)
         if args.command == "unmask":
             return cmd_unmask(args)
@@ -185,3 +192,8 @@ def main(argv: list[str] | None = None) -> int:
         # Nothing was written: masking without a required detector would be unsafe.
         print(f"pii-guard: detector failed, nothing was masked: {exc}", file=sys.stderr)
         return EXIT_DETECTOR
+    except LaunchError as exc:
+        print(f"pii-guard: {exc}", file=sys.stderr)
+        return 2
+    except KeyboardInterrupt:
+        return 130

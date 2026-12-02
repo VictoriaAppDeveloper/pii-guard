@@ -1,0 +1,57 @@
+{
+  "pass_off": {
+    "cases": 261,
+    "expected": 269,
+    "masked": 257,
+    "leaks": 12,
+    "keep_total": 241,
+    "overmasked": 2,
+    "errors": 0,
+    "roundtrip_failures": 0
+  },
+  "pass_on": {
+    "cases": 261,
+    "expected": 269,
+    "masked": 258,
+    "leaks": 11,
+    "keep_total": 241,
+    "overmasked": 2,
+    "errors": 0,
+    "roundtrip_failures": 0
+  },
+  "changes": [
+    {
+      "id": "sensitive-content/diagnosis-en",
+      "group": "sensitive-content",
+      "recovered": [
+        [
+          "OTHER",
+          "bipolar disorder"
+        ]
+      ],
+      "regressed": [],
+      "extra_masks": [],
+      "restored": []
+    }
+  ],
+  "delta": {
+    "recovered": 1,
+    "regressed": 0,
+    "extra_masks": 0,
+    "restored": 0
+  },
+  "detection_seconds": {
+    "pass_off": 60.5014,
+    "pass_on": 98.3333
+  },
+  "inputs": {
+    "pass_off": {
+      "path": "examples/eval/reports/2026-11-14-llm-no-sensitive.json",
+      "sha256": "b4e05d9883227d48fd37e20d4999e66b79b1e7cbe92071fd1d50ab07f6c52cd9"
+    },
+    "pass_on": {
+      "path": "examples/eval/reports/2026-11-14-llm-followup.json",
+      "sha256": "b30446f9f2c72d7f658d0b030a433213db8349c1b3c0ddab8c8bfc97ff0ce14e"
+    }
+  }
+}

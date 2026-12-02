@@ -4,13 +4,14 @@ Case file: JSON Lines, one object per case:
   {"id": "...", "lang": "ru", "text": "...",
    "pii": [{"label": "PERSON", "text": "..."}],   # must end up masked
    "keep": ["Berlin", "Python 3.13"]}             # must stay readable
-A PII item counts as masked only when every non-space character of it is covered: even
+A PII item counts as masked only when every occurrence and non-space character is covered: even
 a visible case ending ("[PERSON_x]а") is reported, because partial masks hint at bugs.
 """
 
 from __future__ import annotations
 
 import json
+import re
 import time
 from collections import Counter
 from dataclasses import dataclass, field
@@ -101,15 +102,15 @@ def evaluate(pipeline: Pipeline, cases: list[Case]) -> Report:
         masked = {i for f in findings if f.decision is Decision.MASK for i in range(f.start, f.end)}
         for label, fragment in case.pii:
             report.total[label] += 1
-            start = case.text.index(fragment)
-            if _covered(case.text, start, start + len(fragment), masked):
+            occurrences = re.finditer(f"(?={re.escape(fragment)})", case.text)
+            if all(_covered(case.text, m.start(), m.start() + len(fragment), masked) for m in occurrences):
                 report.found[label] += 1
             else:
                 report.leaks.append((case.id, label, fragment))
         for fragment in case.keep:
             report.keep_total += 1
-            start = case.text.index(fragment)
-            if _touched(start, start + len(fragment), masked):
+            occurrences = re.finditer(f"(?={re.escape(fragment)})", case.text)
+            if any(_touched(m.start(), m.start() + len(fragment), masked) for m in occurrences):
                 report.overmasked.append((case.id, fragment))
     return report
 

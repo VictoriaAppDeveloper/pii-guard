@@ -1,0 +1,1045 @@
+{
+  "backend": "regex",
+  "threshold": 0.35,
+  "regex_enabled": true,
+  "corpus_sha256": "0adba6393cd3cf59159d49bafec860f89bf9c51f19d1196043269bb970b1fb0c",
+  "packages": {
+    "pii-guard": "0.1.0",
+    "gliner2": null,
+    "torch": null,
+    "transformers": null,
+    "huggingface-hub": null
+  },
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "metric_scope": "Successful cases only; each gold fragment requires all occurrences. Exact boundaries ignore labels. Keep checks are sparse, not precision or F1.",
+  "model_dir": null,
+  "timing_scope": "First scored case uses a fresh pipeline; neural detectors have already completed warmup. Cached lookup is retrieval only, not repeated inference; p95 uses nearest rank.",
+  "warmup_load_seconds": null,
+  "totals": {
+    "cases": 32,
+    "successful_cases": 32,
+    "errors": 0,
+    "expected": 27,
+    "masked": 12,
+    "exact": 12,
+    "full_masking_recall": 0.4444444444444444,
+    "exact_boundary_recall": 0.4444444444444444,
+    "keep_total": 35,
+    "overmasked": 0,
+    "labels": {
+      "ADDRESS": {
+        "total": 1,
+        "masked": 0,
+        "exact": 0
+      },
+      "DATE": {
+        "total": 1,
+        "masked": 0,
+        "exact": 0
+      },
+      "EMAIL": {
+        "total": 3,
+        "masked": 3,
+        "exact": 3
+      },
+      "FINANCIAL": {
+        "total": 1,
+        "masked": 0,
+        "exact": 0
+      },
+      "GOV_ID": {
+        "total": 1,
+        "masked": 1,
+        "exact": 1
+      },
+      "IP": {
+        "total": 2,
+        "masked": 2,
+        "exact": 2
+      },
+      "OTHER": {
+        "total": 11,
+        "masked": 1,
+        "exact": 1
+      },
+      "PERSON": {
+        "total": 2,
+        "masked": 0,
+        "exact": 0
+      },
+      "SECRET": {
+        "total": 5,
+        "masked": 5,
+        "exact": 5
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "fields/quoted-secret",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.00040184300451073796,
+      "cached_lookup_seconds": 8.209004590753466e-06,
+      "lang": "unspecified",
+      "group": "fields"
+    },
+    {
+      "id": "fields/short-secret",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.0001098810025723651,
+      "cached_lookup_seconds": 6.079004378989339e-06,
+      "lang": "unspecified",
+      "group": "fields"
+    },
+    {
+      "id": "fields/cookie",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.0002520139969419688,
+      "cached_lookup_seconds": 7.133996405173093e-06,
+      "lang": "unspecified",
+      "group": "fields"
+    },
+    {
+      "id": "fields/code",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.00012875600077677518,
+      "cached_lookup_seconds": 7.1590038714930415e-06,
+      "lang": "unspecified",
+      "group": "fields"
+    },
+    {
+      "id": "fields/prose",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.00041641900315880775,
+      "cached_lookup_seconds": 6.496004061773419e-06,
+      "lang": "unspecified",
+      "group": "fields"
+    },
+    {
+      "id": "fields/sensitive",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.0002102150028804317,
+      "cached_lookup_seconds": 5.824003892485052e-06,
+      "lang": "unspecified",
+      "group": "fields"
+    },
+    {
+      "id": "fields/null-string",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.00016535200120415539,
+      "cached_lookup_seconds": 5.3679978009313345e-06,
+      "lang": "unspecified",
+      "group": "fields"
+    },
+    {
+      "id": "fields/otp",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.0001812940026866272,
+      "cached_lookup_seconds": 5.636000423692167e-06,
+      "lang": "unspecified",
+      "group": "fields"
+    },
+    {
+      "id": "unicode/combined",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.0002680729958228767,
+      "cached_lookup_seconds": 7.476999599020928e-06,
+      "lang": "unspecified",
+      "group": "unicode"
+    },
+    {
+      "id": "unicode/escaped",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.00033545299811521545,
+      "cached_lookup_seconds": 7.620998076163232e-06,
+      "lang": "unspecified",
+      "group": "unicode"
+    },
+    {
+      "id": "unicode/zero-width",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.000215122003282886,
+      "cached_lookup_seconds": 5.314999725669622e-06,
+      "lang": "unspecified",
+      "group": "unicode"
+    },
+    {
+      "id": "network/mapped",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "IP": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.00028534299781313166,
+      "cached_lookup_seconds": 7.285001629497856e-06,
+      "lang": "unspecified",
+      "group": "network"
+    },
+    {
+      "id": "network/ipv6",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "IP": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.00019126499682897702,
+      "cached_lookup_seconds": 5.4249976528808475e-06,
+      "lang": "unspecified",
+      "group": "network"
+    },
+    {
+      "id": "network/public-version",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.00014978900435380638,
+      "cached_lookup_seconds": 5.331006832420826e-06,
+      "lang": "unspecified",
+      "group": "network"
+    },
+    {
+      "id": "health/ru",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "вымышленный синдром Квадратова"
+        }
+      ],
+      "overmasked": [],
+      "detection_seconds": 0.0001681380017544143,
+      "cached_lookup_seconds": 5.9919984778389335e-06,
+      "lang": "unspecified",
+      "group": "health"
+    },
+    {
+      "id": "health/en",
+      "expected": 2,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 2,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "type 2 diabetes"
+        },
+        {
+          "label": "OTHER",
+          "text": "take metformin every morning"
+        }
+      ],
+      "overmasked": [],
+      "detection_seconds": 0.00017524100258015096,
+      "cached_lookup_seconds": 5.402995157055557e-06,
+      "lang": "unspecified",
+      "group": "health"
+    },
+    {
+      "id": "health/pl",
+      "expected": 2,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 2,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "astmę"
+        },
+        {
+          "label": "OTHER",
+          "text": "codziennie przyjmuję leki"
+        }
+      ],
+      "overmasked": [],
+      "detection_seconds": 0.00016583700198680162,
+      "cached_lookup_seconds": 5.597998097073287e-06,
+      "lang": "unspecified",
+      "group": "health"
+    },
+    {
+      "id": "health/public",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.00013416100409813225,
+      "cached_lookup_seconds": 5.146001058164984e-06,
+      "lang": "unspecified",
+      "group": "health"
+    },
+    {
+      "id": "belief/private",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "исповедую индуизм"
+        }
+      ],
+      "overmasked": [],
+      "detection_seconds": 0.00013813799887429923,
+      "cached_lookup_seconds": 5.204004992265254e-06,
+      "lang": "unspecified",
+      "group": "belief"
+    },
+    {
+      "id": "belief/public",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.00013960099749965593,
+      "cached_lookup_seconds": 4.738001734949648e-06,
+      "lang": "unspecified",
+      "group": "belief"
+    },
+    {
+      "id": "financial/private",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "FINANCIAL",
+          "text": "43210 euros a year"
+        }
+      ],
+      "overmasked": [],
+      "detection_seconds": 0.00013983700046082959,
+      "cached_lookup_seconds": 6.481001037172973e-06,
+      "lang": "unspecified",
+      "group": "financial"
+    },
+    {
+      "id": "financial/public",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.00016361099551431835,
+      "cached_lookup_seconds": 5.3960029617883265e-06,
+      "lang": "unspecified",
+      "group": "financial"
+    },
+    {
+      "id": "business/private",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "7654321 euros"
+        }
+      ],
+      "overmasked": [],
+      "detection_seconds": 0.00015571100084343925,
+      "cached_lookup_seconds": 5.527996108867228e-06,
+      "lang": "unspecified",
+      "group": "business"
+    },
+    {
+      "id": "business/public",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.00014439099322771654,
+      "cached_lookup_seconds": 5.027999577578157e-06,
+      "lang": "unspecified",
+      "group": "business"
+    },
+    {
+      "id": "indirect/ru",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "единственная акушерка в деревне Пробная Долина"
+        }
+      ],
+      "overmasked": [],
+      "detection_seconds": 0.00014870100130792707,
+      "cached_lookup_seconds": 5.738002073485404e-06,
+      "lang": "unspecified",
+      "group": "indirect"
+    },
+    {
+      "id": "indirect/en",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "The sole locksmith at Imaginary Harbour School"
+        }
+      ],
+      "overmasked": [],
+      "detection_seconds": 0.0001476600009482354,
+      "cached_lookup_seconds": 5.33800630364567e-06,
+      "lang": "unspecified",
+      "group": "indirect"
+    },
+    {
+      "id": "indirect/group",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.00011927299783565104,
+      "cached_lookup_seconds": 4.963003448210657e-06,
+      "lang": "unspecified",
+      "group": "indirect"
+    },
+    {
+      "id": "indirect/role",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "The head nurse at Fictional Pine Hospital"
+        }
+      ],
+      "overmasked": [],
+      "detection_seconds": 0.0001792940020095557,
+      "cached_lookup_seconds": 5.868998414371163e-06,
+      "lang": "unspecified",
+      "group": "indirect"
+    },
+    {
+      "id": "identity/en",
+      "expected": 3,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        },
+        "DATE": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        },
+        "ADDRESS": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "PERSON",
+          "text": "Rowan Exampleford"
+        },
+        {
+          "label": "DATE",
+          "text": "19 April 1988"
+        },
+        {
+          "label": "ADDRESS",
+          "text": "63 Imaginary Avenue"
+        }
+      ],
+      "overmasked": [],
+      "detection_seconds": 0.0001719939973554574,
+      "cached_lookup_seconds": 5.385998520068824e-06,
+      "lang": "unspecified",
+      "group": "identity"
+    },
+    {
+      "id": "identity/ru",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "PERSON",
+          "text": "Алёне Примеровой"
+        }
+      ],
+      "overmasked": [],
+      "detection_seconds": 0.00014805899991188198,
+      "cached_lookup_seconds": 5.5349955800920725e-06,
+      "lang": "unspecified",
+      "group": "identity"
+    },
+    {
+      "id": "negative/groups",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 3,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.00012327600416028872,
+      "cached_lookup_seconds": 4.986999556422234e-06,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/technical",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 3,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.00017068799934349954,
+      "cached_lookup_seconds": 5.189998773857951e-06,
+      "lang": "unspecified",
+      "group": "negative"
+    }
+  ],
+  "peak_rss": {
+    "available": true,
+    "value": 29687808,
+    "unit": "bytes",
+    "scope": "process lifetime high-water mark"
+  },
+  "languages": {
+    "unspecified": {
+      "cases": 32,
+      "successful_cases": 32,
+      "errors": 0,
+      "expected": 27,
+      "masked": 12,
+      "exact": 12,
+      "full_masking_recall": 0.4444444444444444,
+      "exact_boundary_recall": 0.4444444444444444,
+      "keep_total": 35,
+      "overmasked": 0,
+      "labels": {
+        "ADDRESS": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        },
+        "DATE": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        },
+        "EMAIL": {
+          "total": 3,
+          "masked": 3,
+          "exact": 3
+        },
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        },
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "IP": {
+          "total": 2,
+          "masked": 2,
+          "exact": 2
+        },
+        "OTHER": {
+          "total": 11,
+          "masked": 1,
+          "exact": 1
+        },
+        "PERSON": {
+          "total": 2,
+          "masked": 0,
+          "exact": 0
+        },
+        "SECRET": {
+          "total": 5,
+          "masked": 5,
+          "exact": 5
+        }
+      }
+    }
+  },
+  "groups": {
+    "belief": {
+      "cases": 2,
+      "successful_cases": 2,
+      "errors": 0,
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": 0.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 1,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      }
+    },
+    "business": {
+      "cases": 2,
+      "successful_cases": 2,
+      "errors": 0,
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": 0.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 1,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      }
+    },
+    "fields": {
+      "cases": 8,
+      "successful_cases": 8,
+      "errors": 0,
+      "expected": 7,
+      "masked": 7,
+      "exact": 7,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 9,
+      "overmasked": 0,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "SECRET": {
+          "total": 5,
+          "masked": 5,
+          "exact": 5
+        }
+      }
+    },
+    "financial": {
+      "cases": 2,
+      "successful_cases": 2,
+      "errors": 0,
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": 0.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 2,
+      "overmasked": 0,
+      "labels": {
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      }
+    },
+    "health": {
+      "cases": 4,
+      "successful_cases": 4,
+      "errors": 0,
+      "expected": 5,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": 0.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 5,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 5,
+          "masked": 0,
+          "exact": 0
+        }
+      }
+    },
+    "identity": {
+      "cases": 2,
+      "successful_cases": 2,
+      "errors": 0,
+      "expected": 4,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": 0.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 1,
+      "overmasked": 0,
+      "labels": {
+        "ADDRESS": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        },
+        "DATE": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        },
+        "PERSON": {
+          "total": 2,
+          "masked": 0,
+          "exact": 0
+        }
+      }
+    },
+    "indirect": {
+      "cases": 4,
+      "successful_cases": 4,
+      "errors": 0,
+      "expected": 3,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": 0.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 3,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 3,
+          "masked": 0,
+          "exact": 0
+        }
+      }
+    },
+    "negative": {
+      "cases": 2,
+      "successful_cases": 2,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 6,
+      "overmasked": 0,
+      "labels": {}
+    },
+    "network": {
+      "cases": 3,
+      "successful_cases": 3,
+      "errors": 0,
+      "expected": 2,
+      "masked": 2,
+      "exact": 2,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 4,
+      "overmasked": 0,
+      "labels": {
+        "IP": {
+          "total": 2,
+          "masked": 2,
+          "exact": 2
+        }
+      }
+    },
+    "unicode": {
+      "cases": 3,
+      "successful_cases": 3,
+      "errors": 0,
+      "expected": 3,
+      "masked": 3,
+      "exact": 3,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 3,
+      "overmasked": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 3,
+          "masked": 3,
+          "exact": 3
+        }
+      }
+    }
+  },
+  "timings": {
+    "uncached_detection": {
+      "samples": 32,
+      "total_seconds": 0.006044430010661017,
+      "median_seconds": 0.0001655945015954785,
+      "p95_seconds": 0.00040184300451073796
+    },
+    "first_case": {
+      "samples": 1,
+      "total_seconds": 0.00040184300451073796,
+      "median_seconds": 0.00040184300451073796,
+      "p95_seconds": 0.00040184300451073796
+    },
+    "warm_subsequent_cases": {
+      "samples": 31,
+      "total_seconds": 0.005642587006150279,
+      "median_seconds": 0.00016535200120415539,
+      "p95_seconds": 0.00033545299811521545
+    },
+    "cached_lookup": {
+      "samples": 32,
+      "total_seconds": 0.00018787902081385255,
+      "median_seconds": 5.53149584447965e-06,
+      "p95_seconds": 7.620998076163232e-06
+    }
+  }
+}

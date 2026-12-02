@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-17",
+  "kind": "post-evaluation data-generator maintenance only",
+  "path": "src/pii_guard/repair_pilot_data.py",
+  "before_sha256": "2bf32feb2e7d2881d71c365947721010debc2c0c1d3af6d9505104bbc3878e58",
+  "after_sha256": "127199b0c98d23a34e59b3b8ab27008dc882e10ad875ec9763f0a17e17d86dd4",
+  "reason": "Freeze the original 15-file provenance inventory so later independent corpora do not change the historical manifest. Leakage validation still scans all current corpora.",
+  "neural_training_or_inference_affected": false,
+  "training_and_heldout_files_unchanged": {
+    "examples/train/repair-v1/boundary/train.jsonl": "19de5d4c6fabfea3c8cd98a24868600f92fd0d000df95d014055de563072eb97",
+    "examples/train/repair-v1/validation.jsonl": "6c62f3f31da6ac3f9f1a3a2c4367e121174ff9284ee7ea08442aae330082433e",
+    "examples/train/repair-v1/test.jsonl": "8667ba314ba0fd6ab631c5414fbde5e5f8fb6041288af0b461b8fc31641cbd23"
+  },
+  "verification": "Reproducible-artifact and future-corpus regression tests passed. Final full suite: 695 passed, 7 known launcher sandbox PermissionError failures. Ruff, mypy (92 files), and formatting (19 Python files) passed. Test formatting also changed; inference code and weights did not."
+}

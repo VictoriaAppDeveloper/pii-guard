@@ -1,0 +1,12 @@
+#!/bin/sh
+# Run from any working directory, keeping that directory as the agent's project.
+set -eu
+pii_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -x "$pii_dir/.venv/bin/pii-guard" ]; then
+    exec "$pii_dir/.venv/bin/pii-guard" "$@"
+fi
+if ! command -v uv >/dev/null 2>&1; then
+    echo "pii-guard: install uv, then run this command again." >&2
+    exit 127
+fi
+exec uv run --project "$pii_dir" pii-guard "$@"

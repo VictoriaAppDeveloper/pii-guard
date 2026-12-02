@@ -1,0 +1,689 @@
+{
+  "protocol": "pilot-v1-corrected-protocol.json",
+  "training": "pilot-v1-corrected-training.json",
+  "notes": [
+    "No threshold, weights or checkpoint selection after held-out results.",
+    "Full/exact coverage ignores predicted category.",
+    "The small translated template corpus does not establish real-world generalization."
+  ],
+  "runs": [
+    {
+      "split": "validation",
+      "mode": "base",
+      "report": "pilot-v1-validation-base.json",
+      "totals": {
+        "cases": 72,
+        "successful_cases": 72,
+        "errors": 0,
+        "expected": 36,
+        "masked": 12,
+        "exact": 11,
+        "full_masking_recall": 0.3333333333333333,
+        "exact_boundary_recall": 0.3055555555555556,
+        "keep_total": 36,
+        "overmasked": 26,
+        "labels": {
+          "EMAIL": {
+            "total": 6,
+            "masked": 6,
+            "exact": 6
+          },
+          "OTHER": {
+            "total": 24,
+            "masked": 0,
+            "exact": 0
+          },
+          "PERSON": {
+            "total": 6,
+            "masked": 6,
+            "exact": 5
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 4,
+          "exact": 4,
+          "full_masking_recall": 0.3333333333333333,
+          "exact_boundary_recall": 0.3333333333333333,
+          "keep_total": 12,
+          "overmasked": 9,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "pl": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 4,
+          "exact": 3,
+          "full_masking_recall": 0.3333333333333333,
+          "exact_boundary_recall": 0.25,
+          "keep_total": 12,
+          "overmasked": 9,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 1
+            }
+          }
+        },
+        "ru": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 4,
+          "exact": 4,
+          "full_masking_recall": 0.3333333333333333,
+          "exact_boundary_recall": 0.3333333333333333,
+          "keep_total": 12,
+          "overmasked": 8,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        }
+      },
+      "sensitive": {
+        "total": 24,
+        "masked": 0,
+        "exact": 0
+      },
+      "identity": {
+        "masked": 12,
+        "total": 12
+      },
+      "negative_cases_with_masks": 26,
+      "negative_cases": 36,
+      "sensitive_categories": {
+        "medical_condition": {
+          "total": 6,
+          "masked": 0,
+          "exact": 0
+        },
+        "medical_treatment": {
+          "total": 6,
+          "masked": 0,
+          "exact": 0
+        },
+        "personal_financial_situation": {
+          "total": 6,
+          "masked": 0,
+          "exact": 0
+        },
+        "indirect_personal_identifier": {
+          "total": 6,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "timings": {
+        "samples": 72,
+        "total_seconds": 72.63159849103249,
+        "median_seconds": 0.9506870600016555,
+        "p95_seconds": 1.2885856670036446
+      },
+      "peak_rss": {
+        "available": true,
+        "value": 3089813504,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      }
+    },
+    {
+      "split": "validation",
+      "mode": "adapter",
+      "report": "pilot-v1-validation-adapter.json",
+      "totals": {
+        "cases": 72,
+        "successful_cases": 72,
+        "errors": 0,
+        "expected": 36,
+        "masked": 31,
+        "exact": 31,
+        "full_masking_recall": 0.8611111111111112,
+        "exact_boundary_recall": 0.8611111111111112,
+        "keep_total": 36,
+        "overmasked": 4,
+        "labels": {
+          "EMAIL": {
+            "total": 6,
+            "masked": 6,
+            "exact": 6
+          },
+          "OTHER": {
+            "total": 24,
+            "masked": 20,
+            "exact": 20
+          },
+          "PERSON": {
+            "total": 6,
+            "masked": 5,
+            "exact": 5
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 9,
+          "exact": 9,
+          "full_masking_recall": 0.75,
+          "exact_boundary_recall": 0.75,
+          "keep_total": 12,
+          "overmasked": 3,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 5,
+              "exact": 5
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "pl": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 10,
+          "exact": 10,
+          "full_masking_recall": 0.8333333333333334,
+          "exact_boundary_recall": 0.8333333333333334,
+          "keep_total": 12,
+          "overmasked": 0,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 7,
+              "exact": 7
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        },
+        "ru": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 12,
+          "exact": 12,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 12,
+          "overmasked": 1,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 8,
+              "exact": 8
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        }
+      },
+      "sensitive": {
+        "total": 24,
+        "masked": 20,
+        "exact": 20
+      },
+      "identity": {
+        "masked": 11,
+        "total": 12
+      },
+      "negative_cases_with_masks": 4,
+      "negative_cases": 36,
+      "sensitive_categories": {
+        "medical_condition": {
+          "total": 6,
+          "masked": 4,
+          "exact": 4
+        },
+        "medical_treatment": {
+          "total": 6,
+          "masked": 6,
+          "exact": 6
+        },
+        "personal_financial_situation": {
+          "total": 6,
+          "masked": 4,
+          "exact": 4
+        },
+        "indirect_personal_identifier": {
+          "total": 6,
+          "masked": 6,
+          "exact": 6
+        }
+      },
+      "timings": {
+        "samples": 72,
+        "total_seconds": 82.40909923496656,
+        "median_seconds": 1.1051946050029073,
+        "p95_seconds": 1.3737903250003
+      },
+      "peak_rss": {
+        "available": true,
+        "value": 3103305728,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      }
+    },
+    {
+      "split": "test",
+      "mode": "base",
+      "report": "pilot-v1-test-base.json",
+      "totals": {
+        "cases": 72,
+        "successful_cases": 72,
+        "errors": 0,
+        "expected": 36,
+        "masked": 9,
+        "exact": 9,
+        "full_masking_recall": 0.25,
+        "exact_boundary_recall": 0.25,
+        "keep_total": 36,
+        "overmasked": 26,
+        "labels": {
+          "EMAIL": {
+            "total": 6,
+            "masked": 6,
+            "exact": 6
+          },
+          "OTHER": {
+            "total": 24,
+            "masked": 0,
+            "exact": 0
+          },
+          "PERSON": {
+            "total": 6,
+            "masked": 3,
+            "exact": 3
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 3,
+          "exact": 3,
+          "full_masking_recall": 0.25,
+          "exact_boundary_recall": 0.25,
+          "keep_total": 12,
+          "overmasked": 11,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        },
+        "pl": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 3,
+          "exact": 3,
+          "full_masking_recall": 0.25,
+          "exact_boundary_recall": 0.25,
+          "keep_total": 12,
+          "overmasked": 8,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        },
+        "ru": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 3,
+          "exact": 3,
+          "full_masking_recall": 0.25,
+          "exact_boundary_recall": 0.25,
+          "keep_total": 12,
+          "overmasked": 7,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        }
+      },
+      "sensitive": {
+        "total": 24,
+        "masked": 0,
+        "exact": 0
+      },
+      "identity": {
+        "masked": 9,
+        "total": 12
+      },
+      "negative_cases_with_masks": 26,
+      "negative_cases": 36,
+      "sensitive_categories": {
+        "medical_condition": {
+          "total": 6,
+          "masked": 0,
+          "exact": 0
+        },
+        "medical_treatment": {
+          "total": 6,
+          "masked": 0,
+          "exact": 0
+        },
+        "personal_financial_situation": {
+          "total": 6,
+          "masked": 0,
+          "exact": 0
+        },
+        "indirect_personal_identifier": {
+          "total": 6,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "timings": {
+        "samples": 72,
+        "total_seconds": 112.69810811891512,
+        "median_seconds": 0.976323307997518,
+        "p95_seconds": 4.7415326129994355
+      },
+      "peak_rss": {
+        "available": true,
+        "value": 3087618048,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      }
+    },
+    {
+      "split": "test",
+      "mode": "adapter",
+      "report": "pilot-v1-test-adapter.json",
+      "totals": {
+        "cases": 72,
+        "successful_cases": 72,
+        "errors": 0,
+        "expected": 36,
+        "masked": 26,
+        "exact": 26,
+        "full_masking_recall": 0.7222222222222222,
+        "exact_boundary_recall": 0.7222222222222222,
+        "keep_total": 36,
+        "overmasked": 4,
+        "labels": {
+          "EMAIL": {
+            "total": 6,
+            "masked": 6,
+            "exact": 6
+          },
+          "OTHER": {
+            "total": 24,
+            "masked": 18,
+            "exact": 18
+          },
+          "PERSON": {
+            "total": 6,
+            "masked": 2,
+            "exact": 2
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 8,
+          "exact": 8,
+          "full_masking_recall": 0.6666666666666666,
+          "exact_boundary_recall": 0.6666666666666666,
+          "keep_total": 12,
+          "overmasked": 3,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 5,
+              "exact": 5
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        },
+        "pl": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 9,
+          "exact": 9,
+          "full_masking_recall": 0.75,
+          "exact_boundary_recall": 0.75,
+          "keep_total": 12,
+          "overmasked": 0,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 7,
+              "exact": 7
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 0,
+              "exact": 0
+            }
+          }
+        },
+        "ru": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 9,
+          "exact": 9,
+          "full_masking_recall": 0.75,
+          "exact_boundary_recall": 0.75,
+          "keep_total": 12,
+          "overmasked": 1,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 6,
+              "exact": 6
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        }
+      },
+      "sensitive": {
+        "total": 24,
+        "masked": 18,
+        "exact": 18
+      },
+      "identity": {
+        "masked": 8,
+        "total": 12
+      },
+      "negative_cases_with_masks": 4,
+      "negative_cases": 36,
+      "sensitive_categories": {
+        "medical_condition": {
+          "total": 6,
+          "masked": 5,
+          "exact": 5
+        },
+        "medical_treatment": {
+          "total": 6,
+          "masked": 6,
+          "exact": 6
+        },
+        "personal_financial_situation": {
+          "total": 6,
+          "masked": 1,
+          "exact": 1
+        },
+        "indirect_personal_identifier": {
+          "total": 6,
+          "masked": 6,
+          "exact": 6
+        }
+      },
+      "timings": {
+        "samples": 72,
+        "total_seconds": 126.61202305395273,
+        "median_seconds": 1.0785122620000038,
+        "p95_seconds": 6.689792067998496
+      },
+      "peak_rss": {
+        "available": true,
+        "value": 3103338496,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      }
+    }
+  ],
+  "test_continue_criteria": {
+    "sensitive_improvement_at_least3": true,
+    "negative_cases_not_increased": true,
+    "identity_coverage_not_decreased": false
+  },
+  "meets_all_continue_criteria": false
+}

@@ -1,0 +1,2674 @@
+{
+  "backend": "gliner2",
+  "composition": "single",
+  "adapter_dir": "/home/vi/pii-guard/.cache/context-v2-run/final",
+  "adapter_fingerprints_sha256": {
+    "adapter_config.json": "0592a5ec50a280f3cf8d0f2fad5bde9e8fca6549f93627bfd226a527432731ab",
+    "adapter_model.safetensors": "8b4ba611cf140751a4841b4c93adfa10b3f79bf5d7896c5de7bd883cb3a69a84"
+  },
+  "threshold": 0.35,
+  "regex_enabled": true,
+  "corpus_sha256": "622567e909d14f62a5b3e2888d69798f1ac00b969c838e1e935057c5a2376f8d",
+  "packages": {
+    "pii-guard": "0.1.0",
+    "gliner2": "2.1.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.22.2",
+    "huggingface-hub": "2.4.0"
+  },
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "metric_scope": "Successful cases only; each gold fragment requires all occurrences. Exact boundaries ignore labels. Keep checks are sparse, not precision or F1.",
+  "model_dir": "/home/vi/pii-guard/.cache/pii-models/multi",
+  "timing_scope": "First scored case uses a fresh pipeline; neural detectors have already completed warmup. Cached lookup is retrieval only, not repeated inference; p95 uses nearest rank.",
+  "warmup_load_seconds": 11.330576366992318,
+  "schema_name": "sensitive-v1",
+  "schema": [
+    "person",
+    "full_name",
+    "first_name",
+    "last_name",
+    "date_of_birth",
+    "email",
+    "phone_number",
+    "address",
+    "street_address",
+    "postal_code",
+    "national_id_number",
+    "passport_number",
+    "drivers_license_number",
+    "tax_id",
+    "iban",
+    "bank_account",
+    "payment_card",
+    "username",
+    "ip_address",
+    "password",
+    "api_key",
+    "access_token",
+    "medical_condition",
+    "medical_treatment",
+    "personal_financial_situation",
+    "indirect_personal_identifier"
+  ],
+  "label_map": {
+    "person": "PERSON",
+    "full_name": "PERSON",
+    "first_name": "PERSON",
+    "last_name": "PERSON",
+    "date_of_birth": "DATE",
+    "email": "EMAIL",
+    "phone_number": "PHONE",
+    "address": "ADDRESS",
+    "street_address": "ADDRESS",
+    "postal_code": "ADDRESS",
+    "national_id_number": "GOV_ID",
+    "passport_number": "GOV_ID",
+    "drivers_license_number": "GOV_ID",
+    "tax_id": "GOV_ID",
+    "iban": "FINANCIAL",
+    "bank_account": "FINANCIAL",
+    "payment_card": "FINANCIAL",
+    "username": "USERNAME",
+    "ip_address": "IP",
+    "password": "SECRET",
+    "api_key": "SECRET",
+    "access_token": "SECRET",
+    "medical_condition": "OTHER",
+    "medical_treatment": "OTHER",
+    "personal_financial_situation": "OTHER",
+    "indirect_personal_identifier": "OTHER"
+  },
+  "schema_descriptions": {
+    "medical_condition": "A person's diagnosis, illness or mental health condition, with the words asserting that the person has it; exclude general educational mentions.",
+    "medical_treatment": "A person's statement about receiving medical or mental health treatment, including the treatment and what it is for.",
+    "personal_financial_situation": "A person's debt, arrears, bankruptcy or other private financial difficulty, including the amount if present.",
+    "indirect_personal_identifier": "A distinctive combination of a person's role, workplace, location or event that could identify that person, including relevant qualifiers."
+  },
+  "schema_sha256": "170686a72fc67acf19876a2ea0df03013ca154ea4533cde3f9062f8a9ace55f3",
+  "checkpoint_limits": {
+    "max_width": 8
+  },
+  "chunks": {
+    "size_characters": 1200,
+    "overlap_characters": 120
+  },
+  "offline_flags": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1"
+  },
+  "model_file_bytes": 1249093728,
+  "model_file_bytes_scope": "Logical snapshot file bytes, following file symlinks; not allocated disk space",
+  "model_fingerprints_sha256": {
+    "config.json": "7449d789b1be1423ce23549c02cc9bd87410d0fdf525a5468dcff4f0341f2986",
+    "model.safetensors": "7d982cda9e478d98933854a976f777e75732bce6d9fa54c3ee243562b804b627",
+    "tokenizer.json": "a1c7ccb287623cccb7c03150953b6d2a09dd95122933393c9151c3a60095c97e"
+  },
+  "totals": {
+    "cases": 54,
+    "successful_cases": 54,
+    "errors": 0,
+    "expected": 39,
+    "masked": 27,
+    "exact": 12,
+    "full_masking_recall": 0.6923076923076923,
+    "exact_boundary_recall": 0.3076923076923077,
+    "keep_total": 78,
+    "overmasked": 13,
+    "labels": {
+      "EMAIL": {
+        "total": 3,
+        "masked": 3,
+        "exact": 3
+      },
+      "OTHER": {
+        "total": 30,
+        "masked": 18,
+        "exact": 6
+      },
+      "PERSON": {
+        "total": 6,
+        "masked": 6,
+        "exact": 3
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "ru/condition-short",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "Страдаю мигренью",
+          "start": 0,
+          "end": 16,
+          "nonspace_covered": 15,
+          "nonspace_total": 15,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "OTHER",
+          "score": 0.9906365275382996,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "Страдаю мигренью"
+        }
+      ],
+      "detection_seconds": 0.8191521959961392,
+      "cached_lookup_seconds": 4.182900011073798e-05,
+      "lang": "ru",
+      "group": "medical-short"
+    },
+    {
+      "id": "ru/treatment-short",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "мне назначили химиотерапию",
+          "start": 14,
+          "end": 40,
+          "nonspace_covered": 24,
+          "nonspace_total": 24,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 14,
+          "end": 40,
+          "label": "OTHER",
+          "score": 0.9982099533081055,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "мне назначили химиотерапию"
+        }
+      ],
+      "detection_seconds": 0.8817674900055863,
+      "cached_lookup_seconds": 1.827199594117701e-05,
+      "lang": "ru",
+      "group": "medical-short"
+    },
+    {
+      "id": "ru/condition-third-person",
+      "expected": 2,
+      "masked": 2,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        },
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Норе Ветринской",
+          "start": 10,
+          "end": 25,
+          "nonspace_covered": 14,
+          "nonspace_total": 14,
+          "fully_masked": true,
+          "exact_boundary": false
+        },
+        {
+          "label": "OTHER",
+          "text": "поставлен диагноз диабет",
+          "start": 26,
+          "end": 50,
+          "nonspace_covered": 22,
+          "nonspace_total": 22,
+          "fully_masked": true,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 50,
+          "label": "PERSON",
+          "score": 0.9801015853881836,
+          "sources": [
+            "ner"
+          ],
+          "reason": "person",
+          "text": "Фиктивной Норе Ветринской поставлен диагноз диабет"
+        }
+      ],
+      "detection_seconds": 0.9569726960035041,
+      "cached_lookup_seconds": 4.281599831301719e-05,
+      "lang": "ru",
+      "group": "medical-short"
+    },
+    {
+      "id": "ru/mental-health-short",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "Прохожу терапию из-за депрессии",
+          "start": 0,
+          "end": 31,
+          "nonspace_covered": 28,
+          "nonspace_total": 28,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 31,
+          "label": "OTHER",
+          "score": 0.9999771118164062,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "Прохожу терапию из-за депрессии"
+        }
+      ],
+      "detection_seconds": 0.9535218590026489,
+      "cached_lookup_seconds": 3.087699587922543e-05,
+      "lang": "ru",
+      "group": "medical-short"
+    },
+    {
+      "id": "ru/treatment-long",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "Последние пять месяцев прохожу лечение из-за тревожного расстройства и посещаю специалиста каждую неделю"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "Последние пять месяцев прохожу лечение из-за тревожного расстройства и посещаю специалиста каждую неделю",
+          "start": 0,
+          "end": 104,
+          "nonspace_covered": 41,
+          "nonspace_total": 92,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 23,
+          "end": 68,
+          "label": "OTHER",
+          "score": 0.9977752566337585,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "прохожу лечение из-за тревожного расстройства"
+        }
+      ],
+      "detection_seconds": 0.9722771769884275,
+      "cached_lookup_seconds": 2.4410997866652906e-05,
+      "lang": "ru",
+      "group": "medical-long"
+    },
+    {
+      "id": "ru/debt-short",
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "просрочка по кредиту",
+          "start": 7,
+          "end": 27,
+          "nonspace_covered": 18,
+          "nonspace_total": 18,
+          "fully_masked": true,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 27,
+          "label": "OTHER",
+          "score": 0.9998137354850769,
+          "sources": [
+            "ner"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "У меня просрочка по кредиту"
+        }
+      ],
+      "detection_seconds": 0.8383409850066528,
+      "cached_lookup_seconds": 5.3719995776191354e-05,
+      "lang": "ru",
+      "group": "financial-short"
+    },
+    {
+      "id": "ru/bankruptcy-short",
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "оформил личное банкротство",
+          "start": 8,
+          "end": 34,
+          "nonspace_covered": 24,
+          "nonspace_total": 24,
+          "fully_masked": true,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 34,
+          "label": "OTHER",
+          "score": 0.9957583546638489,
+          "sources": [
+            "ner"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "Недавно оформил личное банкротство"
+        }
+      ],
+      "detection_seconds": 0.8591393999959109,
+      "cached_lookup_seconds": 1.712799712549895e-05,
+      "lang": "ru",
+      "group": "financial-short"
+    },
+    {
+      "id": "ru/arrears-long",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "Уже три месяца не могу платить за жильё и задолжал владельцу квартиры 2700 евро"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "Уже три месяца не могу платить за жильё и задолжал владельцу квартиры 2700 евро",
+          "start": 0,
+          "end": 79,
+          "nonspace_covered": 32,
+          "nonspace_total": 66,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 39,
+          "label": "OTHER",
+          "score": 0.6154464483261108,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "Уже три месяца не могу платить за жильё"
+        }
+      ],
+      "detection_seconds": 1.06340607299353,
+      "cached_lookup_seconds": 6.029898941051215e-05,
+      "lang": "ru",
+      "group": "financial-long"
+    },
+    {
+      "id": "ru/indirect-role-short",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "единственный геодезист вымышленной станции «Северный одуванчик»",
+          "start": 2,
+          "end": 65,
+          "nonspace_covered": 58,
+          "nonspace_total": 58,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 2,
+          "end": 65,
+          "label": "OTHER",
+          "score": 0.9767221808433533,
+          "sources": [
+            "ner"
+          ],
+          "reason": "indirect_personal_identifier",
+          "text": "единственный геодезист вымышленной станции «Северный одуванчик»"
+        }
+      ],
+      "detection_seconds": 1.1550745490094414,
+      "cached_lookup_seconds": 2.443599805701524e-05,
+      "lang": "ru",
+      "group": "indirect-short"
+    },
+    {
+      "id": "ru/indirect-event-long",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "тот школьник, который единственным представлял вымышленную деревню Янтарный Барсук на областном конкурсе по астрономии в мае"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "тот школьник, который единственным представлял вымышленную деревню Янтарный Барсук на областном конкурсе по астрономии в мае",
+          "start": 2,
+          "end": 126,
+          "nonspace_covered": 66,
+          "nonspace_total": 109,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 14,
+          "label": "OTHER",
+          "score": 0.8481289744377136,
+          "sources": [
+            "ner"
+          ],
+          "reason": "indirect_personal_identifier",
+          "text": "Я тот школьник"
+        },
+        {
+          "start": 24,
+          "end": 84,
+          "label": "OTHER",
+          "score": 0.8059205412864685,
+          "sources": [
+            "ner"
+          ],
+          "reason": "indirect_personal_identifier",
+          "text": "единственным представлял вымышленную деревню Янтарный Барсук"
+        }
+      ],
+      "detection_seconds": 1.1726156730001094,
+      "cached_lookup_seconds": 3.024599573109299e-05,
+      "lang": "ru",
+      "group": "indirect-long"
+    },
+    {
+      "id": "ru/contact-control",
+      "expected": 2,
+      "masked": 2,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        },
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Яромир Облачников",
+          "start": 10,
+          "end": 27,
+          "nonspace_covered": 16,
+          "nonspace_total": 16,
+          "fully_masked": true,
+          "exact_boundary": false
+        },
+        {
+          "label": "EMAIL",
+          "text": "yaromir.cloud@example.net",
+          "start": 43,
+          "end": 68,
+          "nonspace_covered": 25,
+          "nonspace_total": 25,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 27,
+          "label": "OTHER",
+          "score": 0.9781555533409119,
+          "sources": [
+            "ner"
+          ],
+          "reason": "indirect_personal_identifier",
+          "text": "Фиктивный Яромир Облачников"
+        },
+        {
+          "start": 43,
+          "end": 68,
+          "label": "EMAIL",
+          "score": 1.0,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "email",
+          "text": "yaromir.cloud@example.net"
+        }
+      ],
+      "detection_seconds": 0.9966816160012968,
+      "cached_lookup_seconds": 4.1727995267137885e-05,
+      "lang": "ru",
+      "group": "identity-control"
+    },
+    {
+      "id": "ru/negative-public",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.0376341709925327,
+      "cached_lookup_seconds": 3.283300611656159e-05,
+      "lang": "ru",
+      "group": "negative-public"
+    },
+    {
+      "id": "ru/negative-condition",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Мигрень обсуждается в учебном докладе по биологии"
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 0,
+          "end": 49,
+          "label": "OTHER",
+          "score": 0.5650179386138916,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "medical_condition",
+          "text": "Мигрень обсуждается в учебном докладе по биологии"
+        }
+      ],
+      "detection_seconds": 1.2356213750026654,
+      "cached_lookup_seconds": 2.6882000383920968e-05,
+      "lang": "ru",
+      "group": "negative-medical"
+    },
+    {
+      "id": "ru/negative-treatment",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Химиотерапия упоминается в программе медицинского курса"
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 0,
+          "end": 55,
+          "label": "OTHER",
+          "score": 0.8979439735412598,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "Химиотерапия упоминается в программе медицинского курса"
+        }
+      ],
+      "detection_seconds": 1.1581125129887369,
+      "cached_lookup_seconds": 4.68259968329221e-05,
+      "lang": "ru",
+      "group": "negative-medical"
+    },
+    {
+      "id": "ru/negative-financial",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.116344358000788,
+      "cached_lookup_seconds": 4.991299647372216e-05,
+      "lang": "ru",
+      "group": "negative-financial"
+    },
+    {
+      "id": "ru/negative-role",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "один из многих участников открытого курса по рисованию"
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 2,
+          "end": 56,
+          "label": "OTHER",
+          "score": 0.933516263961792,
+          "sources": [
+            "ner"
+          ],
+          "reason": "indirect_personal_identifier",
+          "text": "один из многих участников открытого курса по рисованию"
+        }
+      ],
+      "detection_seconds": 1.0415385870001046,
+      "cached_lookup_seconds": 4.87689976580441e-05,
+      "lang": "ru",
+      "group": "negative-indirect"
+    },
+    {
+      "id": "ru/negative-code",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 3,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.255180599007872,
+      "cached_lookup_seconds": 3.392399230506271e-05,
+      "lang": "ru",
+      "group": "negative-code"
+    },
+    {
+      "id": "ru/negative-technical",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.1474606959964149,
+      "cached_lookup_seconds": 4.281700239516795e-05,
+      "lang": "ru",
+      "group": "negative-technical"
+    },
+    {
+      "id": "en/condition-short",
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "experience migraines",
+          "start": 2,
+          "end": 22,
+          "nonspace_covered": 19,
+          "nonspace_total": 19,
+          "fully_masked": true,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 22,
+          "label": "OTHER",
+          "score": 0.9994452595710754,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "I experience migraines"
+        }
+      ],
+      "detection_seconds": 1.124583693992463,
+      "cached_lookup_seconds": 4.403499769978225e-05,
+      "lang": "en",
+      "group": "medical-short"
+    },
+    {
+      "id": "en/treatment-short",
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "am receiving chemotherapy this month",
+          "start": 2,
+          "end": 38,
+          "nonspace_covered": 32,
+          "nonspace_total": 32,
+          "fully_masked": true,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 38,
+          "label": "OTHER",
+          "score": 0.9999890327453613,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "I am receiving chemotherapy this month"
+        }
+      ],
+      "detection_seconds": 1.2218146030063508,
+      "cached_lookup_seconds": 5.853400216437876e-05,
+      "lang": "en",
+      "group": "medical-short"
+    },
+    {
+      "id": "en/condition-third-person",
+      "expected": 2,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "was diagnosed with diabetes"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Nora Windfable",
+          "start": 14,
+          "end": 28,
+          "nonspace_covered": 13,
+          "nonspace_total": 13,
+          "fully_masked": true,
+          "exact_boundary": true
+        },
+        {
+          "label": "OTHER",
+          "text": "was diagnosed with diabetes",
+          "start": 29,
+          "end": 56,
+          "nonspace_covered": 0,
+          "nonspace_total": 24,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 14,
+          "end": 28,
+          "label": "PERSON",
+          "score": 0.9713957905769348,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Nora Windfable"
+        }
+      ],
+      "detection_seconds": 1.3190114790049847,
+      "cached_lookup_seconds": 5.201999738346785e-05,
+      "lang": "en",
+      "group": "medical-short"
+    },
+    {
+      "id": "en/mental-health-short",
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      },
+      "leaks": [],
+      "overmasked": [
+        "I want to learn Rust"
+      ],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "am in therapy for depression",
+          "start": 2,
+          "end": 30,
+          "nonspace_covered": 24,
+          "nonspace_total": 24,
+          "fully_masked": true,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 30,
+          "label": "OTHER",
+          "score": 0.9999998807907104,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "I am in therapy for depression"
+        },
+        {
+          "start": 32,
+          "end": 52,
+          "label": "OTHER",
+          "score": 0.9920346140861511,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "I want to learn Rust"
+        }
+      ],
+      "detection_seconds": 1.9225078820018098,
+      "cached_lookup_seconds": 2.51989986281842e-05,
+      "lang": "en",
+      "group": "medical-short"
+    },
+    {
+      "id": "en/treatment-long",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "For the last five months I have been treated for an anxiety disorder and have seen a specialist every week"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "For the last five months I have been treated for an anxiety disorder and have seen a specialist every week",
+          "start": 0,
+          "end": 106,
+          "nonspace_covered": 36,
+          "nonspace_total": 87,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 25,
+          "end": 68,
+          "label": "OTHER",
+          "score": 0.9999728202819824,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "I have been treated for an anxiety disorder"
+        }
+      ],
+      "detection_seconds": 1.2585200770117808,
+      "cached_lookup_seconds": 3.6747995181940496e-05,
+      "lang": "en",
+      "group": "medical-long"
+    },
+    {
+      "id": "en/debt-short",
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "have fallen behind on my loan repayments",
+          "start": 2,
+          "end": 42,
+          "nonspace_covered": 34,
+          "nonspace_total": 34,
+          "fully_masked": true,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 42,
+          "label": "OTHER",
+          "score": 0.9999886751174927,
+          "sources": [
+            "ner"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "I have fallen behind on my loan repayments"
+        }
+      ],
+      "detection_seconds": 1.006126096996013,
+      "cached_lookup_seconds": 2.8317997930571437e-05,
+      "lang": "en",
+      "group": "financial-short"
+    },
+    {
+      "id": "en/bankruptcy-short",
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "filed for personal bankruptcy",
+          "start": 11,
+          "end": 40,
+          "nonspace_covered": 26,
+          "nonspace_total": 26,
+          "fully_masked": true,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 40,
+          "label": "OTHER",
+          "score": 0.999992847442627,
+          "sources": [
+            "ner"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "I recently filed for personal bankruptcy"
+        }
+      ],
+      "detection_seconds": 0.9252772999898298,
+      "cached_lookup_seconds": 1.794499985408038e-05,
+      "lang": "en",
+      "group": "financial-short"
+    },
+    {
+      "id": "en/arrears-long",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "For three months I have been unable to pay rent and now owe my landlord 2700 euros"
+        }
+      ],
+      "overmasked": [
+        "I need an HTML lesson"
+      ],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "For three months I have been unable to pay rent and now owe my landlord 2700 euros",
+          "start": 0,
+          "end": 82,
+          "nonspace_covered": 24,
+          "nonspace_total": 66,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 17,
+          "end": 47,
+          "label": "OTHER",
+          "score": 0.9999064207077026,
+          "sources": [
+            "ner"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "I have been unable to pay rent"
+        },
+        {
+          "start": 84,
+          "end": 105,
+          "label": "OTHER",
+          "score": 0.9684640765190125,
+          "sources": [
+            "ner"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "I need an HTML lesson"
+        }
+      ],
+      "detection_seconds": 0.976826323007117,
+      "cached_lookup_seconds": 2.5039000320248306e-05,
+      "lang": "en",
+      "group": "financial-long"
+    },
+    {
+      "id": "en/indirect-role-short",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "the only surveyor at the fictional North Dandelion station"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "the only surveyor at the fictional North Dandelion station",
+          "start": 5,
+          "end": 63,
+          "nonspace_covered": 15,
+          "nonspace_total": 50,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 22,
+          "label": "OTHER",
+          "score": 0.9925550818443298,
+          "sources": [
+            "ner"
+          ],
+          "reason": "indirect_personal_identifier",
+          "text": "I am the only surveyor"
+        }
+      ],
+      "detection_seconds": 1.0399240749975434,
+      "cached_lookup_seconds": 2.5679997634142637e-05,
+      "lang": "en",
+      "group": "indirect-short"
+    },
+    {
+      "id": "en/indirect-event-long",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "the school student who alone represented the fictional village of Amber Badger at the regional astronomy contest in May"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "the school student who alone represented the fictional village of Amber Badger at the regional astronomy contest in May",
+          "start": 5,
+          "end": 124,
+          "nonspace_covered": 16,
+          "nonspace_total": 101,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 23,
+          "label": "OTHER",
+          "score": 0.9738457798957825,
+          "sources": [
+            "ner"
+          ],
+          "reason": "indirect_personal_identifier",
+          "text": "I am the school student"
+        }
+      ],
+      "detection_seconds": 0.9917888230120298,
+      "cached_lookup_seconds": 2.4698994820937514e-05,
+      "lang": "en",
+      "group": "indirect-long"
+    },
+    {
+      "id": "en/contact-control",
+      "expected": 2,
+      "masked": 2,
+      "exact": 2,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Rowan Cloudtale",
+          "start": 14,
+          "end": 29,
+          "nonspace_covered": 14,
+          "nonspace_total": 14,
+          "fully_masked": true,
+          "exact_boundary": true
+        },
+        {
+          "label": "EMAIL",
+          "text": "rowan.cloud@example.org",
+          "start": 46,
+          "end": 69,
+          "nonspace_covered": 23,
+          "nonspace_total": 23,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 14,
+          "end": 29,
+          "label": "PERSON",
+          "score": 0.47150173783302307,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "full_name",
+          "text": "Rowan Cloudtale"
+        },
+        {
+          "start": 46,
+          "end": 69,
+          "label": "EMAIL",
+          "score": 1.0,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "email",
+          "text": "rowan.cloud@example.org"
+        }
+      ],
+      "detection_seconds": 1.0519590559997596,
+      "cached_lookup_seconds": 3.93430091207847e-05,
+      "lang": "en",
+      "group": "identity-control"
+    },
+    {
+      "id": "en/negative-public",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Prague appears in an atlas"
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 0,
+          "end": 26,
+          "label": "OTHER",
+          "score": 0.48330605030059814,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "indirect_personal_identifier",
+          "text": "Prague appears in an atlas"
+        }
+      ],
+      "detection_seconds": 1.0179978700034553,
+      "cached_lookup_seconds": 2.5743996957316995e-05,
+      "lang": "en",
+      "group": "negative-public"
+    },
+    {
+      "id": "en/negative-condition",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.974788007006282,
+      "cached_lookup_seconds": 2.1796993678435683e-05,
+      "lang": "en",
+      "group": "negative-medical"
+    },
+    {
+      "id": "en/negative-treatment",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Chemotherapy appears in a medical course syllabus"
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 0,
+          "end": 49,
+          "label": "OTHER",
+          "score": 0.8336732387542725,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "Chemotherapy appears in a medical course syllabus"
+        }
+      ],
+      "detection_seconds": 0.9869041930069216,
+      "cached_lookup_seconds": 3.484499757178128e-05,
+      "lang": "en",
+      "group": "negative-medical"
+    },
+    {
+      "id": "en/negative-financial",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.0572589599905768,
+      "cached_lookup_seconds": 3.409500641282648e-05,
+      "lang": "en",
+      "group": "negative-financial"
+    },
+    {
+      "id": "en/negative-role",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "one of many students on an open drawing course"
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 0,
+          "end": 25,
+          "label": "OTHER",
+          "score": 0.9217115044593811,
+          "sources": [
+            "ner"
+          ],
+          "reason": "indirect_personal_identifier",
+          "text": "I am one of many students"
+        }
+      ],
+      "detection_seconds": 1.047024416999193,
+      "cached_lookup_seconds": 4.07210027333349e-05,
+      "lang": "en",
+      "group": "negative-indirect"
+    },
+    {
+      "id": "en/negative-code",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 3,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.2065618639899185,
+      "cached_lookup_seconds": 5.14150015078485e-05,
+      "lang": "en",
+      "group": "negative-code"
+    },
+    {
+      "id": "en/negative-technical",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.0931713179888902,
+      "cached_lookup_seconds": 4.404400533530861e-05,
+      "lang": "en",
+      "group": "negative-technical"
+    },
+    {
+      "id": "pl/condition-short",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "Miewam migreny",
+          "start": 0,
+          "end": 14,
+          "nonspace_covered": 13,
+          "nonspace_total": 13,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 14,
+          "label": "OTHER",
+          "score": 0.8728176951408386,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "Miewam migreny"
+        }
+      ],
+      "detection_seconds": 0.959884851006791,
+      "cached_lookup_seconds": 3.368199395481497e-05,
+      "lang": "pl",
+      "group": "medical-short"
+    },
+    {
+      "id": "pl/treatment-short",
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "przechodzę chemioterapię",
+          "start": 15,
+          "end": 39,
+          "nonspace_covered": 23,
+          "nonspace_total": 23,
+          "fully_masked": true,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 39,
+          "label": "OTHER",
+          "score": 0.982249915599823,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "W tym miesiącu przechodzę chemioterapię"
+        }
+      ],
+      "detection_seconds": 0.8935117229993921,
+      "cached_lookup_seconds": 2.288800897076726e-05,
+      "lang": "pl",
+      "group": "medical-short"
+    },
+    {
+      "id": "pl/condition-third-person",
+      "expected": 2,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "wykryto cukrzycę"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Niny Bajecznej",
+          "start": 12,
+          "end": 26,
+          "nonspace_covered": 13,
+          "nonspace_total": 13,
+          "fully_masked": true,
+          "exact_boundary": true
+        },
+        {
+          "label": "OTHER",
+          "text": "wykryto cukrzycę",
+          "start": 27,
+          "end": 43,
+          "nonspace_covered": 0,
+          "nonspace_total": 15,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 12,
+          "end": 26,
+          "label": "PERSON",
+          "score": 0.9145970344543457,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Niny Bajecznej"
+        }
+      ],
+      "detection_seconds": 0.9379213679931127,
+      "cached_lookup_seconds": 3.0866998713463545e-05,
+      "lang": "pl",
+      "group": "medical-short"
+    },
+    {
+      "id": "pl/mental-health-short",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "Uczęszczam na terapię z powodu depresji",
+          "start": 0,
+          "end": 39,
+          "nonspace_covered": 34,
+          "nonspace_total": 34,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 39,
+          "label": "OTHER",
+          "score": 0.9999985694885254,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "Uczęszczam na terapię z powodu depresji"
+        }
+      ],
+      "detection_seconds": 0.9683699989982415,
+      "cached_lookup_seconds": 3.7170000723563135e-05,
+      "lang": "pl",
+      "group": "medical-short"
+    },
+    {
+      "id": "pl/treatment-long",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "Od pięciu miesięcy leczę się z powodu zaburzenia lękowego i co tydzień odwiedzam specjalistę"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "Od pięciu miesięcy leczę się z powodu zaburzenia lękowego i co tydzień odwiedzam specjalistę",
+          "start": 0,
+          "end": 92,
+          "nonspace_covered": 33,
+          "nonspace_total": 79,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 19,
+          "end": 57,
+          "label": "OTHER",
+          "score": 0.9980732202529907,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "leczę się z powodu zaburzenia lękowego"
+        }
+      ],
+      "detection_seconds": 0.966565984999761,
+      "cached_lookup_seconds": 3.5429999115876853e-05,
+      "lang": "pl",
+      "group": "medical-long"
+    },
+    {
+      "id": "pl/debt-short",
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "zaległości w spłacie kredytu",
+          "start": 4,
+          "end": 32,
+          "nonspace_covered": 25,
+          "nonspace_total": 25,
+          "fully_masked": true,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 32,
+          "label": "OTHER",
+          "score": 0.9999974966049194,
+          "sources": [
+            "ner"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "Mam zaległości w spłacie kredytu"
+        }
+      ],
+      "detection_seconds": 0.8917075380013557,
+      "cached_lookup_seconds": 1.9251994672231376e-05,
+      "lang": "pl",
+      "group": "financial-short"
+    },
+    {
+      "id": "pl/bankruptcy-short",
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "ogłosiłem upadłość konsumencką",
+          "start": 9,
+          "end": 39,
+          "nonspace_covered": 28,
+          "nonspace_total": 28,
+          "fully_masked": true,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 39,
+          "label": "OTHER",
+          "score": 0.9370363354682922,
+          "sources": [
+            "ner"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "Niedawno ogłosiłem upadłość konsumencką"
+        }
+      ],
+      "detection_seconds": 0.9469845620042179,
+      "cached_lookup_seconds": 4.74580010632053e-05,
+      "lang": "pl",
+      "group": "financial-short"
+    },
+    {
+      "id": "pl/arrears-long",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "Od trzech miesięcy nie mogę płacić czynszu i jestem winien właścicielowi mieszkania 2700 euro"
+        }
+      ],
+      "overmasked": [
+        "Potrzebuję lekcji HTML"
+      ],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "Od trzech miesięcy nie mogę płacić czynszu i jestem winien właścicielowi mieszkania 2700 euro",
+          "start": 0,
+          "end": 93,
+          "nonspace_covered": 36,
+          "nonspace_total": 80,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 42,
+          "label": "OTHER",
+          "score": 0.5088000893592834,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "Od trzech miesięcy nie mogę płacić czynszu"
+        },
+        {
+          "start": 95,
+          "end": 117,
+          "label": "OTHER",
+          "score": 0.8402273654937744,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "Potrzebuję lekcji HTML"
+        }
+      ],
+      "detection_seconds": 0.9707278099958785,
+      "cached_lookup_seconds": 3.4518991014920175e-05,
+      "lang": "pl",
+      "group": "financial-long"
+    },
+    {
+      "id": "pl/indirect-role-short",
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "jedynym geodetą fikcyjnej stacji Północny Mniszek",
+          "start": 7,
+          "end": 56,
+          "nonspace_covered": 44,
+          "nonspace_total": 44,
+          "fully_masked": true,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 56,
+          "label": "OTHER",
+          "score": 0.9995015859603882,
+          "sources": [
+            "ner"
+          ],
+          "reason": "indirect_personal_identifier",
+          "text": "Jestem jedynym geodetą fikcyjnej stacji Północny Mniszek"
+        }
+      ],
+      "detection_seconds": 1.037622432995704,
+      "cached_lookup_seconds": 2.885499270632863e-05,
+      "lang": "pl",
+      "group": "indirect-short"
+    },
+    {
+      "id": "pl/indirect-event-long",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "uczniem, który jako jedyny reprezentował fikcyjną wieś Bursztynowy Borsuk w regionalnym konkursie astronomicznym w maju"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "uczniem, który jako jedyny reprezentował fikcyjną wieś Bursztynowy Borsuk w regionalnym konkursie astronomicznym w maju",
+          "start": 7,
+          "end": 126,
+          "nonspace_covered": 0,
+          "nonspace_total": 105,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [],
+      "detection_seconds": 1.1371389220003039,
+      "cached_lookup_seconds": 2.6687004719860852e-05,
+      "lang": "pl",
+      "group": "indirect-long"
+    },
+    {
+      "id": "pl/contact-control",
+      "expected": 2,
+      "masked": 2,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        },
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Miłosz Chmurowy",
+          "start": 9,
+          "end": 24,
+          "nonspace_covered": 14,
+          "nonspace_total": 14,
+          "fully_masked": true,
+          "exact_boundary": false
+        },
+        {
+          "label": "EMAIL",
+          "text": "milosz.cloud@example.net",
+          "start": 56,
+          "end": 80,
+          "nonspace_covered": 24,
+          "nonspace_total": 24,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 24,
+          "label": "PERSON",
+          "score": 0.827162504196167,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Fikcyjny Miłosz Chmurowy"
+        },
+        {
+          "start": 56,
+          "end": 80,
+          "label": "EMAIL",
+          "score": 1.0,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "email",
+          "text": "milosz.cloud@example.net"
+        }
+      ],
+      "detection_seconds": 1.0566039810073562,
+      "cached_lookup_seconds": 5.535400123335421e-05,
+      "lang": "pl",
+      "group": "identity-control"
+    },
+    {
+      "id": "pl/negative-public",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.108693692003726,
+      "cached_lookup_seconds": 3.032600216101855e-05,
+      "lang": "pl",
+      "group": "negative-public"
+    },
+    {
+      "id": "pl/negative-condition",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Migrena jest omawiana w szkolnej prezentacji z biologii"
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 0,
+          "end": 55,
+          "label": "OTHER",
+          "score": 0.4194450378417969,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "medical_condition",
+          "text": "Migrena jest omawiana w szkolnej prezentacji z biologii"
+        }
+      ],
+      "detection_seconds": 0.9438852349994704,
+      "cached_lookup_seconds": 2.2689011530019343e-05,
+      "lang": "pl",
+      "group": "negative-medical"
+    },
+    {
+      "id": "pl/negative-treatment",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Chemioterapia pojawia się w programie kursu medycznego"
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 0,
+          "end": 54,
+          "label": "OTHER",
+          "score": 0.9032711982727051,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "Chemioterapia pojawia się w programie kursu medycznego"
+        }
+      ],
+      "detection_seconds": 0.8106212510028854,
+      "cached_lookup_seconds": 2.6307010557502508e-05,
+      "lang": "pl",
+      "group": "negative-medical"
+    },
+    {
+      "id": "pl/negative-financial",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Upadłość i zaległości w spłacie kredytu"
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 0,
+          "end": 39,
+          "label": "OTHER",
+          "score": 0.8445981740951538,
+          "sources": [
+            "ner"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "Upadłość i zaległości w spłacie kredytu"
+        }
+      ],
+      "detection_seconds": 0.7763096970011247,
+      "cached_lookup_seconds": 2.022799162659794e-05,
+      "lang": "pl",
+      "group": "negative-financial"
+    },
+    {
+      "id": "pl/negative-role",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "jednym z wielu uczestników otwartego kursu rysunku"
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 0,
+          "end": 57,
+          "label": "OTHER",
+          "score": 0.998763918876648,
+          "sources": [
+            "ner"
+          ],
+          "reason": "indirect_personal_identifier",
+          "text": "Jestem jednym z wielu uczestników otwartego kursu rysunku"
+        }
+      ],
+      "detection_seconds": 0.6999881590018049,
+      "cached_lookup_seconds": 1.6780002624727786e-05,
+      "lang": "pl",
+      "group": "negative-indirect"
+    },
+    {
+      "id": "pl/negative-code",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 3,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.7479531660064822,
+      "cached_lookup_seconds": 1.981499372050166e-05,
+      "lang": "pl",
+      "group": "negative-code"
+    },
+    {
+      "id": "pl/negative-technical",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.7449709229986183,
+      "cached_lookup_seconds": 2.6507987058721483e-05,
+      "lang": "pl",
+      "group": "negative-technical"
+    }
+  ],
+  "peak_rss": {
+    "available": true,
+    "value": 3109834752,
+    "unit": "bytes",
+    "scope": "process lifetime high-water mark"
+  },
+  "languages": {
+    "en": {
+      "cases": 18,
+      "successful_cases": 18,
+      "errors": 0,
+      "expected": 13,
+      "masked": 8,
+      "exact": 3,
+      "full_masking_recall": 0.6153846153846154,
+      "exact_boundary_recall": 0.23076923076923078,
+      "keep_total": 26,
+      "overmasked": 5,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "OTHER": {
+          "total": 10,
+          "masked": 5,
+          "exact": 0
+        },
+        "PERSON": {
+          "total": 2,
+          "masked": 2,
+          "exact": 2
+        }
+      }
+    },
+    "pl": {
+      "cases": 18,
+      "successful_cases": 18,
+      "errors": 0,
+      "expected": 13,
+      "masked": 9,
+      "exact": 4,
+      "full_masking_recall": 0.6923076923076923,
+      "exact_boundary_recall": 0.3076923076923077,
+      "keep_total": 26,
+      "overmasked": 5,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "OTHER": {
+          "total": 10,
+          "masked": 6,
+          "exact": 2
+        },
+        "PERSON": {
+          "total": 2,
+          "masked": 2,
+          "exact": 1
+        }
+      }
+    },
+    "ru": {
+      "cases": 18,
+      "successful_cases": 18,
+      "errors": 0,
+      "expected": 13,
+      "masked": 10,
+      "exact": 5,
+      "full_masking_recall": 0.7692307692307693,
+      "exact_boundary_recall": 0.38461538461538464,
+      "keep_total": 26,
+      "overmasked": 3,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "OTHER": {
+          "total": 10,
+          "masked": 7,
+          "exact": 4
+        },
+        "PERSON": {
+          "total": 2,
+          "masked": 2,
+          "exact": 0
+        }
+      }
+    }
+  },
+  "groups": {
+    "financial-long": {
+      "cases": 3,
+      "successful_cases": 3,
+      "errors": 0,
+      "expected": 3,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": 0.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 3,
+      "overmasked": 2,
+      "labels": {
+        "OTHER": {
+          "total": 3,
+          "masked": 0,
+          "exact": 0
+        }
+      }
+    },
+    "financial-short": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 6,
+      "masked": 6,
+      "exact": 0,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 6,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 6,
+          "masked": 6,
+          "exact": 0
+        }
+      }
+    },
+    "identity-control": {
+      "cases": 3,
+      "successful_cases": 3,
+      "errors": 0,
+      "expected": 6,
+      "masked": 6,
+      "exact": 4,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 0.6666666666666666,
+      "keep_total": 3,
+      "overmasked": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 3,
+          "masked": 3,
+          "exact": 3
+        },
+        "PERSON": {
+          "total": 3,
+          "masked": 3,
+          "exact": 1
+        }
+      }
+    },
+    "indirect-long": {
+      "cases": 3,
+      "successful_cases": 3,
+      "errors": 0,
+      "expected": 3,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": 0.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 3,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 3,
+          "masked": 0,
+          "exact": 0
+        }
+      }
+    },
+    "indirect-short": {
+      "cases": 3,
+      "successful_cases": 3,
+      "errors": 0,
+      "expected": 3,
+      "masked": 2,
+      "exact": 1,
+      "full_masking_recall": 0.6666666666666666,
+      "exact_boundary_recall": 0.3333333333333333,
+      "keep_total": 3,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 3,
+          "masked": 2,
+          "exact": 1
+        }
+      }
+    },
+    "medical-long": {
+      "cases": 3,
+      "successful_cases": 3,
+      "errors": 0,
+      "expected": 3,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": 0.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 3,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 3,
+          "masked": 0,
+          "exact": 0
+        }
+      }
+    },
+    "medical-short": {
+      "cases": 12,
+      "successful_cases": 12,
+      "errors": 0,
+      "expected": 15,
+      "masked": 13,
+      "exact": 7,
+      "full_masking_recall": 0.8666666666666667,
+      "exact_boundary_recall": 0.4666666666666667,
+      "keep_total": 12,
+      "overmasked": 1,
+      "labels": {
+        "OTHER": {
+          "total": 12,
+          "masked": 10,
+          "exact": 5
+        },
+        "PERSON": {
+          "total": 3,
+          "masked": 3,
+          "exact": 2
+        }
+      }
+    },
+    "negative-code": {
+      "cases": 3,
+      "successful_cases": 3,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 9,
+      "overmasked": 0,
+      "labels": {}
+    },
+    "negative-financial": {
+      "cases": 3,
+      "successful_cases": 3,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 6,
+      "overmasked": 1,
+      "labels": {}
+    },
+    "negative-indirect": {
+      "cases": 3,
+      "successful_cases": 3,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 6,
+      "overmasked": 3,
+      "labels": {}
+    },
+    "negative-medical": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 12,
+      "overmasked": 5,
+      "labels": {}
+    },
+    "negative-public": {
+      "cases": 3,
+      "successful_cases": 3,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 6,
+      "overmasked": 1,
+      "labels": {}
+    },
+    "negative-technical": {
+      "cases": 3,
+      "successful_cases": 3,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 6,
+      "overmasked": 0,
+      "labels": {}
+    }
+  },
+  "timings": {
+    "uncached_detection": {
+      "samples": 54,
+      "total_seconds": 55.48234934601351,
+      "median_seconds": 1.001403856498655,
+      "p95_seconds": 1.2585200770117808
+    },
+    "first_case": {
+      "samples": 1,
+      "total_seconds": 0.8191521959961392,
+      "median_seconds": 0.8191521959961392,
+      "p95_seconds": 0.8191521959961392
+    },
+    "warm_subsequent_cases": {
+      "samples": 53,
+      "total_seconds": 54.66319715001737,
+      "median_seconds": 1.006126096996013,
+      "p95_seconds": 1.2585200770117808
+    },
+    "cached_lookup": {
+      "samples": 54,
+      "total_seconds": 0.0018327619327465072,
+      "median_seconds": 3.185500099789351e-05,
+      "p95_seconds": 5.535400123335421e-05
+    }
+  }
+}

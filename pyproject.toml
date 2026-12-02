@@ -61,7 +61,7 @@ ignore = ["RUF001", "RUF002", "RUF003"]  # Cyrillic and typographic characters a
 [tool.mypy]
 strict = true
 python_version = "3.11"
-files = ["src", "tests"]
+files = ["src", "tests", "scripts"]
 
 [[tool.mypy.overrides]]
 module = ["gliner2", "gliner2.*", "docx", "docx.*", "pypdf", "phonenumbers"]

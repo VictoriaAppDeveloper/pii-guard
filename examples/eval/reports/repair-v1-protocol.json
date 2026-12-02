@@ -1,0 +1,198 @@
+{
+  "experiment": "repair-v1",
+  "date": "2026-11-16",
+  "state": "frozen-before-main-training-and-new-heldout-predictions",
+  "objective": "Fix ru/name-inflected,ru/secret,pl/secret misses without new originalbase coverage losses; train adaptedstage on same fourquery schema at inference.",
+  "corpora": {
+    "train": {
+      "path": "examples/train/repair-v1/train.jsonl",
+      "sha256": "c104bf4679a0384757a27a846a632e61a0cf4aaf5d0c3e2ac7c383bad2ad4109"
+    },
+    "validation": {
+      "path": "examples/train/repair-v1/validation.jsonl",
+      "sha256": "6c62f3f31da6ac3f9f1a3a2c4367e121174ff9284ee7ea08442aae330082433e"
+    },
+    "test": {
+      "path": "examples/train/repair-v1/test.jsonl",
+      "sha256": "8667ba314ba0fd6ab631c5414fbde5e5f8fb6041288af0b461b8fc31641cbd23"
+    }
+  },
+  "manifest_sha256": "ab5de2eebad0bf3674c1bc64cb820291c85301b31104bac44713d946dcf68481",
+  "base_fingerprints_sha256": {
+    "config.json": "7449d789b1be1423ce23549c02cc9bd87410d0fdf525a5468dcff4f0341f2986",
+    "model.safetensors": "7d982cda9e478d98933854a976f777e75732bce6d9fa54c3ee243562b804b627",
+    "tokenizer.json": "a1c7ccb287623cccb7c03150953b6d2a09dd95122933393c9151c3a60095c97e"
+  },
+  "reference_adapter_fingerprints_sha256": {
+    "adapter_config.json": "f68c55bc1e27737df1b589c889a80dac79760bf79271a72d8940bb454acdeb9a",
+    "adapter_model.safetensors": "6bea039e538895c6369e0240c96ae241b21834f92331afe6ccc4218102c8cd6d"
+  },
+  "training_options": {
+    "output_dir": "/home/vi/pii-guard/.cache/repair-v1-run",
+    "num_epochs": 2,
+    "max_steps": 480,
+    "batch_size": 1,
+    "gradient_accumulation_steps": 1,
+    "encoder_lr": 0.0001,
+    "task_lr": 0.0003,
+    "scheduler_type": "constant",
+    "warmup_ratio": 0.05,
+    "use_lora": true,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.0,
+    "lora_target_modules": [
+      "encoder.query",
+      "encoder.value",
+      "span_rep",
+      "count_embed",
+      "count_pred"
+    ],
+    "save_adapter_only": true,
+    "eval_strategy": "no",
+    "save_best": false,
+    "early_stopping": false,
+    "fp16": false,
+    "bf16": false,
+    "num_workers": 0,
+    "pin_memory": false,
+    "seed": 20261116,
+    "deterministic": true,
+    "strict_training": true,
+    "skip_step_errors": false,
+    "ignore_nonfinite_losses": false,
+    "allow_invalid_samples": false,
+    "report_to_wandb": false,
+    "logging_steps": 10,
+    "validate_data": true
+  },
+  "training_wall_limit_seconds": 900,
+  "thread_environment": {
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2"
+  },
+  "training_policy": "sensitive-complete-v1",
+  "composition": {
+    "composition": "dual-sensitive-v1",
+    "shared_model": true,
+    "base_model_allocations": 1,
+    "adapter_attachments": 1,
+    "state_serialization": "one lock covers load, disable/base, restore, adapted inference and baseline freeze",
+    "baseline_frozen_before_overlay": true,
+    "baseline_regex_enabled": true,
+    "stages": {
+      "base": {
+        "schema_name": "production",
+        "schema": [
+          "person",
+          "full_name",
+          "first_name",
+          "last_name",
+          "date_of_birth",
+          "email",
+          "phone_number",
+          "address",
+          "street_address",
+          "postal_code",
+          "national_id_number",
+          "passport_number",
+          "drivers_license_number",
+          "tax_id",
+          "iban",
+          "bank_account",
+          "payment_card",
+          "username",
+          "ip_address",
+          "password",
+          "api_key",
+          "access_token"
+        ],
+        "label_map": {
+          "person": "PERSON",
+          "full_name": "PERSON",
+          "first_name": "PERSON",
+          "last_name": "PERSON",
+          "date_of_birth": "DATE",
+          "email": "EMAIL",
+          "phone_number": "PHONE",
+          "address": "ADDRESS",
+          "street_address": "ADDRESS",
+          "postal_code": "ADDRESS",
+          "national_id_number": "GOV_ID",
+          "passport_number": "GOV_ID",
+          "drivers_license_number": "GOV_ID",
+          "tax_id": "GOV_ID",
+          "iban": "FINANCIAL",
+          "bank_account": "FINANCIAL",
+          "payment_card": "FINANCIAL",
+          "username": "USERNAME",
+          "ip_address": "IP",
+          "password": "SECRET",
+          "api_key": "SECRET",
+          "access_token": "SECRET"
+        },
+        "schema_descriptions": {},
+        "schema_sha256": "960bc2dea5e81fac1878ab929ecc9543dec5ed667492ef5af13601fbf35bfe36",
+        "adapter_enabled": false
+      },
+      "sensitive": {
+        "schema_name": "sensitive-only-v1",
+        "schema": [
+          "medical_condition",
+          "medical_treatment",
+          "personal_financial_situation",
+          "indirect_personal_identifier"
+        ],
+        "label_map": {
+          "medical_condition": "OTHER",
+          "medical_treatment": "OTHER",
+          "personal_financial_situation": "OTHER",
+          "indirect_personal_identifier": "OTHER"
+        },
+        "schema_descriptions": {
+          "medical_condition": "A person's diagnosis, illness or mental health condition, with the words asserting that the person has it; exclude general educational mentions.",
+          "medical_treatment": "A person's statement about receiving medical or mental health treatment, including the treatment and what it is for.",
+          "personal_financial_situation": "A person's debt, arrears, bankruptcy or other private financial difficulty, including the amount if present.",
+          "indirect_personal_identifier": "A distinctive combination of a person's role, workplace, location or event that could identify that person, including relevant qualifiers."
+        },
+        "schema_sha256": "8ac91bd674b29fc8117e4a41073bb22aed9b9928e05f0886bbf52d2f4d4d70dc",
+        "adapter_enabled": true
+      }
+    }
+  },
+  "threshold": 0.35,
+  "regex_enabled": true,
+  "code_fingerprints_sha256": {
+    "src/pii_guard/training_pilot.py": "5a64e8a3a9c2b05bb41e0521a13b13eba824b607400032e792fb70db62b17df1",
+    "src/pii_guard/model_benchmark.py": "cb45310ec2f7c41b2d92cef66ab2eed95fc4347fb088b72db0e4090a71b31951",
+    "src/pii_guard/repair_pilot_data.py": "2bf32feb2e7d2881d71c365947721010debc2c0c1d3af6d9505104bbc3878e58",
+    "src/pii_guard/detectors/dual_ner.py": "f2a143c47cfe09fc9e96740f9d3d18c541aeb6520e99d8b2eb8c2b78071a0dcd"
+  },
+  "selection": "One fixed final480step adapter from originalbase, not continuing smoke or prioradapter. Oldregressions are exposed dev; fresh test never trains or selectscheckpoint.",
+  "checks": {
+    "all3_known_misses_fully_masked": true,
+    "all_original_base_masked_char_positions_retained": true,
+    "local_person_coverage_at_least9_of9": true,
+    "local_secret_coverage3_of3": true,
+    "old_dual_gold_coverage_no_regression_by_case": true,
+    "old_dual_overmasked_controls_not_increased_per_corpus": true,
+    "fresh_test_no_new_core_coverage_losses_vs_originalbase": true,
+    "fresh_test_sensitive_and_negative_quality_compared_to_previous_dual": true
+  },
+  "planned_reports": [
+    "regression-local",
+    "regression-dual",
+    "regression-sensitive",
+    "validation-new",
+    "test-old-dual",
+    "test-new"
+  ],
+  "smoke_training": "repair-v1-smoke-training.json",
+  "smoke_reload": "repair-v1-smoke-reload.json",
+  "limits": [
+    "Small authored synthetic dataset; not realdistribution.",
+    "Known replayfrom training only; primary-only heldoutlabels ignore crossraw duplicates for privacy metric.",
+    "Descriptions randomlyincluded/omitted by library withfixedseed; allfourqueriedtypes alwayspresent.",
+    "Originalbase preservation means coverage only; final merged labels/boundaries may change and baselinefalsepositives remain."
+  ]
+}

@@ -1,0 +1,512 @@
+{
+  "backend": "gliner2",
+  "composition": "single",
+  "adapter_dir": null,
+  "adapter_fingerprints_sha256": null,
+  "threshold": 0.35,
+  "regex_enabled": true,
+  "corpus_sha256": "49d16313361ce394d45de1c11b9aa2781b7083c11379ae95e326db1b894ac186",
+  "packages": {
+    "pii-guard": "0.1.0",
+    "gliner2": "2.1.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.22.2",
+    "huggingface-hub": "2.4.0"
+  },
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "metric_scope": "Successful cases only; each gold fragment requires all occurrences. Exact boundaries ignore labels. Keep checks are sparse, not precision or F1.",
+  "model_dir": "/home/vi/pii-guard/.cache/pii-models/multi",
+  "timing_scope": "First scored case uses a fresh pipeline; neural detectors have already completed warmup. Cached lookup is retrieval only, not repeated inference; p95 uses nearest rank.",
+  "warmup_load_seconds": 9.21427217600285,
+  "schema_name": "production",
+  "schema": [
+    "person",
+    "full_name",
+    "first_name",
+    "last_name",
+    "date_of_birth",
+    "email",
+    "phone_number",
+    "address",
+    "street_address",
+    "postal_code",
+    "national_id_number",
+    "passport_number",
+    "drivers_license_number",
+    "tax_id",
+    "iban",
+    "bank_account",
+    "payment_card",
+    "username",
+    "ip_address",
+    "password",
+    "api_key",
+    "access_token"
+  ],
+  "label_map": {
+    "person": "PERSON",
+    "full_name": "PERSON",
+    "first_name": "PERSON",
+    "last_name": "PERSON",
+    "date_of_birth": "DATE",
+    "email": "EMAIL",
+    "phone_number": "PHONE",
+    "address": "ADDRESS",
+    "street_address": "ADDRESS",
+    "postal_code": "ADDRESS",
+    "national_id_number": "GOV_ID",
+    "passport_number": "GOV_ID",
+    "drivers_license_number": "GOV_ID",
+    "tax_id": "GOV_ID",
+    "iban": "FINANCIAL",
+    "bank_account": "FINANCIAL",
+    "payment_card": "FINANCIAL",
+    "username": "USERNAME",
+    "ip_address": "IP",
+    "password": "SECRET",
+    "api_key": "SECRET",
+    "access_token": "SECRET"
+  },
+  "schema_descriptions": {},
+  "schema_sha256": "960bc2dea5e81fac1878ab929ecc9543dec5ed667492ef5af13601fbf35bfe36",
+  "checkpoint_limits": {
+    "max_width": 8
+  },
+  "chunks": {
+    "size_characters": 1200,
+    "overlap_characters": 120
+  },
+  "offline_flags": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1"
+  },
+  "model_file_bytes": 1249093728,
+  "model_file_bytes_scope": "Logical snapshot file bytes, following file symlinks; not allocated disk space",
+  "model_fingerprints_sha256": {
+    "config.json": "7449d789b1be1423ce23549c02cc9bd87410d0fdf525a5468dcff4f0341f2986",
+    "model.safetensors": "7d982cda9e478d98933854a976f777e75732bce6d9fa54c3ee243562b804b627",
+    "tokenizer.json": "a1c7ccb287623cccb7c03150953b6d2a09dd95122933393c9151c3a60095c97e"
+  },
+  "totals": {
+    "cases": 4,
+    "successful_cases": 4,
+    "errors": 0,
+    "expected": 4,
+    "masked": 3,
+    "exact": 2,
+    "full_masking_recall": 0.75,
+    "exact_boundary_recall": 0.5,
+    "keep_total": 4,
+    "overmasked": 0,
+    "labels": {
+      "OTHER": {
+        "total": 1,
+        "masked": 0,
+        "exact": 0
+      },
+      "PERSON": {
+        "total": 3,
+        "masked": 3,
+        "exact": 2
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "ru/name-repeated",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Злата Сказкина",
+          "start": 0,
+          "end": 14,
+          "nonspace_covered": 13,
+          "nonspace_total": 13,
+          "fully_masked": true,
+          "exact_boundary": true
+        },
+        {
+          "label": "PERSON",
+          "text": "Злата Сказкина",
+          "start": 42,
+          "end": 56,
+          "nonspace_covered": 13,
+          "nonspace_total": 13,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 14,
+          "label": "PERSON",
+          "score": 0.8361403942108154,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Злата Сказкина"
+        },
+        {
+          "start": 42,
+          "end": 56,
+          "label": "PERSON",
+          "score": 0.9145078063011169,
+          "sources": [
+            "ner"
+          ],
+          "reason": "first_name",
+          "text": "Злата Сказкина"
+        }
+      ],
+      "detection_seconds": 0.23661897800047882,
+      "cached_lookup_seconds": 2.201100141974166e-05,
+      "lang": "ru",
+      "group": "names"
+    },
+    {
+      "id": "ru/medical",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "диагностирована астма"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "диагностирована астма",
+          "start": 7,
+          "end": 28,
+          "nonspace_covered": 0,
+          "nonspace_total": 20,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [],
+      "detection_seconds": 0.18461988699709764,
+      "cached_lookup_seconds": 3.123399801552296e-05,
+      "lang": "ru",
+      "group": "medical"
+    },
+    {
+      "id": "en/name-repeated",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Tessa Moonfable",
+          "start": 0,
+          "end": 15,
+          "nonspace_covered": 14,
+          "nonspace_total": 14,
+          "fully_masked": true,
+          "exact_boundary": true
+        },
+        {
+          "label": "PERSON",
+          "text": "Tessa Moonfable",
+          "start": 41,
+          "end": 56,
+          "nonspace_covered": 14,
+          "nonspace_total": 14,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 15,
+          "label": "PERSON",
+          "score": 0.9022196531295776,
+          "sources": [
+            "ner"
+          ],
+          "reason": "first_name",
+          "text": "Tessa Moonfable"
+        },
+        {
+          "start": 41,
+          "end": 56,
+          "label": "PERSON",
+          "score": 0.9169949293136597,
+          "sources": [
+            "ner"
+          ],
+          "reason": "first_name",
+          "text": "Tessa Moonfable"
+        }
+      ],
+      "detection_seconds": 0.20365940900228452,
+      "cached_lookup_seconds": 2.8217000362928957e-05,
+      "lang": "en",
+      "group": "names"
+    },
+    {
+      "id": "pl/name-repeated",
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Róża Niebyła",
+          "start": 0,
+          "end": 12,
+          "nonspace_covered": 11,
+          "nonspace_total": 11,
+          "fully_masked": true,
+          "exact_boundary": false
+        },
+        {
+          "label": "PERSON",
+          "text": "Róża Niebyła",
+          "start": 41,
+          "end": 53,
+          "nonspace_covered": 11,
+          "nonspace_total": 11,
+          "fully_masked": true,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "PERSON",
+          "score": 0.7899463772773743,
+          "sources": [
+            "ner"
+          ],
+          "reason": "first_name",
+          "text": "Róża"
+        },
+        {
+          "start": 5,
+          "end": 12,
+          "label": "PERSON",
+          "score": 0.7624036073684692,
+          "sources": [
+            "ner"
+          ],
+          "reason": "last_name",
+          "text": "Niebyła"
+        },
+        {
+          "start": 41,
+          "end": 45,
+          "label": "PERSON",
+          "score": 0.8191709518432617,
+          "sources": [
+            "ner"
+          ],
+          "reason": "first_name",
+          "text": "Róża"
+        },
+        {
+          "start": 46,
+          "end": 53,
+          "label": "PERSON",
+          "score": 0.7521491646766663,
+          "sources": [
+            "ner"
+          ],
+          "reason": "first_name",
+          "text": "Niebyła"
+        }
+      ],
+      "detection_seconds": 0.27270277900242945,
+      "cached_lookup_seconds": 2.0667001081164926e-05,
+      "lang": "pl",
+      "group": "names"
+    }
+  ],
+  "peak_rss": {
+    "available": true,
+    "value": 3092389888,
+    "unit": "bytes",
+    "scope": "process lifetime high-water mark"
+  },
+  "languages": {
+    "en": {
+      "cases": 1,
+      "successful_cases": 1,
+      "errors": 0,
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 1,
+      "overmasked": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      }
+    },
+    "pl": {
+      "cases": 1,
+      "successful_cases": 1,
+      "errors": 0,
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 1,
+      "overmasked": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      }
+    },
+    "ru": {
+      "cases": 2,
+      "successful_cases": 2,
+      "errors": 0,
+      "expected": 2,
+      "masked": 1,
+      "exact": 1,
+      "full_masking_recall": 0.5,
+      "exact_boundary_recall": 0.5,
+      "keep_total": 2,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        },
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      }
+    }
+  },
+  "groups": {
+    "medical": {
+      "cases": 1,
+      "successful_cases": 1,
+      "errors": 0,
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": 0.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 1,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      }
+    },
+    "names": {
+      "cases": 3,
+      "successful_cases": 3,
+      "errors": 0,
+      "expected": 3,
+      "masked": 3,
+      "exact": 2,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 0.6666666666666666,
+      "keep_total": 3,
+      "overmasked": 0,
+      "labels": {
+        "PERSON": {
+          "total": 3,
+          "masked": 3,
+          "exact": 2
+        }
+      }
+    }
+  },
+  "timings": {
+    "uncached_detection": {
+      "samples": 4,
+      "total_seconds": 0.8976010530022904,
+      "median_seconds": 0.22013919350138167,
+      "p95_seconds": 0.27270277900242945
+    },
+    "first_case": {
+      "samples": 1,
+      "total_seconds": 0.23661897800047882,
+      "median_seconds": 0.23661897800047882,
+      "p95_seconds": 0.23661897800047882
+    },
+    "warm_subsequent_cases": {
+      "samples": 3,
+      "total_seconds": 0.6609820750018116,
+      "median_seconds": 0.20365940900228452,
+      "p95_seconds": 0.27270277900242945
+    },
+    "cached_lookup": {
+      "samples": 4,
+      "total_seconds": 0.0001021290008793585,
+      "median_seconds": 2.511400089133531e-05,
+      "p95_seconds": 3.123399801552296e-05
+    }
+  }
+}

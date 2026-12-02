@@ -1,0 +1,435 @@
+{
+  "backend": "gliner2",
+  "composition": "dual-sensitive-v1",
+  "adapter_contract": {
+    "format_version": 1,
+    "training_policy": "sensitive-complete-v1",
+    "required_composition": "dual-sensitive-v1",
+    "target_schema_sha256": "8ac91bd674b29fc8117e4a41073bb22aed9b9928e05f0886bbf52d2f4d4d70dc",
+    "supervised_types": [
+      "medical_condition",
+      "medical_treatment",
+      "personal_financial_situation",
+      "indirect_personal_identifier"
+    ],
+    "metadata_sha256": "8f00da24b23e3c5113083d68849fb5ea6527b6e065a27f81795e2de2d151ca6f"
+  },
+  "adapter_dir": "/home/vi/pii-guard/.cache/repair-v1-smoke/final",
+  "adapter_fingerprints_sha256": {
+    "adapter_config.json": "4a64e809391b0227080c529d2e8d81c7019af94b741cd86b246f91e60e3cd31f",
+    "adapter_model.safetensors": "8c84ca9588a4e820d5632608ac4fa6e6afeb2b3cb3d6b18cc186a3ba0b58492b"
+  },
+  "threshold": 0.35,
+  "regex_enabled": true,
+  "corpus_sha256": "07559aa29d94f0ad531feee25ed7c590d8269e7d9e8af0bd2d60c35c8f134a0e",
+  "packages": {
+    "pii-guard": "0.1.0",
+    "gliner2": "2.1.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.22.2",
+    "huggingface-hub": "2.4.0"
+  },
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "metric_scope": "Successful cases only; each gold fragment requires all occurrences. Exact boundaries ignore labels. Keep checks are sparse, not precision or F1.",
+  "model_dir": "/home/vi/pii-guard/.cache/pii-models/multi",
+  "timing_scope": "First scored case uses a fresh pipeline; neural detectors have already completed warmup. Cached lookup is retrieval only, not repeated inference; p95 uses nearest rank.",
+  "warmup_load_seconds": 10.170498446997954,
+  "shared_model": true,
+  "base_model_allocations": 1,
+  "adapter_attachments": 1,
+  "state_serialization": "one lock covers load, disable/base, restore, adapted inference and baseline freeze",
+  "baseline_frozen_before_overlay": true,
+  "baseline_regex_enabled": true,
+  "stages": {
+    "base": {
+      "schema_name": "production",
+      "schema": [
+        "person",
+        "full_name",
+        "first_name",
+        "last_name",
+        "date_of_birth",
+        "email",
+        "phone_number",
+        "address",
+        "street_address",
+        "postal_code",
+        "national_id_number",
+        "passport_number",
+        "drivers_license_number",
+        "tax_id",
+        "iban",
+        "bank_account",
+        "payment_card",
+        "username",
+        "ip_address",
+        "password",
+        "api_key",
+        "access_token"
+      ],
+      "label_map": {
+        "person": "PERSON",
+        "full_name": "PERSON",
+        "first_name": "PERSON",
+        "last_name": "PERSON",
+        "date_of_birth": "DATE",
+        "email": "EMAIL",
+        "phone_number": "PHONE",
+        "address": "ADDRESS",
+        "street_address": "ADDRESS",
+        "postal_code": "ADDRESS",
+        "national_id_number": "GOV_ID",
+        "passport_number": "GOV_ID",
+        "drivers_license_number": "GOV_ID",
+        "tax_id": "GOV_ID",
+        "iban": "FINANCIAL",
+        "bank_account": "FINANCIAL",
+        "payment_card": "FINANCIAL",
+        "username": "USERNAME",
+        "ip_address": "IP",
+        "password": "SECRET",
+        "api_key": "SECRET",
+        "access_token": "SECRET"
+      },
+      "schema_descriptions": {},
+      "schema_sha256": "960bc2dea5e81fac1878ab929ecc9543dec5ed667492ef5af13601fbf35bfe36",
+      "adapter_enabled": false
+    },
+    "sensitive": {
+      "schema_name": "sensitive-only-v1",
+      "schema": [
+        "medical_condition",
+        "medical_treatment",
+        "personal_financial_situation",
+        "indirect_personal_identifier"
+      ],
+      "label_map": {
+        "medical_condition": "OTHER",
+        "medical_treatment": "OTHER",
+        "personal_financial_situation": "OTHER",
+        "indirect_personal_identifier": "OTHER"
+      },
+      "schema_descriptions": {
+        "medical_condition": "A person's diagnosis, illness or mental health condition, with the words asserting that the person has it; exclude general educational mentions.",
+        "medical_treatment": "A person's statement about receiving medical or mental health treatment, including the treatment and what it is for.",
+        "personal_financial_situation": "A person's debt, arrears, bankruptcy or other private financial difficulty, including the amount if present.",
+        "indirect_personal_identifier": "A distinctive combination of a person's role, workplace, location or event that could identify that person, including relevant qualifiers."
+      },
+      "schema_sha256": "8ac91bd674b29fc8117e4a41073bb22aed9b9928e05f0886bbf52d2f4d4d70dc",
+      "adapter_enabled": true
+    }
+  },
+  "checkpoint_limits": {
+    "max_width": 8
+  },
+  "chunks": {
+    "size_characters": 1200,
+    "overlap_characters": 120
+  },
+  "offline_flags": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1"
+  },
+  "model_file_bytes": 1249093728,
+  "model_file_bytes_scope": "Logical snapshot file bytes, following file symlinks; not allocated disk space",
+  "model_fingerprints_sha256": {
+    "config.json": "7449d789b1be1423ce23549c02cc9bd87410d0fdf525a5468dcff4f0341f2986",
+    "model.safetensors": "7d982cda9e478d98933854a976f777e75732bce6d9fa54c3ee243562b804b627",
+    "tokenizer.json": "a1c7ccb287623cccb7c03150953b6d2a09dd95122933393c9151c3a60095c97e"
+  },
+  "totals": {
+    "cases": 2,
+    "successful_cases": 2,
+    "errors": 0,
+    "expected": 2,
+    "masked": 1,
+    "exact": 1,
+    "full_masking_recall": 0.5,
+    "exact_boundary_recall": 0.5,
+    "keep_total": 4,
+    "overmasked": 0,
+    "labels": {
+      "OTHER": {
+        "total": 1,
+        "masked": 0,
+        "exact": 0
+      },
+      "PERSON": {
+        "total": 1,
+        "masked": 1,
+        "exact": 1
+      }
+    }
+  },
+  "cases": [
+    {
+      "composition_trace": {
+        "input_sha256": "cbbb6c3e1c634052f833389f17e696f1145282ee3dba558fb8765dc1d10e9668",
+        "stage_seconds": {
+          "base": 0.3744463920011185,
+          "baseline_freeze": 0.00023026599956210703,
+          "sensitive": 0.5072716759896139
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "pilot-v1-train-ru-medical_treatment-positive-00",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "я прохожу физиотерапию после перелома"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "я прохожу физиотерапию после перелома",
+          "start": 8,
+          "end": 45,
+          "nonspace_covered": 20,
+          "nonspace_total": 33,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 18,
+          "end": 30,
+          "label": "OTHER",
+          "score": 0.9388380646705627,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "физиотерапию"
+        },
+        {
+          "start": 37,
+          "end": 45,
+          "label": "OTHER",
+          "score": 0.9332473874092102,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "перелома"
+        }
+      ],
+      "detection_seconds": 0.8823431469936622,
+      "cached_lookup_seconds": 1.0329007636755705e-05,
+      "lang": "ru",
+      "group": "medical_treatment:positive"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "d608570ea584b49f486fc557180aae644790eb21c7926edd21163c1b8cb454e5",
+        "stage_seconds": {
+          "base": 0.35169268400932197,
+          "baseline_freeze": 0.00041322200559079647,
+          "sensitive": 0.5153099690069212
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 8,
+            "end": 12,
+            "label": "PERSON",
+            "score": 0.5985572338104248,
+            "sources": [
+              "ner",
+              "reviewed"
+            ],
+            "reason": "full_name",
+            "text": "Lumo"
+          },
+          {
+            "start": 13,
+            "end": 17,
+            "label": "PERSON",
+            "score": 0.6494541168212891,
+            "sources": [
+              "ner",
+              "reviewed"
+            ],
+            "reason": "last_name",
+            "text": "Vesk"
+          }
+        ]
+      },
+      "id": "pilot-v1-train-ru-person-positive-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 2,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Lumo Vesk",
+          "start": 8,
+          "end": 17,
+          "nonspace_covered": 8,
+          "nonspace_total": 8,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 8,
+          "end": 17,
+          "label": "OTHER",
+          "score": 0.9449751973152161,
+          "sources": [
+            "ner"
+          ],
+          "reason": "indirect_personal_identifier",
+          "text": "Lumo Vesk"
+        }
+      ],
+      "detection_seconds": 0.8676705429970752,
+      "cached_lookup_seconds": 9.422001312486827e-06,
+      "lang": "ru",
+      "group": "person:positive"
+    }
+  ],
+  "peak_rss": {
+    "available": true,
+    "value": 3108745216,
+    "unit": "bytes",
+    "scope": "process lifetime high-water mark"
+  },
+  "languages": {
+    "ru": {
+      "cases": 2,
+      "successful_cases": 2,
+      "errors": 0,
+      "expected": 2,
+      "masked": 1,
+      "exact": 1,
+      "full_masking_recall": 0.5,
+      "exact_boundary_recall": 0.5,
+      "keep_total": 4,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        },
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      }
+    }
+  },
+  "groups": {
+    "medical_treatment:positive": {
+      "cases": 1,
+      "successful_cases": 1,
+      "errors": 0,
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": 0.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 2,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      }
+    },
+    "person:positive": {
+      "cases": 1,
+      "successful_cases": 1,
+      "errors": 0,
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 2,
+      "overmasked": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      }
+    }
+  },
+  "timings": {
+    "uncached_detection": {
+      "samples": 2,
+      "total_seconds": 1.7500136899907375,
+      "median_seconds": 0.8750068449953687,
+      "p95_seconds": 0.8823431469936622
+    },
+    "first_case": {
+      "samples": 1,
+      "total_seconds": 0.8823431469936622,
+      "median_seconds": 0.8823431469936622,
+      "p95_seconds": 0.8823431469936622
+    },
+    "warm_subsequent_cases": {
+      "samples": 1,
+      "total_seconds": 0.8676705429970752,
+      "median_seconds": 0.8676705429970752,
+      "p95_seconds": 0.8676705429970752
+    },
+    "cached_lookup": {
+      "samples": 2,
+      "total_seconds": 1.9751008949242532e-05,
+      "median_seconds": 9.875504474621266e-06,
+      "p95_seconds": 1.0329007636755705e-05
+    },
+    "stages": {
+      "base": {
+        "samples": 2,
+        "total_seconds": 0.7261390760104405,
+        "median_seconds": 0.36306953800522024,
+        "p95_seconds": 0.3744463920011185
+      },
+      "baseline_freeze": {
+        "samples": 2,
+        "total_seconds": 0.0006434880051529035,
+        "median_seconds": 0.00032174400257645175,
+        "p95_seconds": 0.00041322200559079647
+      },
+      "sensitive": {
+        "samples": 2,
+        "total_seconds": 1.022581644996535,
+        "median_seconds": 0.5112908224982675,
+        "p95_seconds": 0.5153099690069212
+      }
+    }
+  }
+}

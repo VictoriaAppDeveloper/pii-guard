@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-17",
+  "status": "unfinished_execution",
+  "last_observed_step": 329,
+  "requested_steps": 480,
+  "final_adapter_present": false,
+  "training_report_present": false,
+  "termination_cause": "Not observed; previous tool host stale, saved log ended without final checkpoint.",
+  "heldout_predictions_observed": false,
+  "artifacts_preserved": true
+}

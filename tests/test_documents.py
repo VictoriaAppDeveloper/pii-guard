@@ -41,6 +41,30 @@ def test_xlsx(tmp_path: Path, pipeline: Pipeline) -> None:
     assert "Erika" not in result.text  # weak "Name" hint masks via fail-closed review
 
 
+def test_xlsx_masks_sheet_titles_and_hidden_sheet_cells(tmp_path: Path, pipeline: Pipeline) -> None:
+    wb = Workbook()
+    ws = wb.active
+    assert ws is not None
+    ws.title = "sheet.test@example.com"
+    ws.append(["Email", "City"])
+    ws.append(["sheet.test@example.com", "Berlin"])
+    hidden = wb.create_sheet("Hidden")
+    hidden.sheet_state = "hidden"
+    hidden.append(["Email"])
+    hidden.append(["hidden.test@example.com"])
+    path = tmp_path / "people.xlsx"
+    wb.save(path)
+    wb.close()
+    vault = Vault()
+    result = mask_document(pipeline, vault, load(path))
+    assert "sheet.test@example.com" not in result.text
+    assert "hidden.test@example.com" not in result.text
+    assert "### Sheet: [EMAIL_" in result.text
+    assert "Berlin" in result.text
+    assert vault.unmask(result.text).count("sheet.test@example.com") == 2
+    assert "hidden.test@example.com" in vault.unmask(result.text)
+
+
 def test_rejects_mismatched_signature(tmp_path: Path) -> None:
     path = tmp_path / "fake.pdf"
     path.write_text("not a pdf", encoding="utf-8")

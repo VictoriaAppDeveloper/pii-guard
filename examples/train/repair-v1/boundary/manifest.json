@@ -1,0 +1,618 @@
+{
+  "dataset": "repair-v1-boundary",
+  "synthetic_only": true,
+  "count": 312,
+  "original_train_sha256": "c104bf4679a0384757a27a846a632e61a0cf4aaf5d0c3e2ac7c383bad2ad4109",
+  "sha256": "19de5d4c6fabfea3c8cd98a24868600f92fd0d000df95d014055de563072eb97",
+  "augmentation_sha256": "20ea3b121ed7bd12622efb71cc63101de6d17707250b75907390208a202036c4",
+  "original_rows": 240,
+  "new_positive": 36,
+  "new_negative": 36,
+  "target_positive": 156,
+  "target_negative": 156,
+  "augmentation_languages": {
+    "ru": 24,
+    "en": 24,
+    "pl": 24
+  },
+  "augmentation_gold_token_counts": {
+    "8": 36
+  },
+  "augmentation_gold": [
+    {
+      "id": "repair-v1-boundary-ru-indirect_personal_identifier-00",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "единственный ночной реставратор витражей старой мастерской Медной Заводи",
+          "start": 14,
+          "end": 86
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-ru-profession-00",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-ru-indirect_personal_identifier-01",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "единственный вечерний шлифовщик линз новой лаборатории Солнечной Излучины",
+          "start": 16,
+          "end": 89
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-ru-profession-01",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-ru-indirect_personal_identifier-02",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "единственный ночной хранитель рукописей старого хранилища Воскового Берега",
+          "start": 27,
+          "end": 101
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-ru-profession-02",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-ru-indirect_personal_identifier-03",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "единственный вечерний укладчик мозаик нового ателье Гранатовой Лощины",
+          "start": 24,
+          "end": 93
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-ru-profession-03",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-ru-indirect_personal_identifier-04",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "единственный ночной наладчик механизмов старой фабрики Песчаного Ключа",
+          "start": 14,
+          "end": 84
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-ru-profession-04",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-ru-indirect_personal_identifier-05",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "единственный вечерний мастер гобеленов новой студии Бирюзового Устья",
+          "start": 16,
+          "end": 84
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-ru-profession-05",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-ru-indirect_personal_identifier-06",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "единственный ночной сборщик телескопов старой мануфактуры Золотистой Косы",
+          "start": 27,
+          "end": 100
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-ru-profession-06",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-ru-indirect_personal_identifier-07",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "единственный вечерний оформитель декораций новой артели Лазурного Оврага",
+          "start": 24,
+          "end": 96
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-ru-profession-07",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-en-indirect_personal_identifier-00",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "sole overnight restorer of mosaics at Brass Orchard",
+          "start": 14,
+          "end": 65
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-en-profession-00",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-en-indirect_personal_identifier-01",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "sole evening polisher of lenses at Sunlit Reach",
+          "start": 19,
+          "end": 66
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-en-profession-01",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-en-indirect_personal_identifier-02",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "sole overnight keeper of manuscripts at Wax Shore",
+          "start": 17,
+          "end": 66
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-en-profession-02",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-en-indirect_personal_identifier-03",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "sole evening setter of tiles at Garnet Hollow",
+          "start": 23,
+          "end": 68
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-en-profession-03",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-en-indirect_personal_identifier-04",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "sole overnight adjuster of mechanisms at Sandy Spring",
+          "start": 14,
+          "end": 67
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-en-profession-04",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-en-indirect_personal_identifier-05",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "sole evening maker of tapestries at Turquoise Estuary",
+          "start": 19,
+          "end": 72
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-en-profession-05",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-en-indirect_personal_identifier-06",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "sole overnight assembler of telescopes at Golden Spit",
+          "start": 17,
+          "end": 70
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-en-profession-06",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-en-indirect_personal_identifier-07",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "sole evening designer of scenery at Azure Ravine",
+          "start": 23,
+          "end": 71
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-en-profession-07",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-pl-indirect_personal_identifier-00",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "jedyny nocny konserwator mozaik starej pracowni Miedzianej Zatoki",
+          "start": 13,
+          "end": 78
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-pl-profession-00",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-pl-indirect_personal_identifier-01",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "jedyny wieczorny szlifierz soczewek nowego laboratorium Słonecznego Zakola",
+          "start": 13,
+          "end": 87
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-pl-profession-01",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-pl-indirect_personal_identifier-02",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "jedyny nocny opiekun rękopisów starego magazynu Woskowego Brzegu",
+          "start": 23,
+          "end": 87
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-pl-profession-02",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-pl-indirect_personal_identifier-03",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "jedyny wieczorny układacz kafelków nowego atelier Granatowej Kotliny",
+          "start": 19,
+          "end": 87
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-pl-profession-03",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-pl-indirect_personal_identifier-04",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "jedyny nocny nastawiacz mechanizmów starej fabryki Piaszczystego Źródła",
+          "start": 13,
+          "end": 84
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-pl-profession-04",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-pl-indirect_personal_identifier-05",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "jedyny wieczorny twórca gobelinów nowego studia Turkusowego Ujścia",
+          "start": 13,
+          "end": 79
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-pl-profession-05",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-pl-indirect_personal_identifier-06",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "jedyny nocny monter teleskopów starej manufaktury Złocistej Mierzei",
+          "start": 23,
+          "end": 90
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-pl-profession-06",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-pl-indirect_personal_identifier-07",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "jedyny wieczorny projektant dekoracji nowej spółdzielni Lazurowego Wąwozu",
+          "start": 19,
+          "end": 92
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-pl-profession-07",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-ru-indirect_personal_identifier-08",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "В мастерской Латунный Сад только я чиню часы",
+          "start": 19,
+          "end": 63
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-ru-profession-08",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-ru-indirect_personal_identifier-09",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "На фабрике Сахарный Берег только я шлифую линзы",
+          "start": 19,
+          "end": 66
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-ru-profession-09",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-ru-indirect_personal_identifier-10",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "единственный ночной картограф станции «Латунная Переправа»",
+          "start": 27,
+          "end": 85
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-ru-profession-10",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-ru-indirect_personal_identifier-11",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "единственный вечерний настройщик станции «Багряная Терраса»",
+          "start": 24,
+          "end": 83
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-ru-profession-11",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-en-indirect_personal_identifier-08",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "At Cobalt Harbour only I restore antique globes",
+          "start": 24,
+          "end": 71
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-en-profession-08",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-en-indirect_personal_identifier-09",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "At Scarlet Meadow only I calibrate brass compasses",
+          "start": 24,
+          "end": 74
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-en-profession-09",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-en-indirect_personal_identifier-10",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "sole night cartographer at «Opal Landing»",
+          "start": 17,
+          "end": 58
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-en-profession-10",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-en-indirect_personal_identifier-11",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "sole evening tuner at «Scarlet Terrace»",
+          "start": 23,
+          "end": 62
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-en-profession-11",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-pl-indirect_personal_identifier-08",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "W pracowni Mosiężny Ogród tylko ja naprawiam zegary",
+          "start": 21,
+          "end": 72
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-pl-profession-08",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-pl-indirect_personal_identifier-09",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "W fabryce Cukrowy Brzeg tylko ja szlifuję soczewki",
+          "start": 21,
+          "end": 71
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-pl-profession-09",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-pl-indirect_personal_identifier-10",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "jedyny nocny kartograf stacji «Opalowa Przystań»",
+          "start": 23,
+          "end": 71
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-pl-profession-10",
+      "gold": []
+    },
+    {
+      "id": "repair-v1-boundary-pl-indirect_personal_identifier-11",
+      "gold": [
+        {
+          "label": "OTHER",
+          "entity_type": "indirect_personal_identifier",
+          "text": "jedyny wieczorny stroiciel stacji «Szkarłatny Taras»",
+          "start": 19,
+          "end": 71
+        }
+      ]
+    },
+    {
+      "id": "repair-v1-boundary-pl-profession-11",
+      "gold": []
+    }
+  ],
+  "query_types": [
+    "medical_condition",
+    "medical_treatment",
+    "personal_financial_situation",
+    "indirect_personal_identifier"
+  ],
+  "supervision_policy": "sensitive-complete-v1",
+  "heldout": {
+    "validation": {
+      "path": "../validation.jsonl",
+      "sha256": "6c62f3f31da6ac3f9f1a3a2c4367e121174ff9284ee7ea08442aae330082433e"
+    },
+    "test": {
+      "path": "../test.jsonl",
+      "sha256": "8667ba314ba0fd6ab631c5414fbde5e5f8fb6041288af0b461b8fc31641cbd23"
+    }
+  },
+  "intent": "Fix the boundary class exposed by the old regression: personal cue remains outside an eight-token identifying role. Add place-first assertions and quoted workplace names, retaining both quotation tokens in gold. Author new role/workplace combinations without copying evaluation text or gold. Append matched generic profession definitions. Original 240 rows stay byte-identical.",
+  "limitations": "Training-only bounded correction based on an old regression class, before new held-out predictions. All 36 new gold spans contain eight regex word/punctuation tokens, including quotes where present; actual model splitter must be verified separately. Small authored template set; does not establish generalization. No new validation/test split, no model calls, no downloads."
+}

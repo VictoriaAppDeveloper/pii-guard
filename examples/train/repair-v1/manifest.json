@@ -1,0 +1,187 @@
+{
+  "dataset": "repair-v1",
+  "synthetic_only": true,
+  "schema": {
+    "schema_name": "sensitive-v1",
+    "schema": [
+      "person",
+      "full_name",
+      "first_name",
+      "last_name",
+      "date_of_birth",
+      "email",
+      "phone_number",
+      "address",
+      "street_address",
+      "postal_code",
+      "national_id_number",
+      "passport_number",
+      "drivers_license_number",
+      "tax_id",
+      "iban",
+      "bank_account",
+      "payment_card",
+      "username",
+      "ip_address",
+      "password",
+      "api_key",
+      "access_token",
+      "medical_condition",
+      "medical_treatment",
+      "personal_financial_situation",
+      "indirect_personal_identifier"
+    ],
+    "label_map": {
+      "person": "PERSON",
+      "full_name": "PERSON",
+      "first_name": "PERSON",
+      "last_name": "PERSON",
+      "date_of_birth": "DATE",
+      "email": "EMAIL",
+      "phone_number": "PHONE",
+      "address": "ADDRESS",
+      "street_address": "ADDRESS",
+      "postal_code": "ADDRESS",
+      "national_id_number": "GOV_ID",
+      "passport_number": "GOV_ID",
+      "drivers_license_number": "GOV_ID",
+      "tax_id": "GOV_ID",
+      "iban": "FINANCIAL",
+      "bank_account": "FINANCIAL",
+      "payment_card": "FINANCIAL",
+      "username": "USERNAME",
+      "ip_address": "IP",
+      "password": "SECRET",
+      "api_key": "SECRET",
+      "access_token": "SECRET",
+      "medical_condition": "OTHER",
+      "medical_treatment": "OTHER",
+      "personal_financial_situation": "OTHER",
+      "indirect_personal_identifier": "OTHER"
+    },
+    "schema_descriptions": {
+      "medical_condition": "A person's diagnosis, illness or mental health condition, with the words asserting that the person has it; exclude general educational mentions.",
+      "medical_treatment": "A person's statement about receiving medical or mental health treatment, including the treatment and what it is for.",
+      "personal_financial_situation": "A person's debt, arrears, bankruptcy or other private financial difficulty, including the amount if present.",
+      "indirect_personal_identifier": "A distinctive combination of a person's role, workplace, location or event that could identify that person, including relevant qualifiers."
+    },
+    "schema_sha256": "170686a72fc67acf19876a2ea0df03013ca154ea4533cde3f9062f8a9ace55f3"
+  },
+  "supervision_policy": "sensitive-complete-v1",
+  "train_query_types": [
+    "medical_condition",
+    "medical_treatment",
+    "personal_financial_situation",
+    "indirect_personal_identifier"
+  ],
+  "target_positive": 120,
+  "target_negative": 120,
+  "selection_counts": {
+    "pilot_sensitive_positive": 48,
+    "context_sensitive_positive": 72,
+    "pilot_sensitive_negative": 48,
+    "context_generic_negative": 36,
+    "person_controls": 12,
+    "email_controls": 12,
+    "new_secret_controls": 12
+  },
+  "source_sha256": {
+    "eval/adversarial.jsonl": "edf5b26cf65051ad222083214ec4c6f9232acee8f364b4b685745ebfa034eeb2",
+    "eval/cases.jsonl": "fe5239f2ecabaecab135a0bb2b2f4d8fb79b709bcc989453f9b29485d03a28d2",
+    "eval/dual-pass-test-v1.jsonl": "fe367867499431e0e2730653c9bd84323234cb49331fc966955bb6cd7c7d4302",
+    "eval/holdout.jsonl": "0adba6393cd3cf59159d49bafec860f89bf9c51f19d1196043269bb970b1fb0c",
+    "eval/local-models-v1.jsonl": "42824a3652e18285ce9adc6b7709ad7035b6ce7a7582b8f0403da6f0acadaad9",
+    "eval/sensitive-schema-test-v1.jsonl": "622567e909d14f62a5b3e2888d69798f1ac00b969c838e1e935057c5a2376f8d",
+    "train/context-v1/test.jsonl": "4fcc41ba7be74c2a9fd5f45f3668de580e7e4424e4ef542a803178d37212ba25",
+    "train/context-v1/train.jsonl": "16e84f5d05f515da1fd5a0a71d3eaa23b92579a5edd163bba6035cdeb99fc2f6",
+    "train/context-v1/validation.jsonl": "a3ba036a7550bf5d2c2bf90bfb75f03afb0733dfebcad90aa0b3684c59eddb8d",
+    "train/context-v2/test.jsonl": "4fcc41ba7be74c2a9fd5f45f3668de580e7e4424e4ef542a803178d37212ba25",
+    "train/context-v2/train.jsonl": "29444e0f1c59455fa837686b2f0db3a49a4b33fdfa1cf428a549727267d3062d",
+    "train/context-v2/validation.jsonl": "a3ba036a7550bf5d2c2bf90bfb75f03afb0733dfebcad90aa0b3684c59eddb8d",
+    "train/pilot-v1/test.jsonl": "40709fb1b7ab14cdd6aefa62a2800a12ebd7d5d948c6675170f5f3aa5ee12651",
+    "train/pilot-v1/train.jsonl": "d9ba26a2bc298e0a48316fcd7928347e29dda7f66a38498b08413f2f6e8601b6",
+    "train/pilot-v1/validation.jsonl": "37b3b1de37dcb8df68addf77a38db24d87c93dd588fa60007533e73f4558ef34"
+  },
+  "splits": {
+    "train": {
+      "sha256": "c104bf4679a0384757a27a846a632e61a0cf4aaf5d0c3e2ac7c383bad2ad4109",
+      "count": 240,
+      "languages": {
+        "ru": 80,
+        "en": 80,
+        "pl": 80
+      },
+      "groups": {
+        "access_token:positive": 3,
+        "api_key:positive": 3,
+        "city:negative": 6,
+        "code:negative": 6,
+        "disease:negative": 6,
+        "email:positive": 12,
+        "finance:negative": 6,
+        "indirect_personal_identifier:negative": 12,
+        "indirect_personal_identifier:positive": 30,
+        "medical_condition:negative": 12,
+        "medical_condition:positive": 30,
+        "medical_treatment:negative": 12,
+        "medical_treatment:positive": 30,
+        "password:positive": 6,
+        "person:positive": 12,
+        "personal_financial_situation:negative": 12,
+        "personal_financial_situation:positive": 30,
+        "profession:negative": 6,
+        "treatment:negative": 6
+      }
+    },
+    "validation": {
+      "sha256": "6c62f3f31da6ac3f9f1a3a2c4367e121174ff9284ee7ea08442aae330082433e",
+      "count": 72,
+      "languages": {
+        "ru": 24,
+        "en": 24,
+        "pl": 24
+      },
+      "groups": {
+        "api_key:positive": 3,
+        "city:negative": 6,
+        "code:negative": 6,
+        "disease:negative": 6,
+        "finance:negative": 6,
+        "indirect_personal_identifier:positive": 6,
+        "medical_condition:positive": 6,
+        "medical_treatment:positive": 6,
+        "password:positive": 3,
+        "person:positive": 6,
+        "personal_financial_situation:positive": 6,
+        "profession:negative": 6,
+        "treatment:negative": 6
+      }
+    },
+    "test": {
+      "sha256": "8667ba314ba0fd6ab631c5414fbde5e5f8fb6041288af0b461b8fc31641cbd23",
+      "count": 72,
+      "languages": {
+        "ru": 24,
+        "en": 24,
+        "pl": 24
+      },
+      "groups": {
+        "api_key:positive": 3,
+        "city:negative": 6,
+        "code:negative": 6,
+        "disease:negative": 6,
+        "finance:negative": 6,
+        "indirect_personal_identifier:positive": 6,
+        "medical_condition:positive": 6,
+        "medical_treatment:positive": 6,
+        "password:positive": 3,
+        "person:positive": 6,
+        "personal_financial_situation:positive": 6,
+        "profession:negative": 6,
+        "treatment:negative": 6
+      }
+    }
+  },
+  "provenance": "Only pilot-v1/train and context-v2/train supply reused training rows. All 30 treatment assertions explicitly name an illness, symptom or injury and receive the same full assertion medical_condition annotation. No source text is rewritten. New controls and held-out tables are authored synthetic text. Old eval and held-out files are read only for leakage checks and hashes.",
+  "limitations": "Small authored corpus; no real-world generalization claim. Regex word/punctuation width is at most eight; actual model tokenizer must be checked separately. Full four-target negatives include 36 core-positive rows, which retain their true PERSON/EMAIL/SECRET gold but do not supervise core types. Base schema preservation requires frozen base parameters and separate training checks. Held-out gold records primary target only; treatment rows may also express a medical condition. Medical lexemes may recur; full private assertion gold is unseen. No model calls or downloads."
+}

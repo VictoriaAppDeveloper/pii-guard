@@ -1,0 +1,11 @@
+# Merge this provider table into your existing ~/.codex/config.toml.
+# Activate only when needed: codex -c 'model_provider="pii_guard"'
+# Keep your existing model selection and normal OpenAI/ChatGPT login.
+[model_providers.pii_guard]
+name = "pii-guard local proxy"
+base_url = "http://127.0.0.1:8787/openai/v1"
+requires_openai_auth = true
+# For an explicit API key instead, use requires_openai_auth = false and:
+# env_key = "OPENAI_API_KEY"
+wire_api = "responses"
+supports_websockets = false

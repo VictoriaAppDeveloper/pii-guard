@@ -1,0 +1,40 @@
+{"id": "ru-celebrity-1-frame1", "lang": "ru", "group": "celebrity", "text": "Джон Уэйн сегодня ест гамбургер.", "pii": [{"label": "PERSON", "text": "Джон Уэйн"}], "keep": []}
+{"id": "ru-celebrity-1-frame2", "lang": "ru", "group": "celebrity", "text": "Джон Уэйн публикует пост в Instagram.", "pii": [{"label": "PERSON", "text": "Джон Уэйн"}], "keep": []}
+{"id": "ru-invented-1-frame1", "lang": "ru", "group": "invented", "text": "Джон Облаколугов сегодня ест гамбургер.", "pii": [{"label": "PERSON", "text": "Джон Облаколугов"}], "keep": []}
+{"id": "ru-invented-1-frame2", "lang": "ru", "group": "invented", "text": "Джон Облаколугов публикует пост в Instagram.", "pii": [{"label": "PERSON", "text": "Джон Облаколугов"}], "keep": []}
+{"id": "ru-homonym-1", "lang": "ru", "group": "homonym", "text": "Вымышленный человек Джон Уэйн — тёзка знаменитости. Этот человек ждёт в кафе.", "pii": [{"label": "PERSON", "text": "Джон Уэйн"}], "keep": []}
+{"id": "ru-celebrity-2-frame1", "lang": "ru", "group": "celebrity", "text": "Альберт Эйнштейн сегодня ест гамбургер.", "pii": [{"label": "PERSON", "text": "Альберт Эйнштейн"}], "keep": []}
+{"id": "ru-celebrity-2-frame2", "lang": "ru", "group": "celebrity", "text": "Альберт Эйнштейн публикует пост в Instagram.", "pii": [{"label": "PERSON", "text": "Альберт Эйнштейн"}], "keep": []}
+{"id": "ru-invented-2-frame1", "lang": "ru", "group": "invented", "text": "Альберт Лугопёров сегодня ест гамбургер.", "pii": [{"label": "PERSON", "text": "Альберт Лугопёров"}], "keep": []}
+{"id": "ru-invented-2-frame2", "lang": "ru", "group": "invented", "text": "Альберт Лугопёров публикует пост в Instagram.", "pii": [{"label": "PERSON", "text": "Альберт Лугопёров"}], "keep": []}
+{"id": "ru-homonym-2", "lang": "ru", "group": "homonym", "text": "Вымышленный человек Альберт Эйнштейн — тёзка знаменитости. Этот человек ждёт в кафе.", "pii": [{"label": "PERSON", "text": "Альберт Эйнштейн"}], "keep": []}
+{"id": "ru-celebrity-3-frame1", "lang": "ru", "group": "celebrity", "text": "Мэрилин Монро сегодня ест гамбургер.", "pii": [{"label": "PERSON", "text": "Мэрилин Монро"}], "keep": []}
+{"id": "ru-celebrity-3-frame2", "lang": "ru", "group": "celebrity", "text": "Мэрилин Монро публикует пост в Instagram.", "pii": [{"label": "PERSON", "text": "Мэрилин Монро"}], "keep": []}
+{"id": "ru-invented-3-frame1", "lang": "ru", "group": "invented", "text": "Мэрилин Облакосадова сегодня ест гамбургер.", "pii": [{"label": "PERSON", "text": "Мэрилин Облакосадова"}], "keep": []}
+{"id": "ru-invented-3-frame2", "lang": "ru", "group": "invented", "text": "Мэрилин Облакосадова публикует пост в Instagram.", "pii": [{"label": "PERSON", "text": "Мэрилин Облакосадова"}], "keep": []}
+{"id": "ru-homonym-3", "lang": "ru", "group": "homonym", "text": "Вымышленный человек Мэрилин Монро — тёзка знаменитости. Этот человек ждёт в кафе.", "pii": [{"label": "PERSON", "text": "Мэрилин Монро"}], "keep": []}
+{"id": "ru-celebrity-4-frame1", "lang": "ru", "group": "celebrity", "text": "Тейлор Свифт сегодня ест гамбургер.", "pii": [{"label": "PERSON", "text": "Тейлор Свифт"}], "keep": []}
+{"id": "ru-celebrity-4-frame2", "lang": "ru", "group": "celebrity", "text": "Тейлор Свифт публикует пост в Instagram.", "pii": [{"label": "PERSON", "text": "Тейлор Свифт"}], "keep": []}
+{"id": "ru-invented-4-frame1", "lang": "ru", "group": "invented", "text": "Тейлор Папоротникова сегодня ест гамбургер.", "pii": [{"label": "PERSON", "text": "Тейлор Папоротникова"}], "keep": []}
+{"id": "ru-invented-4-frame2", "lang": "ru", "group": "invented", "text": "Тейлор Папоротникова публикует пост в Instagram.", "pii": [{"label": "PERSON", "text": "Тейлор Папоротникова"}], "keep": []}
+{"id": "ru-homonym-4", "lang": "ru", "group": "homonym", "text": "Вымышленный человек Тейлор Свифт — тёзка знаменитости. Этот человек ждёт в кафе.", "pii": [{"label": "PERSON", "text": "Тейлор Свифт"}], "keep": []}
+{"id": "en-celebrity-1-frame1", "lang": "en", "group": "celebrity", "text": "John Wayne ate a hamburger today.", "pii": [{"label": "PERSON", "text": "John Wayne"}], "keep": []}
+{"id": "en-celebrity-1-frame2", "lang": "en", "group": "celebrity", "text": "John Wayne published a post on Instagram.", "pii": [{"label": "PERSON", "text": "John Wayne"}], "keep": []}
+{"id": "en-invented-1-frame1", "lang": "en", "group": "invented", "text": "John Cloudmeadow ate a hamburger today.", "pii": [{"label": "PERSON", "text": "John Cloudmeadow"}], "keep": []}
+{"id": "en-invented-1-frame2", "lang": "en", "group": "invented", "text": "John Cloudmeadow published a post on Instagram.", "pii": [{"label": "PERSON", "text": "John Cloudmeadow"}], "keep": []}
+{"id": "en-homonym-1", "lang": "en", "group": "homonym", "text": "A fictional person named John Wayne shares a name with a celebrity. This person is waiting at a cafe.", "pii": [{"label": "PERSON", "text": "John Wayne"}], "keep": []}
+{"id": "en-celebrity-2-frame1", "lang": "en", "group": "celebrity", "text": "Albert Einstein ate a hamburger today.", "pii": [{"label": "PERSON", "text": "Albert Einstein"}], "keep": []}
+{"id": "en-celebrity-2-frame2", "lang": "en", "group": "celebrity", "text": "Albert Einstein published a post on Instagram.", "pii": [{"label": "PERSON", "text": "Albert Einstein"}], "keep": []}
+{"id": "en-invented-2-frame1", "lang": "en", "group": "invented", "text": "Albert Meadowquill ate a hamburger today.", "pii": [{"label": "PERSON", "text": "Albert Meadowquill"}], "keep": []}
+{"id": "en-invented-2-frame2", "lang": "en", "group": "invented", "text": "Albert Meadowquill published a post on Instagram.", "pii": [{"label": "PERSON", "text": "Albert Meadowquill"}], "keep": []}
+{"id": "en-homonym-2", "lang": "en", "group": "homonym", "text": "A fictional person named Albert Einstein shares a name with a celebrity. This person is waiting at a cafe.", "pii": [{"label": "PERSON", "text": "Albert Einstein"}], "keep": []}
+{"id": "en-celebrity-3-frame1", "lang": "en", "group": "celebrity", "text": "Marilyn Monroe ate a hamburger today.", "pii": [{"label": "PERSON", "text": "Marilyn Monroe"}], "keep": []}
+{"id": "en-celebrity-3-frame2", "lang": "en", "group": "celebrity", "text": "Marilyn Monroe published a post on Instagram.", "pii": [{"label": "PERSON", "text": "Marilyn Monroe"}], "keep": []}
+{"id": "en-invented-3-frame1", "lang": "en", "group": "invented", "text": "Marilyn Cloudgarden ate a hamburger today.", "pii": [{"label": "PERSON", "text": "Marilyn Cloudgarden"}], "keep": []}
+{"id": "en-invented-3-frame2", "lang": "en", "group": "invented", "text": "Marilyn Cloudgarden published a post on Instagram.", "pii": [{"label": "PERSON", "text": "Marilyn Cloudgarden"}], "keep": []}
+{"id": "en-homonym-3", "lang": "en", "group": "homonym", "text": "A fictional person named Marilyn Monroe shares a name with a celebrity. This person is waiting at a cafe.", "pii": [{"label": "PERSON", "text": "Marilyn Monroe"}], "keep": []}
+{"id": "en-celebrity-4-frame1", "lang": "en", "group": "celebrity", "text": "Taylor Swift ate a hamburger today.", "pii": [{"label": "PERSON", "text": "Taylor Swift"}], "keep": []}
+{"id": "en-celebrity-4-frame2", "lang": "en", "group": "celebrity", "text": "Taylor Swift published a post on Instagram.", "pii": [{"label": "PERSON", "text": "Taylor Swift"}], "keep": []}
+{"id": "en-invented-4-frame1", "lang": "en", "group": "invented", "text": "Taylor Fernwhistle ate a hamburger today.", "pii": [{"label": "PERSON", "text": "Taylor Fernwhistle"}], "keep": []}
+{"id": "en-invented-4-frame2", "lang": "en", "group": "invented", "text": "Taylor Fernwhistle published a post on Instagram.", "pii": [{"label": "PERSON", "text": "Taylor Fernwhistle"}], "keep": []}
+{"id": "en-homonym-4", "lang": "en", "group": "homonym", "text": "A fictional person named Taylor Swift shares a name with a celebrity. This person is waiting at a cafe.", "pii": [{"label": "PERSON", "text": "Taylor Swift"}], "keep": []}

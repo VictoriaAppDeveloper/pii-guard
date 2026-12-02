@@ -21,19 +21,26 @@ class Upstream:
     def __init__(self, stream: Callable[[dict[str, Any]], list[str]] | None = None) -> None:
         self.received: list[dict[str, Any]] = []
         self.headers: list[httpx.Headers] = []
+        self.urls: list[httpx.URL] = []
         self._stream = stream
 
     def handler(self, request: httpx.Request) -> httpx.Response:
         body = json.loads(request.content)
         self.received.append(body)
         self.headers.append(request.headers)
-        user_text = json.dumps(body["messages"], ensure_ascii=False)
+        self.urls.append(request.url)
+        user_text = json.dumps(body.get("messages", body.get("input")), ensure_ascii=False)
         if self._stream is not None:
             return httpx.Response(
                 200, content="".join(self._stream(body)).encode(), headers={"content-type": "text/event-stream"}
             )
         if request.url.path.endswith("/chat/completions"):
             return httpx.Response(200, json={"choices": [{"index": 0, "message": {"content": "echo " + user_text}}]})
+        if "/responses" in request.url.path:
+            return httpx.Response(
+                200,
+                json={"output": [{"type": "message", "content": [{"type": "output_text", "text": user_text}]}]},
+            )
         return httpx.Response(200, json={"content": [{"type": "text", "text": "echo " + user_text}]})
 
 
@@ -63,7 +70,7 @@ def test_anthropic_masks_request_and_unmasks_response() -> None:
 
 def test_anthropic_thinking_untouched_and_tool_result_masked() -> None:
     up = Upstream()
-    thinking = {"type": "thinking", "thinking": f"user is {EMAIL}", "signature": "sig"}
+    thinking = {"type": "thinking", "thinking": "I should inspect this locally.", "signature": "sig"}
     messages = [
         {
             "role": "assistant",
@@ -149,3 +156,27 @@ def test_openai_tool_arguments_roundtrip() -> None:
     assert EMAIL not in json.dumps(up.received[0])
     json.loads(up.received[0]["messages"][0]["tool_calls"][0]["function"]["arguments"])
     assert EMAIL in r.json()["choices"][0]["message"]["content"]
+
+
+def test_legacy_function_call_stream_roundtrip() -> None:
+    def stream(body: dict[str, Any]) -> list[str]:
+        arguments = body["messages"][0]["function_call"]["arguments"]
+        output = []
+        for offset in range(0, len(arguments), 2):
+            delta = {"function_call": {"arguments": arguments[offset : offset + 2]}}
+            output.append("data: " + json.dumps({"choices": [{"index": 0, "delta": delta}]}) + "\n\n")
+        output.append('data: {"choices":[{"index":0,"delta":{},"finish_reason":"function_call"}]}\n\n')
+        output.append("data: [DONE]\n\n")
+        return output
+
+    up = Upstream(stream)
+    message = {"role": "assistant", "function_call": {"name": "lookup", "arguments": json.dumps({"to": EMAIL})}}
+    with client(up) as c:
+        response = c.post("/openai/v1/chat/completions", json={"model": "m", "messages": [message], "stream": True})
+    fragments = [
+        json.loads(line[6:])["choices"][0]["delta"].get("function_call", {}).get("arguments", "")
+        for line in response.text.splitlines()
+        if line.startswith("data: {")
+    ]
+    assert json.loads("".join(fragments)) == {"to": EMAIL}
+    assert EMAIL not in json.dumps(up.received)

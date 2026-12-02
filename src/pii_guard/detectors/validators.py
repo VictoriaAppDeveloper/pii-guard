@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import ipaddress
+import re
+from datetime import date
 
 INN10_WEIGHTS = (2, 4, 10, 3, 5, 9, 4, 6, 8)
 INN11_WEIGHTS = (7, 2, 4, 10, 3, 5, 9, 4, 6, 8)
@@ -28,10 +30,15 @@ def luhn(value: str) -> bool:
     return total % 10 == 0
 
 
+def ocr_card(value: str) -> bool:
+    """Accept a labelled card with common OCR substitutions only if Luhn agrees."""
+    return luhn(value.translate(str.maketrans("OoIilL", "001111")))
+
+
 def iban(value: str) -> bool:
     """IBAN mod-97 check (ISO 13616)."""
-    compact = value.replace(" ", "").upper()
-    if not 15 <= len(compact) <= 34:
+    compact = "".join(value.split()).upper()
+    if not re.fullmatch(r"[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}", compact):
         return False
     rearranged = compact[4:] + compact[:4]
     numeric = "".join(str(int(ch, 36)) for ch in rearranged)
@@ -45,6 +52,8 @@ def _inn_digit(nums: list[int], weights: tuple[int, ...]) -> int:
 def ru_inn(value: str) -> bool:
     """Russian taxpayer number (INN), 10 or 12 digits."""
     nums = [int(ch) for ch in digits(value)]
+    if len(set(nums)) <= 1:
+        return False
     if len(nums) == 10:
         return _inn_digit(nums, INN10_WEIGHTS) == nums[9]
     if len(nums) == 12:
@@ -99,8 +108,13 @@ def pl_pesel(value: str) -> bool:
     raw = digits(value)
     if len(raw) != 11:
         return False
-    month = int(raw[2:4]) % 20  # centuries are encoded as +20/+40/+60/+80
-    if not 1 <= month <= 12:
+    month_code = int(raw[2:4])
+    century = {0: 1900, 1: 2000, 2: 2100, 3: 2200, 4: 1800}.get(month_code // 20)
+    if century is None:
+        return False
+    try:
+        date(century + int(raw[:2]), month_code % 20, int(raw[4:6]))
+    except ValueError:
         return False
     total = sum(int(ch) * w for ch, w in zip(raw, PESEL_WEIGHTS, strict=False))
     return (10 - total % 10) % 10 == int(raw[10])
@@ -118,7 +132,7 @@ def es_dni(value: str) -> bool:
 def it_codice_fiscale(value: str) -> bool:
     """Italian codice fiscale: 15 characters plus a check letter."""
     code = value.replace(" ", "").upper()
-    if len(code) != 16 or not code.isalnum():
+    if not re.fullmatch(r"[A-Z0-9]{16}", code):
         return False
     total = 0
     for i, ch in enumerate(code[:15]):
@@ -155,7 +169,10 @@ def fr_nir(value: str) -> bool:
 
 def us_ssn(value: str) -> bool:
     """US SSN `AAA-GG-SSSS` without the ranges the SSA never issues."""
-    area, group, serial = value.split("-")
+    raw = digits(value)
+    if len(raw) != 9:
+        return False
+    area, group, serial = raw[:3], raw[3:5], raw[5:]
     return not (area in SSN_RESERVED_AREAS or area[0] == "9" or group == "00" or serial == "0000")
 
 

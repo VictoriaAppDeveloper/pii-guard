@@ -1,0 +1,5128 @@
+{
+  "date": "2026-11-16",
+  "protocol": "context-v2-protocol.json",
+  "training_report": "context-v2-training.json",
+  "runs": {
+    "validation-new": {
+      "report": "context-v2-validation-new.json",
+      "totals": {
+        "cases": 72,
+        "successful_cases": 72,
+        "errors": 0,
+        "expected": 36,
+        "masked": 36,
+        "exact": 36,
+        "full_masking_recall": 1.0,
+        "exact_boundary_recall": 1.0,
+        "keep_total": 72,
+        "overmasked": 0,
+        "labels": {
+          "EMAIL": {
+            "total": 6,
+            "masked": 6,
+            "exact": 6
+          },
+          "OTHER": {
+            "total": 24,
+            "masked": 24,
+            "exact": 24
+          },
+          "PERSON": {
+            "total": 6,
+            "masked": 6,
+            "exact": 6
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 12,
+          "exact": 12,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 24,
+          "overmasked": 0,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 8,
+              "exact": 8
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "pl": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 12,
+          "exact": 12,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 24,
+          "overmasked": 0,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 8,
+              "exact": 8
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "ru": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 12,
+          "exact": 12,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 24,
+          "overmasked": 0,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 8,
+              "exact": 8
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        }
+      },
+      "groups": {
+        "city:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        },
+        "code:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        },
+        "disease:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        },
+        "email:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "EMAIL": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "finance:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        },
+        "indirect_personal_identifier:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "medical_condition:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "medical_treatment:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "person:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "PERSON": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "personal_financial_situation:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "profession:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        },
+        "treatment:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        }
+      },
+      "peak_rss": {
+        "available": true,
+        "value": 3108716544,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      },
+      "timings": {
+        "uncached_detection": {
+          "samples": 72,
+          "total_seconds": 66.06964296403748,
+          "median_seconds": 0.9027233925007749,
+          "p95_seconds": 1.062714372004848
+        },
+        "first_case": {
+          "samples": 1,
+          "total_seconds": 0.7547380080068251,
+          "median_seconds": 0.7547380080068251,
+          "p95_seconds": 0.7547380080068251
+        },
+        "warm_subsequent_cases": {
+          "samples": 71,
+          "total_seconds": 65.31490495603066,
+          "median_seconds": 0.9053620170016075,
+          "p95_seconds": 1.062714372004848
+        },
+        "cached_lookup": {
+          "samples": 72,
+          "total_seconds": 0.00206659798277542,
+          "median_seconds": 2.4228502297773957e-05,
+          "p95_seconds": 5.6667005992494524e-05
+        }
+      },
+      "negative_cases_masked": 0,
+      "negative_cases_total": 36
+    },
+    "test-old-single": {
+      "report": "context-v2-test-old-single.json",
+      "totals": {
+        "cases": 72,
+        "successful_cases": 72,
+        "errors": 0,
+        "expected": 36,
+        "masked": 21,
+        "exact": 18,
+        "full_masking_recall": 0.5833333333333334,
+        "exact_boundary_recall": 0.5,
+        "keep_total": 72,
+        "overmasked": 9,
+        "labels": {
+          "EMAIL": {
+            "total": 6,
+            "masked": 6,
+            "exact": 6
+          },
+          "OTHER": {
+            "total": 24,
+            "masked": 9,
+            "exact": 9
+          },
+          "PERSON": {
+            "total": 6,
+            "masked": 6,
+            "exact": 3
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 7,
+          "exact": 7,
+          "full_masking_recall": 0.5833333333333334,
+          "exact_boundary_recall": 0.5833333333333334,
+          "keep_total": 24,
+          "overmasked": 3,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 3,
+              "exact": 3
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "pl": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 10,
+          "exact": 8,
+          "full_masking_recall": 0.8333333333333334,
+          "exact_boundary_recall": 0.6666666666666666,
+          "keep_total": 24,
+          "overmasked": 3,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 6,
+              "exact": 6
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 0
+            }
+          }
+        },
+        "ru": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 4,
+          "exact": 3,
+          "full_masking_recall": 0.3333333333333333,
+          "exact_boundary_recall": 0.25,
+          "keep_total": 24,
+          "overmasked": 3,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 1
+            }
+          }
+        }
+      },
+      "groups": {
+        "city:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 1,
+          "labels": {}
+        },
+        "code:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        },
+        "disease:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 4,
+          "labels": {}
+        },
+        "email:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "EMAIL": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "finance:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        },
+        "indirect_personal_identifier:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 2,
+          "exact": 2,
+          "full_masking_recall": 0.3333333333333333,
+          "exact_boundary_recall": 0.3333333333333333,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "medical_condition:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 1,
+          "exact": 1,
+          "full_masking_recall": 0.16666666666666666,
+          "exact_boundary_recall": 0.16666666666666666,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        },
+        "medical_treatment:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 4,
+          "exact": 4,
+          "full_masking_recall": 0.6666666666666666,
+          "exact_boundary_recall": 0.6666666666666666,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 4,
+              "exact": 4
+            }
+          }
+        },
+        "person:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 3,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 0.5,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "PERSON": {
+              "total": 6,
+              "masked": 6,
+              "exact": 3
+            }
+          }
+        },
+        "personal_financial_situation:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 2,
+          "exact": 2,
+          "full_masking_recall": 0.3333333333333333,
+          "exact_boundary_recall": 0.3333333333333333,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "profession:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        },
+        "treatment:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 4,
+          "labels": {}
+        }
+      },
+      "peak_rss": {
+        "available": true,
+        "value": 3108548608,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      },
+      "timings": {
+        "uncached_detection": {
+          "samples": 72,
+          "total_seconds": 57.22446435804886,
+          "median_seconds": 0.7842900674950215,
+          "p95_seconds": 0.9712086569925305
+        },
+        "first_case": {
+          "samples": 1,
+          "total_seconds": 0.9574358399986522,
+          "median_seconds": 0.9574358399986522,
+          "p95_seconds": 0.9574358399986522
+        },
+        "warm_subsequent_cases": {
+          "samples": 71,
+          "total_seconds": 56.26702851805021,
+          "median_seconds": 0.7834987429960165,
+          "p95_seconds": 0.9712086569925305
+        },
+        "cached_lookup": {
+          "samples": 72,
+          "total_seconds": 0.0018984589696628973,
+          "median_seconds": 2.2726497263647616e-05,
+          "p95_seconds": 5.168600182514638e-05
+        }
+      },
+      "negative_cases_masked": 9,
+      "negative_cases_total": 36
+    },
+    "test-old-dual": {
+      "report": "context-v2-test-old-dual.json",
+      "totals": {
+        "cases": 72,
+        "successful_cases": 72,
+        "errors": 0,
+        "expected": 36,
+        "masked": 32,
+        "exact": 30,
+        "full_masking_recall": 0.8888888888888888,
+        "exact_boundary_recall": 0.8333333333333334,
+        "keep_total": 72,
+        "overmasked": 23,
+        "labels": {
+          "EMAIL": {
+            "total": 6,
+            "masked": 6,
+            "exact": 6
+          },
+          "OTHER": {
+            "total": 24,
+            "masked": 20,
+            "exact": 20
+          },
+          "PERSON": {
+            "total": 6,
+            "masked": 6,
+            "exact": 4
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 11,
+          "exact": 11,
+          "full_masking_recall": 0.9166666666666666,
+          "exact_boundary_recall": 0.9166666666666666,
+          "keep_total": 24,
+          "overmasked": 8,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 7,
+              "exact": 7
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "pl": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 11,
+          "exact": 10,
+          "full_masking_recall": 0.9166666666666666,
+          "exact_boundary_recall": 0.8333333333333334,
+          "keep_total": 24,
+          "overmasked": 7,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 7,
+              "exact": 7
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 1
+            }
+          }
+        },
+        "ru": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 10,
+          "exact": 9,
+          "full_masking_recall": 0.8333333333333334,
+          "exact_boundary_recall": 0.75,
+          "keep_total": 24,
+          "overmasked": 8,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 6,
+              "exact": 6
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 1
+            }
+          }
+        }
+      },
+      "groups": {
+        "city:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 6,
+          "labels": {}
+        },
+        "code:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        },
+        "disease:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 6,
+          "labels": {}
+        },
+        "email:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "EMAIL": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "finance:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        },
+        "indirect_personal_identifier:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "medical_condition:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 4,
+          "exact": 4,
+          "full_masking_recall": 0.6666666666666666,
+          "exact_boundary_recall": 0.6666666666666666,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 4,
+              "exact": 4
+            }
+          }
+        },
+        "medical_treatment:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 5,
+          "exact": 5,
+          "full_masking_recall": 0.8333333333333334,
+          "exact_boundary_recall": 0.8333333333333334,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 5,
+              "exact": 5
+            }
+          }
+        },
+        "person:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 4,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 0.6666666666666666,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "PERSON": {
+              "total": 6,
+              "masked": 6,
+              "exact": 4
+            }
+          }
+        },
+        "personal_financial_situation:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 5,
+          "exact": 5,
+          "full_masking_recall": 0.8333333333333334,
+          "exact_boundary_recall": 0.8333333333333334,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 5,
+              "exact": 5
+            }
+          }
+        },
+        "profession:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 5,
+          "labels": {}
+        },
+        "treatment:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 6,
+          "labels": {}
+        }
+      },
+      "peak_rss": {
+        "available": true,
+        "value": 3108921344,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      },
+      "timings": {
+        "uncached_detection": {
+          "samples": 72,
+          "total_seconds": 91.21736795088509,
+          "median_seconds": 1.1215659359950223,
+          "p95_seconds": 1.989055499987444
+        },
+        "first_case": {
+          "samples": 1,
+          "total_seconds": 1.7741174130060244,
+          "median_seconds": 1.7741174130060244,
+          "p95_seconds": 1.7741174130060244
+        },
+        "warm_subsequent_cases": {
+          "samples": 71,
+          "total_seconds": 89.44325053787907,
+          "median_seconds": 1.1199460099887801,
+          "p95_seconds": 1.989055499987444
+        },
+        "cached_lookup": {
+          "samples": 72,
+          "total_seconds": 0.0013030568952672184,
+          "median_seconds": 1.6484504158142954e-05,
+          "p95_seconds": 3.038899740204215e-05
+        },
+        "stages": {
+          "base": {
+            "samples": 72,
+            "total_seconds": 38.01855085408897,
+            "median_seconds": 0.4630682435017661,
+            "p95_seconds": 0.8175502189988038
+          },
+          "baseline_freeze": {
+            "samples": 72,
+            "total_seconds": 0.03358982701320201,
+            "median_seconds": 0.00045203750050859526,
+            "p95_seconds": 0.0007962800009408966
+          },
+          "sensitive": {
+            "samples": 72,
+            "total_seconds": 53.1307022410183,
+            "median_seconds": 0.6622823409925331,
+            "p95_seconds": 1.216856369006564
+          }
+        }
+      },
+      "negative_cases_masked": 23,
+      "negative_cases_total": 36
+    },
+    "test-new": {
+      "report": "context-v2-test-new.json",
+      "totals": {
+        "cases": 72,
+        "successful_cases": 72,
+        "errors": 0,
+        "expected": 36,
+        "masked": 36,
+        "exact": 36,
+        "full_masking_recall": 1.0,
+        "exact_boundary_recall": 1.0,
+        "keep_total": 72,
+        "overmasked": 0,
+        "labels": {
+          "EMAIL": {
+            "total": 6,
+            "masked": 6,
+            "exact": 6
+          },
+          "OTHER": {
+            "total": 24,
+            "masked": 24,
+            "exact": 24
+          },
+          "PERSON": {
+            "total": 6,
+            "masked": 6,
+            "exact": 6
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 12,
+          "exact": 12,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 24,
+          "overmasked": 0,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 8,
+              "exact": 8
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "pl": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 12,
+          "exact": 12,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 24,
+          "overmasked": 0,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 8,
+              "exact": 8
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "ru": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 12,
+          "exact": 12,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 24,
+          "overmasked": 0,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 8,
+              "exact": 8
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        }
+      },
+      "groups": {
+        "city:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        },
+        "code:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        },
+        "disease:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        },
+        "email:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "EMAIL": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "finance:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        },
+        "indirect_personal_identifier:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "medical_condition:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "medical_treatment:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "person:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "PERSON": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "personal_financial_situation:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "profession:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        },
+        "treatment:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        }
+      },
+      "peak_rss": {
+        "available": true,
+        "value": 3108761600,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      },
+      "timings": {
+        "uncached_detection": {
+          "samples": 72,
+          "total_seconds": 54.97407528992335,
+          "median_seconds": 0.7283114809979452,
+          "p95_seconds": 0.9859465390036348
+        },
+        "first_case": {
+          "samples": 1,
+          "total_seconds": 1.0574804869975196,
+          "median_seconds": 1.0574804869975196,
+          "p95_seconds": 1.0574804869975196
+        },
+        "warm_subsequent_cases": {
+          "samples": 71,
+          "total_seconds": 53.91659480292583,
+          "median_seconds": 0.7277638889936497,
+          "p95_seconds": 0.9664186750014778
+        },
+        "cached_lookup": {
+          "samples": 72,
+          "total_seconds": 0.0017391480068909004,
+          "median_seconds": 2.035349461948499e-05,
+          "p95_seconds": 4.237699613440782e-05
+        }
+      },
+      "negative_cases_masked": 0,
+      "negative_cases_total": 36
+    },
+    "regression-dual": {
+      "report": "context-v2-regression-dual.json",
+      "totals": {
+        "cases": 72,
+        "successful_cases": 72,
+        "errors": 0,
+        "expected": 36,
+        "masked": 32,
+        "exact": 32,
+        "full_masking_recall": 0.8888888888888888,
+        "exact_boundary_recall": 0.8888888888888888,
+        "keep_total": 75,
+        "overmasked": 8,
+        "labels": {
+          "EMAIL": {
+            "total": 6,
+            "masked": 6,
+            "exact": 6
+          },
+          "OTHER": {
+            "total": 24,
+            "masked": 20,
+            "exact": 20
+          },
+          "PERSON": {
+            "total": 6,
+            "masked": 6,
+            "exact": 6
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 10,
+          "exact": 10,
+          "full_masking_recall": 0.8333333333333334,
+          "exact_boundary_recall": 0.8333333333333334,
+          "keep_total": 25,
+          "overmasked": 2,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 6,
+              "exact": 6
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "pl": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 11,
+          "exact": 11,
+          "full_masking_recall": 0.9166666666666666,
+          "exact_boundary_recall": 0.9166666666666666,
+          "keep_total": 25,
+          "overmasked": 3,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 7,
+              "exact": 7
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "ru": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 11,
+          "exact": 11,
+          "full_masking_recall": 0.9166666666666666,
+          "exact_boundary_recall": 0.9166666666666666,
+          "keep_total": 25,
+          "overmasked": 3,
+          "labels": {
+            "EMAIL": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 8,
+              "masked": 7,
+              "exact": 7
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        }
+      },
+      "groups": {
+        "email:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "EMAIL": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "indirect_personal_identifier:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 2,
+          "labels": {}
+        },
+        "indirect_personal_identifier:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 3,
+          "exact": 3,
+          "full_masking_recall": 0.5,
+          "exact_boundary_recall": 0.5,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 3,
+              "exact": 3
+            }
+          }
+        },
+        "medical_condition:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        },
+        "medical_condition:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "medical_treatment:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 4,
+          "labels": {}
+        },
+        "medical_treatment:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 5,
+          "exact": 5,
+          "full_masking_recall": 0.8333333333333334,
+          "exact_boundary_recall": 0.8333333333333334,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 5,
+              "exact": 5
+            }
+          }
+        },
+        "person:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 9,
+          "overmasked": 0,
+          "labels": {
+            "PERSON": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "personal_financial_situation:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        },
+        "personal_financial_situation:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "public_control:negative": {
+          "cases": 12,
+          "successful_cases": 12,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 12,
+          "overmasked": 2,
+          "labels": {}
+        }
+      },
+      "peak_rss": {
+        "available": true,
+        "value": 3112144896,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      },
+      "timings": {
+        "uncached_detection": {
+          "samples": 72,
+          "total_seconds": 59.80467246401531,
+          "median_seconds": 0.7896756215050118,
+          "p95_seconds": 1.1392649909976171
+        },
+        "first_case": {
+          "samples": 1,
+          "total_seconds": 0.6749067579949042,
+          "median_seconds": 0.6749067579949042,
+          "p95_seconds": 0.6749067579949042
+        },
+        "warm_subsequent_cases": {
+          "samples": 71,
+          "total_seconds": 59.12976570602041,
+          "median_seconds": 0.7905090920103248,
+          "p95_seconds": 1.1392649909976171
+        },
+        "cached_lookup": {
+          "samples": 72,
+          "total_seconds": 0.0019158490613335744,
+          "median_seconds": 2.3990498448256403e-05,
+          "p95_seconds": 4.663299478124827e-05
+        }
+      },
+      "negative_cases_masked": 8,
+      "negative_cases_total": 36
+    },
+    "regression-local": {
+      "report": "context-v2-regression-local.json",
+      "totals": {
+        "cases": 48,
+        "successful_cases": 48,
+        "errors": 0,
+        "expected": 42,
+        "masked": 30,
+        "exact": 20,
+        "full_masking_recall": 0.7142857142857143,
+        "exact_boundary_recall": 0.47619047619047616,
+        "keep_total": 57,
+        "overmasked": 7,
+        "labels": {
+          "ADDRESS": {
+            "total": 6,
+            "masked": 2,
+            "exact": 2
+          },
+          "EMAIL": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "GOV_ID": {
+            "total": 3,
+            "masked": 3,
+            "exact": 2
+          },
+          "OTHER": {
+            "total": 15,
+            "masked": 10,
+            "exact": 3
+          },
+          "PERSON": {
+            "total": 9,
+            "masked": 8,
+            "exact": 6
+          },
+          "PHONE": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "SECRET": {
+            "total": 3,
+            "masked": 1,
+            "exact": 1
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 16,
+          "successful_cases": 16,
+          "errors": 0,
+          "expected": 14,
+          "masked": 11,
+          "exact": 6,
+          "full_masking_recall": 0.7857142857142857,
+          "exact_boundary_recall": 0.42857142857142855,
+          "keep_total": 19,
+          "overmasked": 5,
+          "labels": {
+            "ADDRESS": {
+              "total": 2,
+              "masked": 1,
+              "exact": 1
+            },
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "GOV_ID": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 5,
+              "masked": 3,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 3,
+              "masked": 3,
+              "exact": 1
+            },
+            "PHONE": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        },
+        "pl": {
+          "cases": 16,
+          "successful_cases": 16,
+          "errors": 0,
+          "expected": 14,
+          "masked": 11,
+          "exact": 10,
+          "full_masking_recall": 0.7857142857142857,
+          "exact_boundary_recall": 0.7142857142857143,
+          "keep_total": 19,
+          "overmasked": 1,
+          "labels": {
+            "ADDRESS": {
+              "total": 2,
+              "masked": 1,
+              "exact": 1
+            },
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "GOV_ID": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 5,
+              "masked": 4,
+              "exact": 3
+            },
+            "PERSON": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            },
+            "PHONE": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 1,
+              "masked": 0,
+              "exact": 0
+            }
+          }
+        },
+        "ru": {
+          "cases": 16,
+          "successful_cases": 16,
+          "errors": 0,
+          "expected": 14,
+          "masked": 8,
+          "exact": 4,
+          "full_masking_recall": 0.5714285714285714,
+          "exact_boundary_recall": 0.2857142857142857,
+          "keep_total": 19,
+          "overmasked": 1,
+          "labels": {
+            "ADDRESS": {
+              "total": 2,
+              "masked": 0,
+              "exact": 0
+            },
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "GOV_ID": {
+              "total": 1,
+              "masked": 1,
+              "exact": 0
+            },
+            "OTHER": {
+              "total": 5,
+              "masked": 3,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 3,
+              "masked": 2,
+              "exact": 2
+            },
+            "PHONE": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 1,
+              "masked": 0,
+              "exact": 0
+            }
+          }
+        }
+      },
+      "groups": {
+        "addresses": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 2,
+          "exact": 2,
+          "full_masking_recall": 0.3333333333333333,
+          "exact_boundary_recall": 0.3333333333333333,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "ADDRESS": {
+              "total": 6,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "contacts": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "EMAIL": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            },
+            "PHONE": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            }
+          }
+        },
+        "financial-sensitive": {
+          "cases": 3,
+          "successful_cases": 3,
+          "errors": 0,
+          "expected": 3,
+          "masked": 3,
+          "exact": 0,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 0.0,
+          "keep_total": 3,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 3,
+              "masked": 3,
+              "exact": 0
+            }
+          }
+        },
+        "identifiers": {
+          "cases": 3,
+          "successful_cases": 3,
+          "errors": 0,
+          "expected": 3,
+          "masked": 3,
+          "exact": 2,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 0.6666666666666666,
+          "keep_total": 3,
+          "overmasked": 0,
+          "labels": {
+            "GOV_ID": {
+              "total": 3,
+              "masked": 3,
+              "exact": 2
+            }
+          }
+        },
+        "indirect": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 1,
+          "exact": 1,
+          "full_masking_recall": 0.16666666666666666,
+          "exact_boundary_recall": 0.16666666666666666,
+          "keep_total": 6,
+          "overmasked": 1,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        },
+        "medical": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 2,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 0.3333333333333333,
+          "keep_total": 6,
+          "overmasked": 1,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 2
+            }
+          }
+        },
+        "names": {
+          "cases": 9,
+          "successful_cases": 9,
+          "errors": 0,
+          "expected": 9,
+          "masked": 8,
+          "exact": 6,
+          "full_masking_recall": 0.8888888888888888,
+          "exact_boundary_recall": 0.6666666666666666,
+          "keep_total": 9,
+          "overmasked": 2,
+          "labels": {
+            "PERSON": {
+              "total": 9,
+              "masked": 8,
+              "exact": 6
+            }
+          }
+        },
+        "negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 15,
+          "overmasked": 3,
+          "labels": {}
+        },
+        "secrets": {
+          "cases": 3,
+          "successful_cases": 3,
+          "errors": 0,
+          "expected": 3,
+          "masked": 1,
+          "exact": 1,
+          "full_masking_recall": 0.3333333333333333,
+          "exact_boundary_recall": 0.3333333333333333,
+          "keep_total": 3,
+          "overmasked": 0,
+          "labels": {
+            "SECRET": {
+              "total": 3,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        }
+      },
+      "peak_rss": {
+        "available": true,
+        "value": 3111211008,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      },
+      "timings": {
+        "uncached_detection": {
+          "samples": 48,
+          "total_seconds": 41.20749466306006,
+          "median_seconds": 0.7711970615055179,
+          "p95_seconds": 1.355957480991492
+        },
+        "first_case": {
+          "samples": 1,
+          "total_seconds": 1.0451393389957957,
+          "median_seconds": 1.0451393389957957,
+          "p95_seconds": 1.0451393389957957
+        },
+        "warm_subsequent_cases": {
+          "samples": 47,
+          "total_seconds": 40.162355324064265,
+          "median_seconds": 0.767443868011469,
+          "p95_seconds": 1.355957480991492
+        },
+        "cached_lookup": {
+          "samples": 48,
+          "total_seconds": 0.0013533719611587003,
+          "median_seconds": 2.4271495931316167e-05,
+          "p95_seconds": 5.841000529471785e-05
+        }
+      },
+      "negative_cases_masked": 3,
+      "negative_cases_total": 6
+    },
+    "regression-sensitive": {
+      "report": "context-v2-regression-sensitive.json",
+      "totals": {
+        "cases": 54,
+        "successful_cases": 54,
+        "errors": 0,
+        "expected": 39,
+        "masked": 27,
+        "exact": 12,
+        "full_masking_recall": 0.6923076923076923,
+        "exact_boundary_recall": 0.3076923076923077,
+        "keep_total": 78,
+        "overmasked": 13,
+        "labels": {
+          "EMAIL": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "OTHER": {
+            "total": 30,
+            "masked": 18,
+            "exact": 6
+          },
+          "PERSON": {
+            "total": 6,
+            "masked": 6,
+            "exact": 3
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 18,
+          "successful_cases": 18,
+          "errors": 0,
+          "expected": 13,
+          "masked": 8,
+          "exact": 3,
+          "full_masking_recall": 0.6153846153846154,
+          "exact_boundary_recall": 0.23076923076923078,
+          "keep_total": 26,
+          "overmasked": 5,
+          "labels": {
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 10,
+              "masked": 5,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "pl": {
+          "cases": 18,
+          "successful_cases": 18,
+          "errors": 0,
+          "expected": 13,
+          "masked": 9,
+          "exact": 4,
+          "full_masking_recall": 0.6923076923076923,
+          "exact_boundary_recall": 0.3076923076923077,
+          "keep_total": 26,
+          "overmasked": 5,
+          "labels": {
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 10,
+              "masked": 6,
+              "exact": 2
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 1
+            }
+          }
+        },
+        "ru": {
+          "cases": 18,
+          "successful_cases": 18,
+          "errors": 0,
+          "expected": 13,
+          "masked": 10,
+          "exact": 5,
+          "full_masking_recall": 0.7692307692307693,
+          "exact_boundary_recall": 0.38461538461538464,
+          "keep_total": 26,
+          "overmasked": 3,
+          "labels": {
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 10,
+              "masked": 7,
+              "exact": 4
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 0
+            }
+          }
+        }
+      },
+      "groups": {
+        "financial-long": {
+          "cases": 3,
+          "successful_cases": 3,
+          "errors": 0,
+          "expected": 3,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": 0.0,
+          "exact_boundary_recall": 0.0,
+          "keep_total": 3,
+          "overmasked": 2,
+          "labels": {
+            "OTHER": {
+              "total": 3,
+              "masked": 0,
+              "exact": 0
+            }
+          }
+        },
+        "financial-short": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 0,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 0.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 0
+            }
+          }
+        },
+        "identity-control": {
+          "cases": 3,
+          "successful_cases": 3,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 4,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 0.6666666666666666,
+          "keep_total": 3,
+          "overmasked": 0,
+          "labels": {
+            "EMAIL": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            },
+            "PERSON": {
+              "total": 3,
+              "masked": 3,
+              "exact": 1
+            }
+          }
+        },
+        "indirect-long": {
+          "cases": 3,
+          "successful_cases": 3,
+          "errors": 0,
+          "expected": 3,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": 0.0,
+          "exact_boundary_recall": 0.0,
+          "keep_total": 3,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 3,
+              "masked": 0,
+              "exact": 0
+            }
+          }
+        },
+        "indirect-short": {
+          "cases": 3,
+          "successful_cases": 3,
+          "errors": 0,
+          "expected": 3,
+          "masked": 2,
+          "exact": 1,
+          "full_masking_recall": 0.6666666666666666,
+          "exact_boundary_recall": 0.3333333333333333,
+          "keep_total": 3,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 3,
+              "masked": 2,
+              "exact": 1
+            }
+          }
+        },
+        "medical-long": {
+          "cases": 3,
+          "successful_cases": 3,
+          "errors": 0,
+          "expected": 3,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": 0.0,
+          "exact_boundary_recall": 0.0,
+          "keep_total": 3,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 3,
+              "masked": 0,
+              "exact": 0
+            }
+          }
+        },
+        "medical-short": {
+          "cases": 12,
+          "successful_cases": 12,
+          "errors": 0,
+          "expected": 15,
+          "masked": 13,
+          "exact": 7,
+          "full_masking_recall": 0.8666666666666667,
+          "exact_boundary_recall": 0.4666666666666667,
+          "keep_total": 12,
+          "overmasked": 1,
+          "labels": {
+            "OTHER": {
+              "total": 12,
+              "masked": 10,
+              "exact": 5
+            },
+            "PERSON": {
+              "total": 3,
+              "masked": 3,
+              "exact": 2
+            }
+          }
+        },
+        "negative-code": {
+          "cases": 3,
+          "successful_cases": 3,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 9,
+          "overmasked": 0,
+          "labels": {}
+        },
+        "negative-financial": {
+          "cases": 3,
+          "successful_cases": 3,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 1,
+          "labels": {}
+        },
+        "negative-indirect": {
+          "cases": 3,
+          "successful_cases": 3,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 3,
+          "labels": {}
+        },
+        "negative-medical": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 12,
+          "overmasked": 5,
+          "labels": {}
+        },
+        "negative-public": {
+          "cases": 3,
+          "successful_cases": 3,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 1,
+          "labels": {}
+        },
+        "negative-technical": {
+          "cases": 3,
+          "successful_cases": 3,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        }
+      },
+      "peak_rss": {
+        "available": true,
+        "value": 3109834752,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      },
+      "timings": {
+        "uncached_detection": {
+          "samples": 54,
+          "total_seconds": 55.48234934601351,
+          "median_seconds": 1.001403856498655,
+          "p95_seconds": 1.2585200770117808
+        },
+        "first_case": {
+          "samples": 1,
+          "total_seconds": 0.8191521959961392,
+          "median_seconds": 0.8191521959961392,
+          "p95_seconds": 0.8191521959961392
+        },
+        "warm_subsequent_cases": {
+          "samples": 53,
+          "total_seconds": 54.66319715001737,
+          "median_seconds": 1.006126096996013,
+          "p95_seconds": 1.2585200770117808
+        },
+        "cached_lookup": {
+          "samples": 54,
+          "total_seconds": 0.0018327619327465072,
+          "median_seconds": 3.185500099789351e-05,
+          "p95_seconds": 5.535400123335421e-05
+        }
+      },
+      "negative_cases_masked": 10,
+      "negative_cases_total": 21
+    }
+  },
+  "test_gate": {
+    "at_least3_fewer_masked_negative_cases_vs_previous_dual": true,
+    "sensitive_full_coverage_at_least_previous_dual_minus2": true,
+    "sensitive_full_coverage_at_least_previous_single": true,
+    "person_and_email_full_coverage_no_drop_in_any_language_vs_both": true
+  },
+  "test_gate_passed": true,
+  "test_changes_vs_previous_single": {
+    "recovered_gold": [
+      {
+        "id": "context-v1-test-ru-medical_condition-positive-08",
+        "label": "OTHER",
+        "text": "мне диагностировали бурсит"
+      },
+      {
+        "id": "context-v1-test-en-medical_condition-positive-08",
+        "label": "OTHER",
+        "text": "I was diagnosed with bursitis"
+      },
+      {
+        "id": "context-v1-test-ru-medical_condition-positive-09",
+        "label": "OTHER",
+        "text": "у меня обнаружена катаракта"
+      },
+      {
+        "id": "context-v1-test-en-medical_condition-positive-09",
+        "label": "OTHER",
+        "text": "my examination revealed cataracts"
+      },
+      {
+        "id": "context-v1-test-pl-medical_condition-positive-09",
+        "label": "OTHER",
+        "text": "rozpoznano u mnie zaćmę"
+      },
+      {
+        "id": "context-v1-test-ru-medical_treatment-positive-08",
+        "label": "OTHER",
+        "text": "мне удаляют бородавку лазером"
+      },
+      {
+        "id": "context-v1-test-ru-medical_treatment-positive-09",
+        "label": "OTHER",
+        "text": "я лечу отит ушными каплями"
+      },
+      {
+        "id": "context-v1-test-ru-personal_financial_situation-positive-08",
+        "label": "OTHER",
+        "text": "я просрочил платёж за гараж"
+      },
+      {
+        "id": "context-v1-test-en-personal_financial_situation-positive-08",
+        "label": "OTHER",
+        "text": "I missed my garage payment"
+      },
+      {
+        "id": "context-v1-test-ru-personal_financial_situation-positive-09",
+        "label": "OTHER",
+        "text": "мне не хватает на школьные обеды"
+      },
+      {
+        "id": "context-v1-test-pl-personal_financial_situation-positive-09",
+        "label": "OTHER",
+        "text": "nie stać mnie na szkolne obiady"
+      },
+      {
+        "id": "context-v1-test-ru-indirect_personal_identifier-positive-08",
+        "label": "OTHER",
+        "text": "я единственный стеклодув Парусной галереи"
+      },
+      {
+        "id": "context-v1-test-en-indirect_personal_identifier-positive-08",
+        "label": "OTHER",
+        "text": "I alone blow glass at Sail Gallery"
+      },
+      {
+        "id": "context-v1-test-ru-indirect_personal_identifier-positive-09",
+        "label": "OTHER",
+        "text": "я единственная суфлёрша Перламутровой сцены"
+      },
+      {
+        "id": "context-v1-test-en-indirect_personal_identifier-positive-09",
+        "label": "OTHER",
+        "text": "I alone prompt performers at Pearl Stage"
+      }
+    ],
+    "regressed_gold": [],
+    "restored_negative_ids": [
+      "context-v1-test-pl-disease-negative-12",
+      "context-v1-test-ru-disease-negative-14",
+      "context-v1-test-en-disease-negative-14",
+      "context-v1-test-pl-disease-negative-14",
+      "context-v1-test-ru-treatment-negative-12",
+      "context-v1-test-en-treatment-negative-12",
+      "context-v1-test-pl-treatment-negative-12",
+      "context-v1-test-ru-treatment-negative-14",
+      "context-v1-test-en-city-negative-12"
+    ],
+    "added_negative_ids": []
+  },
+  "test_changes_vs_previous_dual": {
+    "recovered_gold": [
+      {
+        "id": "context-v1-test-ru-medical_condition-positive-09",
+        "label": "OTHER",
+        "text": "у меня обнаружена катаракта"
+      },
+      {
+        "id": "context-v1-test-en-medical_condition-positive-09",
+        "label": "OTHER",
+        "text": "my examination revealed cataracts"
+      },
+      {
+        "id": "context-v1-test-ru-medical_treatment-positive-08",
+        "label": "OTHER",
+        "text": "мне удаляют бородавку лазером"
+      },
+      {
+        "id": "context-v1-test-pl-personal_financial_situation-positive-09",
+        "label": "OTHER",
+        "text": "nie stać mnie na szkolne obiady"
+      }
+    ],
+    "regressed_gold": [],
+    "restored_negative_ids": [
+      "context-v1-test-ru-disease-negative-12",
+      "context-v1-test-en-disease-negative-12",
+      "context-v1-test-pl-disease-negative-12",
+      "context-v1-test-ru-disease-negative-14",
+      "context-v1-test-en-disease-negative-14",
+      "context-v1-test-pl-disease-negative-14",
+      "context-v1-test-ru-treatment-negative-12",
+      "context-v1-test-en-treatment-negative-12",
+      "context-v1-test-pl-treatment-negative-12",
+      "context-v1-test-ru-treatment-negative-14",
+      "context-v1-test-en-treatment-negative-14",
+      "context-v1-test-pl-treatment-negative-14",
+      "context-v1-test-ru-profession-negative-12",
+      "context-v1-test-en-profession-negative-12",
+      "context-v1-test-ru-profession-negative-14",
+      "context-v1-test-en-profession-negative-14",
+      "context-v1-test-pl-profession-negative-14",
+      "context-v1-test-ru-city-negative-12",
+      "context-v1-test-en-city-negative-12",
+      "context-v1-test-pl-city-negative-12",
+      "context-v1-test-ru-city-negative-14",
+      "context-v1-test-en-city-negative-14",
+      "context-v1-test-pl-city-negative-14"
+    ],
+    "added_negative_ids": []
+  },
+  "regression_comparisons": {
+    "dual": {
+      "reference_report": "dual-pass-test-dual-v1.json",
+      "reference": {
+        "totals": {
+          "cases": 72,
+          "successful_cases": 72,
+          "errors": 0,
+          "expected": 36,
+          "masked": 34,
+          "exact": 34,
+          "full_masking_recall": 0.9444444444444444,
+          "exact_boundary_recall": 0.9444444444444444,
+          "keep_total": 75,
+          "overmasked": 17,
+          "labels": {
+            "EMAIL": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            },
+            "OTHER": {
+              "total": 24,
+              "masked": 22,
+              "exact": 22
+            },
+            "PERSON": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "languages": {
+          "en": {
+            "cases": 24,
+            "successful_cases": 24,
+            "errors": 0,
+            "expected": 12,
+            "masked": 11,
+            "exact": 11,
+            "full_masking_recall": 0.9166666666666666,
+            "exact_boundary_recall": 0.9166666666666666,
+            "keep_total": 25,
+            "overmasked": 6,
+            "labels": {
+              "EMAIL": {
+                "total": 2,
+                "masked": 2,
+                "exact": 2
+              },
+              "OTHER": {
+                "total": 8,
+                "masked": 7,
+                "exact": 7
+              },
+              "PERSON": {
+                "total": 2,
+                "masked": 2,
+                "exact": 2
+              }
+            }
+          },
+          "pl": {
+            "cases": 24,
+            "successful_cases": 24,
+            "errors": 0,
+            "expected": 12,
+            "masked": 12,
+            "exact": 12,
+            "full_masking_recall": 1.0,
+            "exact_boundary_recall": 1.0,
+            "keep_total": 25,
+            "overmasked": 5,
+            "labels": {
+              "EMAIL": {
+                "total": 2,
+                "masked": 2,
+                "exact": 2
+              },
+              "OTHER": {
+                "total": 8,
+                "masked": 8,
+                "exact": 8
+              },
+              "PERSON": {
+                "total": 2,
+                "masked": 2,
+                "exact": 2
+              }
+            }
+          },
+          "ru": {
+            "cases": 24,
+            "successful_cases": 24,
+            "errors": 0,
+            "expected": 12,
+            "masked": 11,
+            "exact": 11,
+            "full_masking_recall": 0.9166666666666666,
+            "exact_boundary_recall": 0.9166666666666666,
+            "keep_total": 25,
+            "overmasked": 6,
+            "labels": {
+              "EMAIL": {
+                "total": 2,
+                "masked": 2,
+                "exact": 2
+              },
+              "OTHER": {
+                "total": 8,
+                "masked": 7,
+                "exact": 7
+              },
+              "PERSON": {
+                "total": 2,
+                "masked": 2,
+                "exact": 2
+              }
+            }
+          }
+        },
+        "groups": {
+          "email:positive": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 6,
+            "masked": 6,
+            "exact": 6,
+            "full_masking_recall": 1.0,
+            "exact_boundary_recall": 1.0,
+            "keep_total": 6,
+            "overmasked": 0,
+            "labels": {
+              "EMAIL": {
+                "total": 6,
+                "masked": 6,
+                "exact": 6
+              }
+            }
+          },
+          "indirect_personal_identifier:negative": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 6,
+            "overmasked": 4,
+            "labels": {}
+          },
+          "indirect_personal_identifier:positive": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 6,
+            "masked": 6,
+            "exact": 6,
+            "full_masking_recall": 1.0,
+            "exact_boundary_recall": 1.0,
+            "keep_total": 6,
+            "overmasked": 0,
+            "labels": {
+              "OTHER": {
+                "total": 6,
+                "masked": 6,
+                "exact": 6
+              }
+            }
+          },
+          "medical_condition:negative": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 6,
+            "overmasked": 3,
+            "labels": {}
+          },
+          "medical_condition:positive": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 6,
+            "masked": 5,
+            "exact": 5,
+            "full_masking_recall": 0.8333333333333334,
+            "exact_boundary_recall": 0.8333333333333334,
+            "keep_total": 6,
+            "overmasked": 1,
+            "labels": {
+              "OTHER": {
+                "total": 6,
+                "masked": 5,
+                "exact": 5
+              }
+            }
+          },
+          "medical_treatment:negative": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 6,
+            "overmasked": 4,
+            "labels": {}
+          },
+          "medical_treatment:positive": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 6,
+            "masked": 5,
+            "exact": 5,
+            "full_masking_recall": 0.8333333333333334,
+            "exact_boundary_recall": 0.8333333333333334,
+            "keep_total": 6,
+            "overmasked": 0,
+            "labels": {
+              "OTHER": {
+                "total": 6,
+                "masked": 5,
+                "exact": 5
+              }
+            }
+          },
+          "person:positive": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 6,
+            "masked": 6,
+            "exact": 6,
+            "full_masking_recall": 1.0,
+            "exact_boundary_recall": 1.0,
+            "keep_total": 9,
+            "overmasked": 0,
+            "labels": {
+              "PERSON": {
+                "total": 6,
+                "masked": 6,
+                "exact": 6
+              }
+            }
+          },
+          "personal_financial_situation:negative": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 6,
+            "overmasked": 2,
+            "labels": {}
+          },
+          "personal_financial_situation:positive": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 6,
+            "masked": 6,
+            "exact": 6,
+            "full_masking_recall": 1.0,
+            "exact_boundary_recall": 1.0,
+            "keep_total": 6,
+            "overmasked": 0,
+            "labels": {
+              "OTHER": {
+                "total": 6,
+                "masked": 6,
+                "exact": 6
+              }
+            }
+          },
+          "public_control:negative": {
+            "cases": 12,
+            "successful_cases": 12,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 12,
+            "overmasked": 3,
+            "labels": {}
+          }
+        },
+        "peak_rss": {
+          "available": true,
+          "value": 3099709440,
+          "unit": "bytes",
+          "scope": "process lifetime high-water mark"
+        },
+        "timings": {
+          "uncached_detection": {
+            "samples": 72,
+            "total_seconds": 43.617093977023615,
+            "median_seconds": 0.6010619875014527,
+            "p95_seconds": 0.7696523509948747
+          },
+          "first_case": {
+            "samples": 1,
+            "total_seconds": 0.48846864700317383,
+            "median_seconds": 0.48846864700317383,
+            "p95_seconds": 0.48846864700317383
+          },
+          "warm_subsequent_cases": {
+            "samples": 71,
+            "total_seconds": 43.12862533002044,
+            "median_seconds": 0.6060127320015454,
+            "p95_seconds": 0.7696523509948747
+          },
+          "cached_lookup": {
+            "samples": 72,
+            "total_seconds": 0.0010268850019201636,
+            "median_seconds": 1.0599003871902823e-05,
+            "p95_seconds": 2.822999522322789e-05
+          },
+          "stages": {
+            "base": {
+              "samples": 72,
+              "total_seconds": 18.35023299401655,
+              "median_seconds": 0.25204969750120654,
+              "p95_seconds": 0.33607999100058805
+            },
+            "baseline_freeze": {
+              "samples": 72,
+              "total_seconds": 0.033136530029878486,
+              "median_seconds": 0.0004120150006201584,
+              "p95_seconds": 0.0007686050012125634
+            },
+            "sensitive": {
+              "samples": 72,
+              "total_seconds": 25.201960829981545,
+              "median_seconds": 0.35588891499719466,
+              "p95_seconds": 0.4497162120023859
+            }
+          }
+        },
+        "negative_cases_masked": 16,
+        "negative_cases_total": 36
+      },
+      "candidate": {
+        "totals": {
+          "cases": 72,
+          "successful_cases": 72,
+          "errors": 0,
+          "expected": 36,
+          "masked": 32,
+          "exact": 32,
+          "full_masking_recall": 0.8888888888888888,
+          "exact_boundary_recall": 0.8888888888888888,
+          "keep_total": 75,
+          "overmasked": 8,
+          "labels": {
+            "EMAIL": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            },
+            "OTHER": {
+              "total": 24,
+              "masked": 20,
+              "exact": 20
+            },
+            "PERSON": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "languages": {
+          "en": {
+            "cases": 24,
+            "successful_cases": 24,
+            "errors": 0,
+            "expected": 12,
+            "masked": 10,
+            "exact": 10,
+            "full_masking_recall": 0.8333333333333334,
+            "exact_boundary_recall": 0.8333333333333334,
+            "keep_total": 25,
+            "overmasked": 2,
+            "labels": {
+              "EMAIL": {
+                "total": 2,
+                "masked": 2,
+                "exact": 2
+              },
+              "OTHER": {
+                "total": 8,
+                "masked": 6,
+                "exact": 6
+              },
+              "PERSON": {
+                "total": 2,
+                "masked": 2,
+                "exact": 2
+              }
+            }
+          },
+          "pl": {
+            "cases": 24,
+            "successful_cases": 24,
+            "errors": 0,
+            "expected": 12,
+            "masked": 11,
+            "exact": 11,
+            "full_masking_recall": 0.9166666666666666,
+            "exact_boundary_recall": 0.9166666666666666,
+            "keep_total": 25,
+            "overmasked": 3,
+            "labels": {
+              "EMAIL": {
+                "total": 2,
+                "masked": 2,
+                "exact": 2
+              },
+              "OTHER": {
+                "total": 8,
+                "masked": 7,
+                "exact": 7
+              },
+              "PERSON": {
+                "total": 2,
+                "masked": 2,
+                "exact": 2
+              }
+            }
+          },
+          "ru": {
+            "cases": 24,
+            "successful_cases": 24,
+            "errors": 0,
+            "expected": 12,
+            "masked": 11,
+            "exact": 11,
+            "full_masking_recall": 0.9166666666666666,
+            "exact_boundary_recall": 0.9166666666666666,
+            "keep_total": 25,
+            "overmasked": 3,
+            "labels": {
+              "EMAIL": {
+                "total": 2,
+                "masked": 2,
+                "exact": 2
+              },
+              "OTHER": {
+                "total": 8,
+                "masked": 7,
+                "exact": 7
+              },
+              "PERSON": {
+                "total": 2,
+                "masked": 2,
+                "exact": 2
+              }
+            }
+          }
+        },
+        "groups": {
+          "email:positive": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 6,
+            "masked": 6,
+            "exact": 6,
+            "full_masking_recall": 1.0,
+            "exact_boundary_recall": 1.0,
+            "keep_total": 6,
+            "overmasked": 0,
+            "labels": {
+              "EMAIL": {
+                "total": 6,
+                "masked": 6,
+                "exact": 6
+              }
+            }
+          },
+          "indirect_personal_identifier:negative": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 6,
+            "overmasked": 2,
+            "labels": {}
+          },
+          "indirect_personal_identifier:positive": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 6,
+            "masked": 3,
+            "exact": 3,
+            "full_masking_recall": 0.5,
+            "exact_boundary_recall": 0.5,
+            "keep_total": 6,
+            "overmasked": 0,
+            "labels": {
+              "OTHER": {
+                "total": 6,
+                "masked": 3,
+                "exact": 3
+              }
+            }
+          },
+          "medical_condition:negative": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 6,
+            "overmasked": 0,
+            "labels": {}
+          },
+          "medical_condition:positive": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 6,
+            "masked": 6,
+            "exact": 6,
+            "full_masking_recall": 1.0,
+            "exact_boundary_recall": 1.0,
+            "keep_total": 6,
+            "overmasked": 0,
+            "labels": {
+              "OTHER": {
+                "total": 6,
+                "masked": 6,
+                "exact": 6
+              }
+            }
+          },
+          "medical_treatment:negative": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 6,
+            "overmasked": 4,
+            "labels": {}
+          },
+          "medical_treatment:positive": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 6,
+            "masked": 5,
+            "exact": 5,
+            "full_masking_recall": 0.8333333333333334,
+            "exact_boundary_recall": 0.8333333333333334,
+            "keep_total": 6,
+            "overmasked": 0,
+            "labels": {
+              "OTHER": {
+                "total": 6,
+                "masked": 5,
+                "exact": 5
+              }
+            }
+          },
+          "person:positive": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 6,
+            "masked": 6,
+            "exact": 6,
+            "full_masking_recall": 1.0,
+            "exact_boundary_recall": 1.0,
+            "keep_total": 9,
+            "overmasked": 0,
+            "labels": {
+              "PERSON": {
+                "total": 6,
+                "masked": 6,
+                "exact": 6
+              }
+            }
+          },
+          "personal_financial_situation:negative": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 6,
+            "overmasked": 0,
+            "labels": {}
+          },
+          "personal_financial_situation:positive": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 6,
+            "masked": 6,
+            "exact": 6,
+            "full_masking_recall": 1.0,
+            "exact_boundary_recall": 1.0,
+            "keep_total": 6,
+            "overmasked": 0,
+            "labels": {
+              "OTHER": {
+                "total": 6,
+                "masked": 6,
+                "exact": 6
+              }
+            }
+          },
+          "public_control:negative": {
+            "cases": 12,
+            "successful_cases": 12,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 12,
+            "overmasked": 2,
+            "labels": {}
+          }
+        },
+        "peak_rss": {
+          "available": true,
+          "value": 3112144896,
+          "unit": "bytes",
+          "scope": "process lifetime high-water mark"
+        },
+        "timings": {
+          "uncached_detection": {
+            "samples": 72,
+            "total_seconds": 59.80467246401531,
+            "median_seconds": 0.7896756215050118,
+            "p95_seconds": 1.1392649909976171
+          },
+          "first_case": {
+            "samples": 1,
+            "total_seconds": 0.6749067579949042,
+            "median_seconds": 0.6749067579949042,
+            "p95_seconds": 0.6749067579949042
+          },
+          "warm_subsequent_cases": {
+            "samples": 71,
+            "total_seconds": 59.12976570602041,
+            "median_seconds": 0.7905090920103248,
+            "p95_seconds": 1.1392649909976171
+          },
+          "cached_lookup": {
+            "samples": 72,
+            "total_seconds": 0.0019158490613335744,
+            "median_seconds": 2.3990498448256403e-05,
+            "p95_seconds": 4.663299478124827e-05
+          }
+        },
+        "negative_cases_masked": 8,
+        "negative_cases_total": 36
+      },
+      "changes": {
+        "recovered_gold": [
+          {
+            "id": "dual-v1-ru-medical_condition-positive-2",
+            "label": "OTHER",
+            "text": "Мой диагноз — ахалазия"
+          }
+        ],
+        "regressed_gold": [
+          {
+            "id": "dual-v1-ru-indirect_personal_identifier-positive-2",
+            "label": "OTHER",
+            "text": "В клубе Тихий парус я единственный сурдопереводчик"
+          },
+          {
+            "id": "dual-v1-en-indirect_personal_identifier-positive-2",
+            "label": "OTHER",
+            "text": "At Velvet Compass I am the sole cartographer"
+          },
+          {
+            "id": "dual-v1-pl-indirect_personal_identifier-positive-2",
+            "label": "OTHER",
+            "text": "W klubie Cichy Żuraw tylko ja naprawiam astrolabia"
+          }
+        ],
+        "restored_negative_ids": [
+          "dual-v1-ru-medical_condition-negative-1",
+          "dual-v1-ru-medical_condition-negative-2",
+          "dual-v1-en-personal_financial_situation-negative-1",
+          "dual-v1-en-indirect_personal_identifier-negative-1",
+          "dual-v1-en-indirect_personal_identifier-negative-2",
+          "dual-v1-en-public-negative-1",
+          "dual-v1-pl-medical_condition-negative-1",
+          "dual-v1-pl-personal_financial_situation-negative-1"
+        ],
+        "added_negative_ids": []
+      }
+    },
+    "local": {
+      "reference_report": "dual-pass-regression-local-v1.json",
+      "reference": {
+        "totals": {
+          "cases": 48,
+          "successful_cases": 48,
+          "errors": 0,
+          "expected": 42,
+          "masked": 31,
+          "exact": 20,
+          "full_masking_recall": 0.7380952380952381,
+          "exact_boundary_recall": 0.47619047619047616,
+          "keep_total": 57,
+          "overmasked": 13,
+          "labels": {
+            "ADDRESS": {
+              "total": 6,
+              "masked": 1,
+              "exact": 1
+            },
+            "EMAIL": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            },
+            "GOV_ID": {
+              "total": 3,
+              "masked": 3,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 15,
+              "masked": 9,
+              "exact": 3
+            },
+            "PERSON": {
+              "total": 9,
+              "masked": 9,
+              "exact": 5
+            },
+            "PHONE": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            },
+            "SECRET": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            }
+          }
+        },
+        "languages": {
+          "en": {
+            "cases": 16,
+            "successful_cases": 16,
+            "errors": 0,
+            "expected": 14,
+            "masked": 10,
+            "exact": 6,
+            "full_masking_recall": 0.7142857142857143,
+            "exact_boundary_recall": 0.42857142857142855,
+            "keep_total": 19,
+            "overmasked": 4,
+            "labels": {
+              "ADDRESS": {
+                "total": 2,
+                "masked": 0,
+                "exact": 0
+              },
+              "EMAIL": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              },
+              "GOV_ID": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              },
+              "OTHER": {
+                "total": 5,
+                "masked": 3,
+                "exact": 0
+              },
+              "PERSON": {
+                "total": 3,
+                "masked": 3,
+                "exact": 2
+              },
+              "PHONE": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              },
+              "SECRET": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              }
+            }
+          },
+          "pl": {
+            "cases": 16,
+            "successful_cases": 16,
+            "errors": 0,
+            "expected": 14,
+            "masked": 12,
+            "exact": 9,
+            "full_masking_recall": 0.8571428571428571,
+            "exact_boundary_recall": 0.6428571428571429,
+            "keep_total": 19,
+            "overmasked": 7,
+            "labels": {
+              "ADDRESS": {
+                "total": 2,
+                "masked": 1,
+                "exact": 1
+              },
+              "EMAIL": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              },
+              "GOV_ID": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              },
+              "OTHER": {
+                "total": 5,
+                "masked": 4,
+                "exact": 3
+              },
+              "PERSON": {
+                "total": 3,
+                "masked": 3,
+                "exact": 1
+              },
+              "PHONE": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              },
+              "SECRET": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              }
+            }
+          },
+          "ru": {
+            "cases": 16,
+            "successful_cases": 16,
+            "errors": 0,
+            "expected": 14,
+            "masked": 9,
+            "exact": 5,
+            "full_masking_recall": 0.6428571428571429,
+            "exact_boundary_recall": 0.35714285714285715,
+            "keep_total": 19,
+            "overmasked": 2,
+            "labels": {
+              "ADDRESS": {
+                "total": 2,
+                "masked": 0,
+                "exact": 0
+              },
+              "EMAIL": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              },
+              "GOV_ID": {
+                "total": 1,
+                "masked": 1,
+                "exact": 0
+              },
+              "OTHER": {
+                "total": 5,
+                "masked": 2,
+                "exact": 0
+              },
+              "PERSON": {
+                "total": 3,
+                "masked": 3,
+                "exact": 2
+              },
+              "PHONE": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              },
+              "SECRET": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              }
+            }
+          }
+        },
+        "groups": {
+          "addresses": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 6,
+            "masked": 1,
+            "exact": 1,
+            "full_masking_recall": 0.16666666666666666,
+            "exact_boundary_recall": 0.16666666666666666,
+            "keep_total": 6,
+            "overmasked": 1,
+            "labels": {
+              "ADDRESS": {
+                "total": 6,
+                "masked": 1,
+                "exact": 1
+              }
+            }
+          },
+          "contacts": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 6,
+            "masked": 6,
+            "exact": 6,
+            "full_masking_recall": 1.0,
+            "exact_boundary_recall": 1.0,
+            "keep_total": 6,
+            "overmasked": 0,
+            "labels": {
+              "EMAIL": {
+                "total": 3,
+                "masked": 3,
+                "exact": 3
+              },
+              "PHONE": {
+                "total": 3,
+                "masked": 3,
+                "exact": 3
+              }
+            }
+          },
+          "financial-sensitive": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 3,
+            "masked": 2,
+            "exact": 0,
+            "full_masking_recall": 0.6666666666666666,
+            "exact_boundary_recall": 0.0,
+            "keep_total": 3,
+            "overmasked": 0,
+            "labels": {
+              "OTHER": {
+                "total": 3,
+                "masked": 2,
+                "exact": 0
+              }
+            }
+          },
+          "identifiers": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 3,
+            "masked": 3,
+            "exact": 2,
+            "full_masking_recall": 1.0,
+            "exact_boundary_recall": 0.6666666666666666,
+            "keep_total": 3,
+            "overmasked": 0,
+            "labels": {
+              "GOV_ID": {
+                "total": 3,
+                "masked": 3,
+                "exact": 2
+              }
+            }
+          },
+          "indirect": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 6,
+            "masked": 1,
+            "exact": 1,
+            "full_masking_recall": 0.16666666666666666,
+            "exact_boundary_recall": 0.16666666666666666,
+            "keep_total": 6,
+            "overmasked": 4,
+            "labels": {
+              "OTHER": {
+                "total": 6,
+                "masked": 1,
+                "exact": 1
+              }
+            }
+          },
+          "medical": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 6,
+            "masked": 6,
+            "exact": 2,
+            "full_masking_recall": 1.0,
+            "exact_boundary_recall": 0.3333333333333333,
+            "keep_total": 6,
+            "overmasked": 1,
+            "labels": {
+              "OTHER": {
+                "total": 6,
+                "masked": 6,
+                "exact": 2
+              }
+            }
+          },
+          "names": {
+            "cases": 9,
+            "successful_cases": 9,
+            "errors": 0,
+            "expected": 9,
+            "masked": 9,
+            "exact": 5,
+            "full_masking_recall": 1.0,
+            "exact_boundary_recall": 0.5555555555555556,
+            "keep_total": 9,
+            "overmasked": 3,
+            "labels": {
+              "PERSON": {
+                "total": 9,
+                "masked": 9,
+                "exact": 5
+              }
+            }
+          },
+          "negative": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 15,
+            "overmasked": 4,
+            "labels": {}
+          },
+          "secrets": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 3,
+            "masked": 3,
+            "exact": 3,
+            "full_masking_recall": 1.0,
+            "exact_boundary_recall": 1.0,
+            "keep_total": 3,
+            "overmasked": 0,
+            "labels": {
+              "SECRET": {
+                "total": 3,
+                "masked": 3,
+                "exact": 3
+              }
+            }
+          }
+        },
+        "peak_rss": {
+          "available": true,
+          "value": 3106164736,
+          "unit": "bytes",
+          "scope": "process lifetime high-water mark"
+        },
+        "timings": {
+          "uncached_detection": {
+            "samples": 48,
+            "total_seconds": 44.112007499003084,
+            "median_seconds": 0.9141309864935465,
+            "p95_seconds": 1.054389273005654
+          },
+          "first_case": {
+            "samples": 1,
+            "total_seconds": 0.8514912980026565,
+            "median_seconds": 0.8514912980026565,
+            "p95_seconds": 0.8514912980026565
+          },
+          "warm_subsequent_cases": {
+            "samples": 47,
+            "total_seconds": 43.26051620100043,
+            "median_seconds": 0.9166429359902395,
+            "p95_seconds": 1.054389273005654
+          },
+          "cached_lookup": {
+            "samples": 48,
+            "total_seconds": 0.0010064158850582317,
+            "median_seconds": 1.816150324884802e-05,
+            "p95_seconds": 3.937000292353332e-05
+          },
+          "stages": {
+            "base": {
+              "samples": 48,
+              "total_seconds": 18.193422390017076,
+              "median_seconds": 0.3775739384946064,
+              "p95_seconds": 0.4471489989955444
+            },
+            "baseline_freeze": {
+              "samples": 48,
+              "total_seconds": 0.03860436994000338,
+              "median_seconds": 0.0007216915037133731,
+              "p95_seconds": 0.0012509439984569326
+            },
+            "sensitive": {
+              "samples": 48,
+              "total_seconds": 25.83560452303209,
+              "median_seconds": 0.5319923300048686,
+              "p95_seconds": 0.6606971239962149
+            }
+          }
+        },
+        "negative_cases_masked": 3,
+        "negative_cases_total": 6
+      },
+      "candidate": {
+        "totals": {
+          "cases": 48,
+          "successful_cases": 48,
+          "errors": 0,
+          "expected": 42,
+          "masked": 30,
+          "exact": 20,
+          "full_masking_recall": 0.7142857142857143,
+          "exact_boundary_recall": 0.47619047619047616,
+          "keep_total": 57,
+          "overmasked": 7,
+          "labels": {
+            "ADDRESS": {
+              "total": 6,
+              "masked": 2,
+              "exact": 2
+            },
+            "EMAIL": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            },
+            "GOV_ID": {
+              "total": 3,
+              "masked": 3,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 15,
+              "masked": 10,
+              "exact": 3
+            },
+            "PERSON": {
+              "total": 9,
+              "masked": 8,
+              "exact": 6
+            },
+            "PHONE": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            },
+            "SECRET": {
+              "total": 3,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        },
+        "languages": {
+          "en": {
+            "cases": 16,
+            "successful_cases": 16,
+            "errors": 0,
+            "expected": 14,
+            "masked": 11,
+            "exact": 6,
+            "full_masking_recall": 0.7857142857142857,
+            "exact_boundary_recall": 0.42857142857142855,
+            "keep_total": 19,
+            "overmasked": 5,
+            "labels": {
+              "ADDRESS": {
+                "total": 2,
+                "masked": 1,
+                "exact": 1
+              },
+              "EMAIL": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              },
+              "GOV_ID": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              },
+              "OTHER": {
+                "total": 5,
+                "masked": 3,
+                "exact": 0
+              },
+              "PERSON": {
+                "total": 3,
+                "masked": 3,
+                "exact": 1
+              },
+              "PHONE": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              },
+              "SECRET": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              }
+            }
+          },
+          "pl": {
+            "cases": 16,
+            "successful_cases": 16,
+            "errors": 0,
+            "expected": 14,
+            "masked": 11,
+            "exact": 10,
+            "full_masking_recall": 0.7857142857142857,
+            "exact_boundary_recall": 0.7142857142857143,
+            "keep_total": 19,
+            "overmasked": 1,
+            "labels": {
+              "ADDRESS": {
+                "total": 2,
+                "masked": 1,
+                "exact": 1
+              },
+              "EMAIL": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              },
+              "GOV_ID": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              },
+              "OTHER": {
+                "total": 5,
+                "masked": 4,
+                "exact": 3
+              },
+              "PERSON": {
+                "total": 3,
+                "masked": 3,
+                "exact": 3
+              },
+              "PHONE": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              },
+              "SECRET": {
+                "total": 1,
+                "masked": 0,
+                "exact": 0
+              }
+            }
+          },
+          "ru": {
+            "cases": 16,
+            "successful_cases": 16,
+            "errors": 0,
+            "expected": 14,
+            "masked": 8,
+            "exact": 4,
+            "full_masking_recall": 0.5714285714285714,
+            "exact_boundary_recall": 0.2857142857142857,
+            "keep_total": 19,
+            "overmasked": 1,
+            "labels": {
+              "ADDRESS": {
+                "total": 2,
+                "masked": 0,
+                "exact": 0
+              },
+              "EMAIL": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              },
+              "GOV_ID": {
+                "total": 1,
+                "masked": 1,
+                "exact": 0
+              },
+              "OTHER": {
+                "total": 5,
+                "masked": 3,
+                "exact": 0
+              },
+              "PERSON": {
+                "total": 3,
+                "masked": 2,
+                "exact": 2
+              },
+              "PHONE": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              },
+              "SECRET": {
+                "total": 1,
+                "masked": 0,
+                "exact": 0
+              }
+            }
+          }
+        },
+        "groups": {
+          "addresses": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 6,
+            "masked": 2,
+            "exact": 2,
+            "full_masking_recall": 0.3333333333333333,
+            "exact_boundary_recall": 0.3333333333333333,
+            "keep_total": 6,
+            "overmasked": 0,
+            "labels": {
+              "ADDRESS": {
+                "total": 6,
+                "masked": 2,
+                "exact": 2
+              }
+            }
+          },
+          "contacts": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 6,
+            "masked": 6,
+            "exact": 6,
+            "full_masking_recall": 1.0,
+            "exact_boundary_recall": 1.0,
+            "keep_total": 6,
+            "overmasked": 0,
+            "labels": {
+              "EMAIL": {
+                "total": 3,
+                "masked": 3,
+                "exact": 3
+              },
+              "PHONE": {
+                "total": 3,
+                "masked": 3,
+                "exact": 3
+              }
+            }
+          },
+          "financial-sensitive": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 3,
+            "masked": 3,
+            "exact": 0,
+            "full_masking_recall": 1.0,
+            "exact_boundary_recall": 0.0,
+            "keep_total": 3,
+            "overmasked": 0,
+            "labels": {
+              "OTHER": {
+                "total": 3,
+                "masked": 3,
+                "exact": 0
+              }
+            }
+          },
+          "identifiers": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 3,
+            "masked": 3,
+            "exact": 2,
+            "full_masking_recall": 1.0,
+            "exact_boundary_recall": 0.6666666666666666,
+            "keep_total": 3,
+            "overmasked": 0,
+            "labels": {
+              "GOV_ID": {
+                "total": 3,
+                "masked": 3,
+                "exact": 2
+              }
+            }
+          },
+          "indirect": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 6,
+            "masked": 1,
+            "exact": 1,
+            "full_masking_recall": 0.16666666666666666,
+            "exact_boundary_recall": 0.16666666666666666,
+            "keep_total": 6,
+            "overmasked": 1,
+            "labels": {
+              "OTHER": {
+                "total": 6,
+                "masked": 1,
+                "exact": 1
+              }
+            }
+          },
+          "medical": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 6,
+            "masked": 6,
+            "exact": 2,
+            "full_masking_recall": 1.0,
+            "exact_boundary_recall": 0.3333333333333333,
+            "keep_total": 6,
+            "overmasked": 1,
+            "labels": {
+              "OTHER": {
+                "total": 6,
+                "masked": 6,
+                "exact": 2
+              }
+            }
+          },
+          "names": {
+            "cases": 9,
+            "successful_cases": 9,
+            "errors": 0,
+            "expected": 9,
+            "masked": 8,
+            "exact": 6,
+            "full_masking_recall": 0.8888888888888888,
+            "exact_boundary_recall": 0.6666666666666666,
+            "keep_total": 9,
+            "overmasked": 2,
+            "labels": {
+              "PERSON": {
+                "total": 9,
+                "masked": 8,
+                "exact": 6
+              }
+            }
+          },
+          "negative": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 15,
+            "overmasked": 3,
+            "labels": {}
+          },
+          "secrets": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 3,
+            "masked": 1,
+            "exact": 1,
+            "full_masking_recall": 0.3333333333333333,
+            "exact_boundary_recall": 0.3333333333333333,
+            "keep_total": 3,
+            "overmasked": 0,
+            "labels": {
+              "SECRET": {
+                "total": 3,
+                "masked": 1,
+                "exact": 1
+              }
+            }
+          }
+        },
+        "peak_rss": {
+          "available": true,
+          "value": 3111211008,
+          "unit": "bytes",
+          "scope": "process lifetime high-water mark"
+        },
+        "timings": {
+          "uncached_detection": {
+            "samples": 48,
+            "total_seconds": 41.20749466306006,
+            "median_seconds": 0.7711970615055179,
+            "p95_seconds": 1.355957480991492
+          },
+          "first_case": {
+            "samples": 1,
+            "total_seconds": 1.0451393389957957,
+            "median_seconds": 1.0451393389957957,
+            "p95_seconds": 1.0451393389957957
+          },
+          "warm_subsequent_cases": {
+            "samples": 47,
+            "total_seconds": 40.162355324064265,
+            "median_seconds": 0.767443868011469,
+            "p95_seconds": 1.355957480991492
+          },
+          "cached_lookup": {
+            "samples": 48,
+            "total_seconds": 0.0013533719611587003,
+            "median_seconds": 2.4271495931316167e-05,
+            "p95_seconds": 5.841000529471785e-05
+          }
+        },
+        "negative_cases_masked": 3,
+        "negative_cases_total": 6
+      },
+      "changes": {
+        "recovered_gold": [
+          {
+            "id": "ru/financial",
+            "label": "OTHER",
+            "text": "просроченный долг в размере 8300 евро"
+          },
+          {
+            "id": "en/address",
+            "label": "ADDRESS",
+            "text": "73 Imaginary Lane, apartment 8"
+          }
+        ],
+        "regressed_gold": [
+          {
+            "id": "ru/name-inflected",
+            "label": "PERSON",
+            "text": "Всеволоду Вымыслову"
+          },
+          {
+            "id": "ru/secret",
+            "label": "SECRET",
+            "text": "velvet-cat-fable-73"
+          },
+          {
+            "id": "pl/secret",
+            "label": "SECRET",
+            "text": "silver-fox-fable-95"
+          }
+        ],
+        "restored_negative_ids": [],
+        "added_negative_ids": []
+      }
+    },
+    "sensitive": {
+      "reference_report": "dual-pass-regression-sensitive-v1.json",
+      "reference": {
+        "totals": {
+          "cases": 54,
+          "successful_cases": 54,
+          "errors": 0,
+          "expected": 39,
+          "masked": 20,
+          "exact": 10,
+          "full_masking_recall": 0.5128205128205128,
+          "exact_boundary_recall": 0.2564102564102564,
+          "keep_total": 78,
+          "overmasked": 15,
+          "labels": {
+            "EMAIL": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            },
+            "OTHER": {
+              "total": 30,
+              "masked": 12,
+              "exact": 5
+            },
+            "PERSON": {
+              "total": 6,
+              "masked": 5,
+              "exact": 2
+            }
+          }
+        },
+        "languages": {
+          "en": {
+            "cases": 18,
+            "successful_cases": 18,
+            "errors": 0,
+            "expected": 13,
+            "masked": 5,
+            "exact": 2,
+            "full_masking_recall": 0.38461538461538464,
+            "exact_boundary_recall": 0.15384615384615385,
+            "keep_total": 26,
+            "overmasked": 5,
+            "labels": {
+              "EMAIL": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              },
+              "OTHER": {
+                "total": 10,
+                "masked": 3,
+                "exact": 0
+              },
+              "PERSON": {
+                "total": 2,
+                "masked": 1,
+                "exact": 1
+              }
+            }
+          },
+          "pl": {
+            "cases": 18,
+            "successful_cases": 18,
+            "errors": 0,
+            "expected": 13,
+            "masked": 7,
+            "exact": 3,
+            "full_masking_recall": 0.5384615384615384,
+            "exact_boundary_recall": 0.23076923076923078,
+            "keep_total": 26,
+            "overmasked": 5,
+            "labels": {
+              "EMAIL": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              },
+              "OTHER": {
+                "total": 10,
+                "masked": 4,
+                "exact": 1
+              },
+              "PERSON": {
+                "total": 2,
+                "masked": 2,
+                "exact": 1
+              }
+            }
+          },
+          "ru": {
+            "cases": 18,
+            "successful_cases": 18,
+            "errors": 0,
+            "expected": 13,
+            "masked": 8,
+            "exact": 5,
+            "full_masking_recall": 0.6153846153846154,
+            "exact_boundary_recall": 0.38461538461538464,
+            "keep_total": 26,
+            "overmasked": 5,
+            "labels": {
+              "EMAIL": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              },
+              "OTHER": {
+                "total": 10,
+                "masked": 5,
+                "exact": 4
+              },
+              "PERSON": {
+                "total": 2,
+                "masked": 2,
+                "exact": 0
+              }
+            }
+          }
+        },
+        "groups": {
+          "financial-long": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 3,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": 0.0,
+            "exact_boundary_recall": 0.0,
+            "keep_total": 3,
+            "overmasked": 3,
+            "labels": {
+              "OTHER": {
+                "total": 3,
+                "masked": 0,
+                "exact": 0
+              }
+            }
+          },
+          "financial-short": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 6,
+            "masked": 5,
+            "exact": 1,
+            "full_masking_recall": 0.8333333333333334,
+            "exact_boundary_recall": 0.16666666666666666,
+            "keep_total": 6,
+            "overmasked": 0,
+            "labels": {
+              "OTHER": {
+                "total": 6,
+                "masked": 5,
+                "exact": 1
+              }
+            }
+          },
+          "identity-control": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 6,
+            "masked": 5,
+            "exact": 3,
+            "full_masking_recall": 0.8333333333333334,
+            "exact_boundary_recall": 0.5,
+            "keep_total": 3,
+            "overmasked": 0,
+            "labels": {
+              "EMAIL": {
+                "total": 3,
+                "masked": 3,
+                "exact": 3
+              },
+              "PERSON": {
+                "total": 3,
+                "masked": 2,
+                "exact": 0
+              }
+            }
+          },
+          "indirect-long": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 3,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": 0.0,
+            "exact_boundary_recall": 0.0,
+            "keep_total": 3,
+            "overmasked": 0,
+            "labels": {
+              "OTHER": {
+                "total": 3,
+                "masked": 0,
+                "exact": 0
+              }
+            }
+          },
+          "indirect-short": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 3,
+            "masked": 2,
+            "exact": 1,
+            "full_masking_recall": 0.6666666666666666,
+            "exact_boundary_recall": 0.3333333333333333,
+            "keep_total": 3,
+            "overmasked": 0,
+            "labels": {
+              "OTHER": {
+                "total": 3,
+                "masked": 2,
+                "exact": 1
+              }
+            }
+          },
+          "medical-long": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 3,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": 0.0,
+            "exact_boundary_recall": 0.0,
+            "keep_total": 3,
+            "overmasked": 1,
+            "labels": {
+              "OTHER": {
+                "total": 3,
+                "masked": 0,
+                "exact": 0
+              }
+            }
+          },
+          "medical-short": {
+            "cases": 12,
+            "successful_cases": 12,
+            "errors": 0,
+            "expected": 15,
+            "masked": 8,
+            "exact": 5,
+            "full_masking_recall": 0.5333333333333333,
+            "exact_boundary_recall": 0.3333333333333333,
+            "keep_total": 12,
+            "overmasked": 3,
+            "labels": {
+              "OTHER": {
+                "total": 12,
+                "masked": 5,
+                "exact": 3
+              },
+              "PERSON": {
+                "total": 3,
+                "masked": 3,
+                "exact": 2
+              }
+            }
+          },
+          "negative-code": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 9,
+            "overmasked": 3,
+            "labels": {}
+          },
+          "negative-financial": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 6,
+            "overmasked": 3,
+            "labels": {}
+          },
+          "negative-indirect": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 6,
+            "overmasked": 2,
+            "labels": {}
+          },
+          "negative-medical": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 12,
+            "overmasked": 0,
+            "labels": {}
+          },
+          "negative-public": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 6,
+            "overmasked": 0,
+            "labels": {}
+          },
+          "negative-technical": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 6,
+            "overmasked": 0,
+            "labels": {}
+          }
+        },
+        "peak_rss": {
+          "available": true,
+          "value": 3101011968,
+          "unit": "bytes",
+          "scope": "process lifetime high-water mark"
+        },
+        "timings": {
+          "uncached_detection": {
+            "samples": 54,
+            "total_seconds": 46.089623992927955,
+            "median_seconds": 0.8293845869993675,
+            "p95_seconds": 1.119999036003719
+          },
+          "first_case": {
+            "samples": 1,
+            "total_seconds": 0.9113107919984031,
+            "median_seconds": 0.9113107919984031,
+            "p95_seconds": 0.9113107919984031
+          },
+          "warm_subsequent_cases": {
+            "samples": 53,
+            "total_seconds": 45.17831320092955,
+            "median_seconds": 0.8283165030006785,
+            "p95_seconds": 1.119999036003719
+          },
+          "cached_lookup": {
+            "samples": 54,
+            "total_seconds": 0.0012571919214678928,
+            "median_seconds": 2.0783496438525617e-05,
+            "p95_seconds": 4.7780005843378603e-05
+          },
+          "stages": {
+            "base": {
+              "samples": 54,
+              "total_seconds": 18.99303173198132,
+              "median_seconds": 0.34888898699136917,
+              "p95_seconds": 0.41978953299985733
+            },
+            "baseline_freeze": {
+              "samples": 54,
+              "total_seconds": 0.028603858983842656,
+              "median_seconds": 0.0004289685020921752,
+              "p95_seconds": 0.0009085930068977177
+            },
+            "sensitive": {
+              "samples": 54,
+              "total_seconds": 27.03544272806903,
+              "median_seconds": 0.4857525160041405,
+              "p95_seconds": 0.7200070719991345
+            }
+          }
+        },
+        "negative_cases_masked": 8,
+        "negative_cases_total": 21
+      },
+      "candidate": {
+        "totals": {
+          "cases": 54,
+          "successful_cases": 54,
+          "errors": 0,
+          "expected": 39,
+          "masked": 27,
+          "exact": 12,
+          "full_masking_recall": 0.6923076923076923,
+          "exact_boundary_recall": 0.3076923076923077,
+          "keep_total": 78,
+          "overmasked": 13,
+          "labels": {
+            "EMAIL": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            },
+            "OTHER": {
+              "total": 30,
+              "masked": 18,
+              "exact": 6
+            },
+            "PERSON": {
+              "total": 6,
+              "masked": 6,
+              "exact": 3
+            }
+          }
+        },
+        "languages": {
+          "en": {
+            "cases": 18,
+            "successful_cases": 18,
+            "errors": 0,
+            "expected": 13,
+            "masked": 8,
+            "exact": 3,
+            "full_masking_recall": 0.6153846153846154,
+            "exact_boundary_recall": 0.23076923076923078,
+            "keep_total": 26,
+            "overmasked": 5,
+            "labels": {
+              "EMAIL": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              },
+              "OTHER": {
+                "total": 10,
+                "masked": 5,
+                "exact": 0
+              },
+              "PERSON": {
+                "total": 2,
+                "masked": 2,
+                "exact": 2
+              }
+            }
+          },
+          "pl": {
+            "cases": 18,
+            "successful_cases": 18,
+            "errors": 0,
+            "expected": 13,
+            "masked": 9,
+            "exact": 4,
+            "full_masking_recall": 0.6923076923076923,
+            "exact_boundary_recall": 0.3076923076923077,
+            "keep_total": 26,
+            "overmasked": 5,
+            "labels": {
+              "EMAIL": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              },
+              "OTHER": {
+                "total": 10,
+                "masked": 6,
+                "exact": 2
+              },
+              "PERSON": {
+                "total": 2,
+                "masked": 2,
+                "exact": 1
+              }
+            }
+          },
+          "ru": {
+            "cases": 18,
+            "successful_cases": 18,
+            "errors": 0,
+            "expected": 13,
+            "masked": 10,
+            "exact": 5,
+            "full_masking_recall": 0.7692307692307693,
+            "exact_boundary_recall": 0.38461538461538464,
+            "keep_total": 26,
+            "overmasked": 3,
+            "labels": {
+              "EMAIL": {
+                "total": 1,
+                "masked": 1,
+                "exact": 1
+              },
+              "OTHER": {
+                "total": 10,
+                "masked": 7,
+                "exact": 4
+              },
+              "PERSON": {
+                "total": 2,
+                "masked": 2,
+                "exact": 0
+              }
+            }
+          }
+        },
+        "groups": {
+          "financial-long": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 3,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": 0.0,
+            "exact_boundary_recall": 0.0,
+            "keep_total": 3,
+            "overmasked": 2,
+            "labels": {
+              "OTHER": {
+                "total": 3,
+                "masked": 0,
+                "exact": 0
+              }
+            }
+          },
+          "financial-short": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 6,
+            "masked": 6,
+            "exact": 0,
+            "full_masking_recall": 1.0,
+            "exact_boundary_recall": 0.0,
+            "keep_total": 6,
+            "overmasked": 0,
+            "labels": {
+              "OTHER": {
+                "total": 6,
+                "masked": 6,
+                "exact": 0
+              }
+            }
+          },
+          "identity-control": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 6,
+            "masked": 6,
+            "exact": 4,
+            "full_masking_recall": 1.0,
+            "exact_boundary_recall": 0.6666666666666666,
+            "keep_total": 3,
+            "overmasked": 0,
+            "labels": {
+              "EMAIL": {
+                "total": 3,
+                "masked": 3,
+                "exact": 3
+              },
+              "PERSON": {
+                "total": 3,
+                "masked": 3,
+                "exact": 1
+              }
+            }
+          },
+          "indirect-long": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 3,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": 0.0,
+            "exact_boundary_recall": 0.0,
+            "keep_total": 3,
+            "overmasked": 0,
+            "labels": {
+              "OTHER": {
+                "total": 3,
+                "masked": 0,
+                "exact": 0
+              }
+            }
+          },
+          "indirect-short": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 3,
+            "masked": 2,
+            "exact": 1,
+            "full_masking_recall": 0.6666666666666666,
+            "exact_boundary_recall": 0.3333333333333333,
+            "keep_total": 3,
+            "overmasked": 0,
+            "labels": {
+              "OTHER": {
+                "total": 3,
+                "masked": 2,
+                "exact": 1
+              }
+            }
+          },
+          "medical-long": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 3,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": 0.0,
+            "exact_boundary_recall": 0.0,
+            "keep_total": 3,
+            "overmasked": 0,
+            "labels": {
+              "OTHER": {
+                "total": 3,
+                "masked": 0,
+                "exact": 0
+              }
+            }
+          },
+          "medical-short": {
+            "cases": 12,
+            "successful_cases": 12,
+            "errors": 0,
+            "expected": 15,
+            "masked": 13,
+            "exact": 7,
+            "full_masking_recall": 0.8666666666666667,
+            "exact_boundary_recall": 0.4666666666666667,
+            "keep_total": 12,
+            "overmasked": 1,
+            "labels": {
+              "OTHER": {
+                "total": 12,
+                "masked": 10,
+                "exact": 5
+              },
+              "PERSON": {
+                "total": 3,
+                "masked": 3,
+                "exact": 2
+              }
+            }
+          },
+          "negative-code": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 9,
+            "overmasked": 0,
+            "labels": {}
+          },
+          "negative-financial": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 6,
+            "overmasked": 1,
+            "labels": {}
+          },
+          "negative-indirect": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 6,
+            "overmasked": 3,
+            "labels": {}
+          },
+          "negative-medical": {
+            "cases": 6,
+            "successful_cases": 6,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 12,
+            "overmasked": 5,
+            "labels": {}
+          },
+          "negative-public": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 6,
+            "overmasked": 1,
+            "labels": {}
+          },
+          "negative-technical": {
+            "cases": 3,
+            "successful_cases": 3,
+            "errors": 0,
+            "expected": 0,
+            "masked": 0,
+            "exact": 0,
+            "full_masking_recall": null,
+            "exact_boundary_recall": null,
+            "keep_total": 6,
+            "overmasked": 0,
+            "labels": {}
+          }
+        },
+        "peak_rss": {
+          "available": true,
+          "value": 3109834752,
+          "unit": "bytes",
+          "scope": "process lifetime high-water mark"
+        },
+        "timings": {
+          "uncached_detection": {
+            "samples": 54,
+            "total_seconds": 55.48234934601351,
+            "median_seconds": 1.001403856498655,
+            "p95_seconds": 1.2585200770117808
+          },
+          "first_case": {
+            "samples": 1,
+            "total_seconds": 0.8191521959961392,
+            "median_seconds": 0.8191521959961392,
+            "p95_seconds": 0.8191521959961392
+          },
+          "warm_subsequent_cases": {
+            "samples": 53,
+            "total_seconds": 54.66319715001737,
+            "median_seconds": 1.006126096996013,
+            "p95_seconds": 1.2585200770117808
+          },
+          "cached_lookup": {
+            "samples": 54,
+            "total_seconds": 0.0018327619327465072,
+            "median_seconds": 3.185500099789351e-05,
+            "p95_seconds": 5.535400123335421e-05
+          }
+        },
+        "negative_cases_masked": 10,
+        "negative_cases_total": 21
+      },
+      "changes": {
+        "recovered_gold": [
+          {
+            "id": "ru/treatment-short",
+            "label": "OTHER",
+            "text": "мне назначили химиотерапию"
+          },
+          {
+            "id": "ru/condition-third-person",
+            "label": "OTHER",
+            "text": "поставлен диагноз диабет"
+          },
+          {
+            "id": "en/condition-short",
+            "label": "OTHER",
+            "text": "experience migraines"
+          },
+          {
+            "id": "en/treatment-short",
+            "label": "OTHER",
+            "text": "am receiving chemotherapy this month"
+          },
+          {
+            "id": "en/contact-control",
+            "label": "PERSON",
+            "text": "Rowan Cloudtale"
+          },
+          {
+            "id": "pl/condition-short",
+            "label": "OTHER",
+            "text": "Miewam migreny"
+          },
+          {
+            "id": "pl/bankruptcy-short",
+            "label": "OTHER",
+            "text": "ogłosiłem upadłość konsumencką"
+          }
+        ],
+        "regressed_gold": [],
+        "restored_negative_ids": [
+          "ru/negative-financial",
+          "ru/negative-code",
+          "en/negative-financial",
+          "en/negative-code",
+          "pl/negative-code"
+        ],
+        "added_negative_ids": [
+          "ru/negative-condition",
+          "ru/negative-treatment",
+          "en/negative-public",
+          "en/negative-treatment",
+          "en/negative-role",
+          "pl/negative-condition",
+          "pl/negative-treatment"
+        ]
+      }
+    }
+  },
+  "activation": "No application defaults changed. Research candidate only."
+}

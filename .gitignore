@@ -18,3 +18,10 @@ denylist.txt
 .env
 .env.*
 !.env.example
+
+# Local credentials and per-machine agent/tool configs: never commit them.
+.aws/
+.mcp.json
+.agents/
+.codex/
+.claude/

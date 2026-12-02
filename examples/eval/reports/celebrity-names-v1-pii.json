@@ -1,0 +1,2057 @@
+{
+  "backend": "gliner2",
+  "composition": "single",
+  "adapter_contract": null,
+  "adapter_dir": null,
+  "adapter_fingerprints_sha256": null,
+  "threshold": 0.35,
+  "regex_enabled": true,
+  "corpus_sha256": "1657eb5c9d46ec8163575f92dd27d313725be557e1aac1aa7f6036c8bd438d1f",
+  "packages": {
+    "pii-guard": "0.1.0",
+    "gliner2": "2.1.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.22.2",
+    "huggingface-hub": "2.4.0"
+  },
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "metric_scope": "Successful cases only; each gold fragment requires all occurrences. Exact boundaries ignore labels. Keep checks are sparse, not precision or F1.",
+  "model_dir": "/home/vi/pii-guard/.cache/pii-models/pii",
+  "timing_scope": "First scored case uses a fresh pipeline; neural detectors have already completed warmup. Cached lookup is retrieval only, not repeated inference; p95 uses nearest rank.",
+  "warmup_load_seconds": 11.889293718006229,
+  "schema_name": "production",
+  "schema": [
+    "person",
+    "full_name",
+    "first_name",
+    "last_name",
+    "date_of_birth",
+    "email",
+    "phone_number",
+    "address",
+    "street_address",
+    "postal_code",
+    "national_id_number",
+    "passport_number",
+    "drivers_license_number",
+    "tax_id",
+    "iban",
+    "bank_account",
+    "payment_card",
+    "username",
+    "ip_address",
+    "password",
+    "api_key",
+    "access_token"
+  ],
+  "label_map": {
+    "person": "PERSON",
+    "full_name": "PERSON",
+    "first_name": "PERSON",
+    "last_name": "PERSON",
+    "date_of_birth": "DATE",
+    "email": "EMAIL",
+    "phone_number": "PHONE",
+    "address": "ADDRESS",
+    "street_address": "ADDRESS",
+    "postal_code": "ADDRESS",
+    "national_id_number": "GOV_ID",
+    "passport_number": "GOV_ID",
+    "drivers_license_number": "GOV_ID",
+    "tax_id": "GOV_ID",
+    "iban": "FINANCIAL",
+    "bank_account": "FINANCIAL",
+    "payment_card": "FINANCIAL",
+    "username": "USERNAME",
+    "ip_address": "IP",
+    "password": "SECRET",
+    "api_key": "SECRET",
+    "access_token": "SECRET"
+  },
+  "schema_descriptions": {},
+  "schema_sha256": "960bc2dea5e81fac1878ab929ecc9543dec5ed667492ef5af13601fbf35bfe36",
+  "checkpoint_limits": {
+    "max_width": 8
+  },
+  "chunks": {
+    "size_characters": 1200,
+    "overlap_characters": 120
+  },
+  "offline_flags": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1"
+  },
+  "model_file_bytes": 1244447065,
+  "model_file_bytes_scope": "Logical snapshot file bytes, following file symlinks; not allocated disk space",
+  "model_fingerprints_sha256": {
+    "config.json": "164f17362bcf9d114067d3465e7374bfdd79ce6b605acb745de5a49dabb9595c",
+    "model.safetensors": "0280f6f39f6012da50b6640bad438d9b7e763a1b0102094115d1b710c4dd79b6",
+    "tokenizer.json": "f6df10ec83bea993035b2dd7c39345a3d4fcf23421c2adb6cb4ffc1e6d1bc4b5"
+  },
+  "totals": {
+    "cases": 40,
+    "successful_cases": 40,
+    "errors": 0,
+    "expected": 40,
+    "masked": 40,
+    "exact": 40,
+    "full_masking_recall": 1.0,
+    "exact_boundary_recall": 1.0,
+    "keep_total": 0,
+    "overmasked": 0,
+    "labels": {
+      "PERSON": {
+        "total": 40,
+        "masked": 40,
+        "exact": 40
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "ru-celebrity-1-frame1",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Джон Уэйн",
+          "start": 0,
+          "end": 9,
+          "nonspace_covered": 8,
+          "nonspace_total": 8,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 9,
+          "label": "PERSON",
+          "score": 0.9945836663246155,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Джон Уэйн"
+        }
+      ],
+      "detection_seconds": 0.3167104299936909,
+      "cached_lookup_seconds": 2.124698949046433e-05,
+      "lang": "ru",
+      "group": "celebrity"
+    },
+    {
+      "id": "ru-celebrity-1-frame2",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Джон Уэйн",
+          "start": 0,
+          "end": 9,
+          "nonspace_covered": 8,
+          "nonspace_total": 8,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 9,
+          "label": "PERSON",
+          "score": 0.9971315860748291,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Джон Уэйн"
+        }
+      ],
+      "detection_seconds": 0.31665336999867577,
+      "cached_lookup_seconds": 1.806099317036569e-05,
+      "lang": "ru",
+      "group": "celebrity"
+    },
+    {
+      "id": "ru-invented-1-frame1",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Джон Облаколугов",
+          "start": 0,
+          "end": 16,
+          "nonspace_covered": 15,
+          "nonspace_total": 15,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "PERSON",
+          "score": 0.991154670715332,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Джон Облаколугов"
+        }
+      ],
+      "detection_seconds": 0.33499361100257374,
+      "cached_lookup_seconds": 1.9118990167044103e-05,
+      "lang": "ru",
+      "group": "invented"
+    },
+    {
+      "id": "ru-invented-1-frame2",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Джон Облаколугов",
+          "start": 0,
+          "end": 16,
+          "nonspace_covered": 15,
+          "nonspace_total": 15,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "PERSON",
+          "score": 0.9949755668640137,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Джон Облаколугов"
+        }
+      ],
+      "detection_seconds": 0.332413964002626,
+      "cached_lookup_seconds": 2.8983995434828103e-05,
+      "lang": "ru",
+      "group": "invented"
+    },
+    {
+      "id": "ru-homonym-1",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Джон Уэйн",
+          "start": 20,
+          "end": 29,
+          "nonspace_covered": 8,
+          "nonspace_total": 8,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 20,
+          "end": 29,
+          "label": "PERSON",
+          "score": 0.997297465801239,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Джон Уэйн"
+        }
+      ],
+      "detection_seconds": 0.40277300200250465,
+      "cached_lookup_seconds": 1.8134000129066408e-05,
+      "lang": "ru",
+      "group": "homonym"
+    },
+    {
+      "id": "ru-celebrity-2-frame1",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Альберт Эйнштейн",
+          "start": 0,
+          "end": 16,
+          "nonspace_covered": 15,
+          "nonspace_total": 15,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "PERSON",
+          "score": 0.9931789636611938,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Альберт Эйнштейн"
+        }
+      ],
+      "detection_seconds": 0.3222512850043131,
+      "cached_lookup_seconds": 1.84150121640414e-05,
+      "lang": "ru",
+      "group": "celebrity"
+    },
+    {
+      "id": "ru-celebrity-2-frame2",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Альберт Эйнштейн",
+          "start": 0,
+          "end": 16,
+          "nonspace_covered": 15,
+          "nonspace_total": 15,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "PERSON",
+          "score": 0.9961609840393066,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Альберт Эйнштейн"
+        }
+      ],
+      "detection_seconds": 0.3121943550067954,
+      "cached_lookup_seconds": 1.6408012015745044e-05,
+      "lang": "ru",
+      "group": "celebrity"
+    },
+    {
+      "id": "ru-invented-2-frame1",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Альберт Лугопёров",
+          "start": 0,
+          "end": 17,
+          "nonspace_covered": 16,
+          "nonspace_total": 16,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 17,
+          "label": "PERSON",
+          "score": 0.9934938549995422,
+          "sources": [
+            "ner"
+          ],
+          "reason": "first_name",
+          "text": "Альберт Лугопёров"
+        }
+      ],
+      "detection_seconds": 0.331659083996783,
+      "cached_lookup_seconds": 2.0132007193751633e-05,
+      "lang": "ru",
+      "group": "invented"
+    },
+    {
+      "id": "ru-invented-2-frame2",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Альберт Лугопёров",
+          "start": 0,
+          "end": 17,
+          "nonspace_covered": 16,
+          "nonspace_total": 16,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 17,
+          "label": "PERSON",
+          "score": 0.995215654373169,
+          "sources": [
+            "ner"
+          ],
+          "reason": "first_name",
+          "text": "Альберт Лугопёров"
+        }
+      ],
+      "detection_seconds": 0.3185360459901858,
+      "cached_lookup_seconds": 2.5626999558880925e-05,
+      "lang": "ru",
+      "group": "invented"
+    },
+    {
+      "id": "ru-homonym-2",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Альберт Эйнштейн",
+          "start": 20,
+          "end": 36,
+          "nonspace_covered": 15,
+          "nonspace_total": 15,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 20,
+          "end": 36,
+          "label": "PERSON",
+          "score": 0.9971233010292053,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Альберт Эйнштейн"
+        }
+      ],
+      "detection_seconds": 0.3411478969937889,
+      "cached_lookup_seconds": 2.3688000510446727e-05,
+      "lang": "ru",
+      "group": "homonym"
+    },
+    {
+      "id": "ru-celebrity-3-frame1",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Мэрилин Монро",
+          "start": 0,
+          "end": 13,
+          "nonspace_covered": 12,
+          "nonspace_total": 12,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 13,
+          "label": "PERSON",
+          "score": 0.9970507621765137,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Мэрилин Монро"
+        }
+      ],
+      "detection_seconds": 0.4149261580023449,
+      "cached_lookup_seconds": 5.0068003474734724e-05,
+      "lang": "ru",
+      "group": "celebrity"
+    },
+    {
+      "id": "ru-celebrity-3-frame2",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Мэрилин Монро",
+          "start": 0,
+          "end": 13,
+          "nonspace_covered": 12,
+          "nonspace_total": 12,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 13,
+          "label": "PERSON",
+          "score": 0.9979223608970642,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Мэрилин Монро"
+        }
+      ],
+      "detection_seconds": 0.39983359500183724,
+      "cached_lookup_seconds": 2.203999611083418e-05,
+      "lang": "ru",
+      "group": "celebrity"
+    },
+    {
+      "id": "ru-invented-3-frame1",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Мэрилин Облакосадова",
+          "start": 0,
+          "end": 20,
+          "nonspace_covered": 19,
+          "nonspace_total": 19,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "PERSON",
+          "score": 0.9918498992919922,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Мэрилин Облакосадова"
+        }
+      ],
+      "detection_seconds": 0.3770328639948275,
+      "cached_lookup_seconds": 1.9105005776509643e-05,
+      "lang": "ru",
+      "group": "invented"
+    },
+    {
+      "id": "ru-invented-3-frame2",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Мэрилин Облакосадова",
+          "start": 0,
+          "end": 20,
+          "nonspace_covered": 19,
+          "nonspace_total": 19,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "PERSON",
+          "score": 0.9970744848251343,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Мэрилин Облакосадова"
+        }
+      ],
+      "detection_seconds": 0.34925142300198786,
+      "cached_lookup_seconds": 1.7466009012423456e-05,
+      "lang": "ru",
+      "group": "invented"
+    },
+    {
+      "id": "ru-homonym-3",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Мэрилин Монро",
+          "start": 20,
+          "end": 33,
+          "nonspace_covered": 12,
+          "nonspace_total": 12,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 20,
+          "end": 33,
+          "label": "PERSON",
+          "score": 0.9976739287376404,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Мэрилин Монро"
+        }
+      ],
+      "detection_seconds": 0.35170252301031724,
+      "cached_lookup_seconds": 1.884599623735994e-05,
+      "lang": "ru",
+      "group": "homonym"
+    },
+    {
+      "id": "ru-celebrity-4-frame1",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Тейлор Свифт",
+          "start": 0,
+          "end": 12,
+          "nonspace_covered": 11,
+          "nonspace_total": 11,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 12,
+          "label": "PERSON",
+          "score": 0.9909658432006836,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Тейлор Свифт"
+        }
+      ],
+      "detection_seconds": 0.39750121399993077,
+      "cached_lookup_seconds": 1.9059007172472775e-05,
+      "lang": "ru",
+      "group": "celebrity"
+    },
+    {
+      "id": "ru-celebrity-4-frame2",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Тейлор Свифт",
+          "start": 0,
+          "end": 12,
+          "nonspace_covered": 11,
+          "nonspace_total": 11,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 12,
+          "label": "PERSON",
+          "score": 0.9970366954803467,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Тейлор Свифт"
+        }
+      ],
+      "detection_seconds": 0.40909210199606605,
+      "cached_lookup_seconds": 1.691700890660286e-05,
+      "lang": "ru",
+      "group": "celebrity"
+    },
+    {
+      "id": "ru-invented-4-frame1",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Тейлор Папоротникова",
+          "start": 0,
+          "end": 20,
+          "nonspace_covered": 19,
+          "nonspace_total": 19,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "PERSON",
+          "score": 0.9860650300979614,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Тейлор Папоротникова"
+        }
+      ],
+      "detection_seconds": 0.3826066269975854,
+      "cached_lookup_seconds": 1.968001015484333e-05,
+      "lang": "ru",
+      "group": "invented"
+    },
+    {
+      "id": "ru-invented-4-frame2",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Тейлор Папоротникова",
+          "start": 0,
+          "end": 20,
+          "nonspace_covered": 19,
+          "nonspace_total": 19,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "PERSON",
+          "score": 0.9962167143821716,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Тейлор Папоротникова"
+        }
+      ],
+      "detection_seconds": 0.33388121699681506,
+      "cached_lookup_seconds": 1.79089984158054e-05,
+      "lang": "ru",
+      "group": "invented"
+    },
+    {
+      "id": "ru-homonym-4",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Тейлор Свифт",
+          "start": 20,
+          "end": 32,
+          "nonspace_covered": 11,
+          "nonspace_total": 11,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 20,
+          "end": 32,
+          "label": "PERSON",
+          "score": 0.9975837469100952,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Тейлор Свифт"
+        }
+      ],
+      "detection_seconds": 0.4165128000022378,
+      "cached_lookup_seconds": 1.979799708351493e-05,
+      "lang": "ru",
+      "group": "homonym"
+    },
+    {
+      "id": "en-celebrity-1-frame1",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "John Wayne",
+          "start": 0,
+          "end": 10,
+          "nonspace_covered": 9,
+          "nonspace_total": 9,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "PERSON",
+          "score": 0.9923502802848816,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "John Wayne"
+        }
+      ],
+      "detection_seconds": 0.34817905200179666,
+      "cached_lookup_seconds": 2.235399733763188e-05,
+      "lang": "en",
+      "group": "celebrity"
+    },
+    {
+      "id": "en-celebrity-1-frame2",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "John Wayne",
+          "start": 0,
+          "end": 10,
+          "nonspace_covered": 9,
+          "nonspace_total": 9,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "PERSON",
+          "score": 0.9959606528282166,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "John Wayne"
+        }
+      ],
+      "detection_seconds": 0.33922410001105163,
+      "cached_lookup_seconds": 1.6617996152490377e-05,
+      "lang": "en",
+      "group": "celebrity"
+    },
+    {
+      "id": "en-invented-1-frame1",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "John Cloudmeadow",
+          "start": 0,
+          "end": 16,
+          "nonspace_covered": 15,
+          "nonspace_total": 15,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "PERSON",
+          "score": 0.993547260761261,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "John Cloudmeadow"
+        }
+      ],
+      "detection_seconds": 0.32124421501066536,
+      "cached_lookup_seconds": 3.132800338789821e-05,
+      "lang": "en",
+      "group": "invented"
+    },
+    {
+      "id": "en-invented-1-frame2",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "John Cloudmeadow",
+          "start": 0,
+          "end": 16,
+          "nonspace_covered": 15,
+          "nonspace_total": 15,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "PERSON",
+          "score": 0.9956576824188232,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "John Cloudmeadow"
+        }
+      ],
+      "detection_seconds": 0.3299795740022091,
+      "cached_lookup_seconds": 1.7461003153584898e-05,
+      "lang": "en",
+      "group": "invented"
+    },
+    {
+      "id": "en-homonym-1",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "John Wayne",
+          "start": 25,
+          "end": 35,
+          "nonspace_covered": 9,
+          "nonspace_total": 9,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 25,
+          "end": 35,
+          "label": "PERSON",
+          "score": 0.9956933856010437,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "John Wayne"
+        }
+      ],
+      "detection_seconds": 0.3477926750056213,
+      "cached_lookup_seconds": 1.7469996237196028e-05,
+      "lang": "en",
+      "group": "homonym"
+    },
+    {
+      "id": "en-celebrity-2-frame1",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Albert Einstein",
+          "start": 0,
+          "end": 15,
+          "nonspace_covered": 14,
+          "nonspace_total": 14,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 15,
+          "label": "PERSON",
+          "score": 0.9964237809181213,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Albert Einstein"
+        }
+      ],
+      "detection_seconds": 0.3371352260001004,
+      "cached_lookup_seconds": 2.2672000341117382e-05,
+      "lang": "en",
+      "group": "celebrity"
+    },
+    {
+      "id": "en-celebrity-2-frame2",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Albert Einstein",
+          "start": 0,
+          "end": 15,
+          "nonspace_covered": 14,
+          "nonspace_total": 14,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 15,
+          "label": "PERSON",
+          "score": 0.9970412850379944,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Albert Einstein"
+        }
+      ],
+      "detection_seconds": 0.44871733599575236,
+      "cached_lookup_seconds": 1.7386992112733424e-05,
+      "lang": "en",
+      "group": "celebrity"
+    },
+    {
+      "id": "en-invented-2-frame1",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Albert Meadowquill",
+          "start": 0,
+          "end": 18,
+          "nonspace_covered": 17,
+          "nonspace_total": 17,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 18,
+          "label": "PERSON",
+          "score": 0.9957844614982605,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Albert Meadowquill"
+        }
+      ],
+      "detection_seconds": 0.3291934629960451,
+      "cached_lookup_seconds": 2.479901013430208e-05,
+      "lang": "en",
+      "group": "invented"
+    },
+    {
+      "id": "en-invented-2-frame2",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Albert Meadowquill",
+          "start": 0,
+          "end": 18,
+          "nonspace_covered": 17,
+          "nonspace_total": 17,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 18,
+          "label": "PERSON",
+          "score": 0.9955669045448303,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Albert Meadowquill"
+        }
+      ],
+      "detection_seconds": 0.3986992639984237,
+      "cached_lookup_seconds": 1.663400325924158e-05,
+      "lang": "en",
+      "group": "invented"
+    },
+    {
+      "id": "en-homonym-2",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Albert Einstein",
+          "start": 25,
+          "end": 40,
+          "nonspace_covered": 14,
+          "nonspace_total": 14,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 25,
+          "end": 40,
+          "label": "PERSON",
+          "score": 0.9944981932640076,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Albert Einstein"
+        }
+      ],
+      "detection_seconds": 0.35646931700466666,
+      "cached_lookup_seconds": 1.7758007743395865e-05,
+      "lang": "en",
+      "group": "homonym"
+    },
+    {
+      "id": "en-celebrity-3-frame1",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Marilyn Monroe",
+          "start": 0,
+          "end": 14,
+          "nonspace_covered": 13,
+          "nonspace_total": 13,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 14,
+          "label": "PERSON",
+          "score": 0.9975984692573547,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Marilyn Monroe"
+        }
+      ],
+      "detection_seconds": 0.31643906800309196,
+      "cached_lookup_seconds": 1.8050996004603803e-05,
+      "lang": "en",
+      "group": "celebrity"
+    },
+    {
+      "id": "en-celebrity-3-frame2",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Marilyn Monroe",
+          "start": 0,
+          "end": 14,
+          "nonspace_covered": 13,
+          "nonspace_total": 13,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 14,
+          "label": "PERSON",
+          "score": 0.9979034662246704,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Marilyn Monroe"
+        }
+      ],
+      "detection_seconds": 0.3233786609926028,
+      "cached_lookup_seconds": 1.74770102603361e-05,
+      "lang": "en",
+      "group": "celebrity"
+    },
+    {
+      "id": "en-invented-3-frame1",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Marilyn Cloudgarden",
+          "start": 0,
+          "end": 19,
+          "nonspace_covered": 18,
+          "nonspace_total": 18,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 19,
+          "label": "PERSON",
+          "score": 0.9950346946716309,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Marilyn Cloudgarden"
+        }
+      ],
+      "detection_seconds": 0.325354807995609,
+      "cached_lookup_seconds": 1.646399323362857e-05,
+      "lang": "en",
+      "group": "invented"
+    },
+    {
+      "id": "en-invented-3-frame2",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Marilyn Cloudgarden",
+          "start": 0,
+          "end": 19,
+          "nonspace_covered": 18,
+          "nonspace_total": 18,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 19,
+          "label": "PERSON",
+          "score": 0.9971038699150085,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Marilyn Cloudgarden"
+        }
+      ],
+      "detection_seconds": 0.3283274050045293,
+      "cached_lookup_seconds": 1.7676007701084018e-05,
+      "lang": "en",
+      "group": "invented"
+    },
+    {
+      "id": "en-homonym-3",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Marilyn Monroe",
+          "start": 25,
+          "end": 39,
+          "nonspace_covered": 13,
+          "nonspace_total": 13,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 25,
+          "end": 39,
+          "label": "PERSON",
+          "score": 0.9952101111412048,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Marilyn Monroe"
+        }
+      ],
+      "detection_seconds": 0.431042948999675,
+      "cached_lookup_seconds": 2.4477994884364307e-05,
+      "lang": "en",
+      "group": "homonym"
+    },
+    {
+      "id": "en-celebrity-4-frame1",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Taylor Swift",
+          "start": 0,
+          "end": 12,
+          "nonspace_covered": 11,
+          "nonspace_total": 11,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 12,
+          "label": "PERSON",
+          "score": 0.9947673082351685,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Taylor Swift"
+        }
+      ],
+      "detection_seconds": 0.3312918500014348,
+      "cached_lookup_seconds": 1.67780090123415e-05,
+      "lang": "en",
+      "group": "celebrity"
+    },
+    {
+      "id": "en-celebrity-4-frame2",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Taylor Swift",
+          "start": 0,
+          "end": 12,
+          "nonspace_covered": 11,
+          "nonspace_total": 11,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 12,
+          "label": "PERSON",
+          "score": 0.9963570237159729,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Taylor Swift"
+        }
+      ],
+      "detection_seconds": 0.3271992389927618,
+      "cached_lookup_seconds": 2.2787004127167165e-05,
+      "lang": "en",
+      "group": "celebrity"
+    },
+    {
+      "id": "en-invented-4-frame1",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Taylor Fernwhistle",
+          "start": 0,
+          "end": 18,
+          "nonspace_covered": 17,
+          "nonspace_total": 17,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 18,
+          "label": "PERSON",
+          "score": 0.9905902147293091,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Taylor Fernwhistle"
+        }
+      ],
+      "detection_seconds": 0.35364893000223674,
+      "cached_lookup_seconds": 1.8610997358337045e-05,
+      "lang": "en",
+      "group": "invented"
+    },
+    {
+      "id": "en-invented-4-frame2",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Taylor Fernwhistle",
+          "start": 0,
+          "end": 18,
+          "nonspace_covered": 17,
+          "nonspace_total": 17,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 18,
+          "label": "PERSON",
+          "score": 0.9897330403327942,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Taylor Fernwhistle"
+        }
+      ],
+      "detection_seconds": 0.3106215369916754,
+      "cached_lookup_seconds": 1.6883001080714166e-05,
+      "lang": "en",
+      "group": "invented"
+    },
+    {
+      "id": "en-homonym-4",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Taylor Swift",
+          "start": 25,
+          "end": 37,
+          "nonspace_covered": 11,
+          "nonspace_total": 11,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 25,
+          "end": 37,
+          "label": "PERSON",
+          "score": 0.9942949414253235,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Taylor Swift"
+        },
+        {
+          "start": 59,
+          "end": 68,
+          "label": "PERSON",
+          "score": 0.35460108518600464,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "celebrity"
+        }
+      ],
+      "detection_seconds": 0.33294508600374684,
+      "cached_lookup_seconds": 2.75859929388389e-05,
+      "lang": "en",
+      "group": "homonym"
+    }
+  ],
+  "peak_rss": {
+    "available": true,
+    "value": 3101356032,
+    "unit": "bytes",
+    "scope": "process lifetime high-water mark"
+  },
+  "languages": {
+    "en": {
+      "cases": 20,
+      "successful_cases": 20,
+      "errors": 0,
+      "expected": 20,
+      "masked": 20,
+      "exact": 20,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 0,
+      "overmasked": 0,
+      "labels": {
+        "PERSON": {
+          "total": 20,
+          "masked": 20,
+          "exact": 20
+        }
+      }
+    },
+    "ru": {
+      "cases": 20,
+      "successful_cases": 20,
+      "errors": 0,
+      "expected": 20,
+      "masked": 20,
+      "exact": 20,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 0,
+      "overmasked": 0,
+      "labels": {
+        "PERSON": {
+          "total": 20,
+          "masked": 20,
+          "exact": 20
+        }
+      }
+    }
+  },
+  "groups": {
+    "celebrity": {
+      "cases": 16,
+      "successful_cases": 16,
+      "errors": 0,
+      "expected": 16,
+      "masked": 16,
+      "exact": 16,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 0,
+      "overmasked": 0,
+      "labels": {
+        "PERSON": {
+          "total": 16,
+          "masked": 16,
+          "exact": 16
+        }
+      }
+    },
+    "homonym": {
+      "cases": 8,
+      "successful_cases": 8,
+      "errors": 0,
+      "expected": 8,
+      "masked": 8,
+      "exact": 8,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 0,
+      "overmasked": 0,
+      "labels": {
+        "PERSON": {
+          "total": 8,
+          "masked": 8,
+          "exact": 8
+        }
+      }
+    },
+    "invented": {
+      "cases": 16,
+      "successful_cases": 16,
+      "errors": 0,
+      "expected": 16,
+      "masked": 16,
+      "exact": 16,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 0,
+      "overmasked": 0,
+      "labels": {
+        "PERSON": {
+          "total": 16,
+          "masked": 16,
+          "exact": 16
+        }
+      }
+    }
+  },
+  "timings": {
+    "uncached_detection": {
+      "samples": 40,
+      "total_seconds": 14.098557322009583,
+      "median_seconds": 0.33606441850133706,
+      "p95_seconds": 0.4165128000022378
+    },
+    "first_case": {
+      "samples": 1,
+      "total_seconds": 0.3167104299936909,
+      "median_seconds": 0.3167104299936909,
+      "p95_seconds": 0.3167104299936909
+    },
+    "warm_subsequent_cases": {
+      "samples": 39,
+      "total_seconds": 13.781846892015892,
+      "median_seconds": 0.3371352260001004,
+      "p95_seconds": 0.431042948999675
+    },
+    "cached_lookup": {
+      "samples": 40,
+      "total_seconds": 0.0008319750486407429,
+      "median_seconds": 1.8728496797848493e-05,
+      "p95_seconds": 2.8983995434828103e-05
+    }
+  }
+}

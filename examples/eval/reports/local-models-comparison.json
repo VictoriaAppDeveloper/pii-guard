@@ -1,0 +1,2030 @@
+{
+  "date": "2026-11-16",
+  "notes": [
+    "CPU, FP32, production NER schema, threshold 0.35; no fine-tuning or calibration.",
+    "Full-mask and exact-boundary metrics ignore predicted label; all occurrences must pass.",
+    "Keep-fragment checks are sparse, not precision; no F1 reported.",
+    "Missing OTHER labels confound claims about sensitive prose capability and training needs.",
+    "Historical Gemma reports share corpus hashes but are not new timing or new RU/EN/PL results."
+  ],
+  "current_runs": [
+    {
+      "report": "local-models-adversarial-multi.json",
+      "corpus_sha256": "edf5b26cf65051ad222083214ec4c6f9232acee8f364b4b685745ebfa034eeb2",
+      "backend": "gliner2",
+      "regex_enabled": true,
+      "totals": {
+        "cases": 261,
+        "successful_cases": 261,
+        "errors": 0,
+        "expected": 269,
+        "masked": 258,
+        "exact": 252,
+        "full_masking_recall": 0.9591078066914498,
+        "exact_boundary_recall": 0.9368029739776952,
+        "keep_total": 241,
+        "overmasked": 18,
+        "labels": {
+          "ADDRESS": {
+            "total": 12,
+            "masked": 10,
+            "exact": 10
+          },
+          "DATE": {
+            "total": 11,
+            "masked": 11,
+            "exact": 11
+          },
+          "EMAIL": {
+            "total": 25,
+            "masked": 25,
+            "exact": 24
+          },
+          "FINANCIAL": {
+            "total": 20,
+            "masked": 20,
+            "exact": 20
+          },
+          "GOV_ID": {
+            "total": 94,
+            "masked": 94,
+            "exact": 94
+          },
+          "IP": {
+            "total": 5,
+            "masked": 5,
+            "exact": 5
+          },
+          "OTHER": {
+            "total": 21,
+            "masked": 16,
+            "exact": 16
+          },
+          "PERSON": {
+            "total": 21,
+            "masked": 17,
+            "exact": 13
+          },
+          "PHONE": {
+            "total": 17,
+            "masked": 17,
+            "exact": 17
+          },
+          "SECRET": {
+            "total": 35,
+            "masked": 35,
+            "exact": 34
+          },
+          "USERNAME": {
+            "total": 8,
+            "masked": 8,
+            "exact": 8
+          }
+        }
+      },
+      "languages": {
+        "unspecified": {
+          "cases": 261,
+          "successful_cases": 261,
+          "errors": 0,
+          "expected": 269,
+          "masked": 258,
+          "exact": 252,
+          "full_masking_recall": 0.9591078066914498,
+          "exact_boundary_recall": 0.9368029739776952,
+          "keep_total": 241,
+          "overmasked": 18,
+          "labels": {
+            "ADDRESS": {
+              "total": 12,
+              "masked": 10,
+              "exact": 10
+            },
+            "DATE": {
+              "total": 11,
+              "masked": 11,
+              "exact": 11
+            },
+            "EMAIL": {
+              "total": 25,
+              "masked": 25,
+              "exact": 24
+            },
+            "FINANCIAL": {
+              "total": 20,
+              "masked": 20,
+              "exact": 20
+            },
+            "GOV_ID": {
+              "total": 94,
+              "masked": 94,
+              "exact": 94
+            },
+            "IP": {
+              "total": 5,
+              "masked": 5,
+              "exact": 5
+            },
+            "OTHER": {
+              "total": 21,
+              "masked": 16,
+              "exact": 16
+            },
+            "PERSON": {
+              "total": 21,
+              "masked": 17,
+              "exact": 13
+            },
+            "PHONE": {
+              "total": 17,
+              "masked": 17,
+              "exact": 17
+            },
+            "SECRET": {
+              "total": 35,
+              "masked": 35,
+              "exact": 34
+            },
+            "USERNAME": {
+              "total": 8,
+              "masked": 8,
+              "exact": 8
+            }
+          }
+        }
+      },
+      "timings": {
+        "samples": 261,
+        "total_seconds": 50.60765045695007,
+        "median_seconds": 0.15978974499739707,
+        "p95_seconds": 0.23276998099754564
+      },
+      "warmup_load_seconds": 7.498556182006723,
+      "peak_rss": {
+        "available": true,
+        "value": 3090235392,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      }
+    },
+    {
+      "report": "local-models-adversarial-pii.json",
+      "corpus_sha256": "edf5b26cf65051ad222083214ec4c6f9232acee8f364b4b685745ebfa034eeb2",
+      "backend": "gliner2",
+      "regex_enabled": true,
+      "totals": {
+        "cases": 261,
+        "successful_cases": 261,
+        "errors": 0,
+        "expected": 269,
+        "masked": 264,
+        "exact": 261,
+        "full_masking_recall": 0.9814126394052045,
+        "exact_boundary_recall": 0.9702602230483272,
+        "keep_total": 241,
+        "overmasked": 16,
+        "labels": {
+          "ADDRESS": {
+            "total": 12,
+            "masked": 12,
+            "exact": 12
+          },
+          "DATE": {
+            "total": 11,
+            "masked": 11,
+            "exact": 10
+          },
+          "EMAIL": {
+            "total": 25,
+            "masked": 25,
+            "exact": 24
+          },
+          "FINANCIAL": {
+            "total": 20,
+            "masked": 20,
+            "exact": 20
+          },
+          "GOV_ID": {
+            "total": 94,
+            "masked": 94,
+            "exact": 94
+          },
+          "IP": {
+            "total": 5,
+            "masked": 5,
+            "exact": 5
+          },
+          "OTHER": {
+            "total": 21,
+            "masked": 17,
+            "exact": 17
+          },
+          "PERSON": {
+            "total": 21,
+            "masked": 20,
+            "exact": 20
+          },
+          "PHONE": {
+            "total": 17,
+            "masked": 17,
+            "exact": 17
+          },
+          "SECRET": {
+            "total": 35,
+            "masked": 35,
+            "exact": 34
+          },
+          "USERNAME": {
+            "total": 8,
+            "masked": 8,
+            "exact": 8
+          }
+        }
+      },
+      "languages": {
+        "unspecified": {
+          "cases": 261,
+          "successful_cases": 261,
+          "errors": 0,
+          "expected": 269,
+          "masked": 264,
+          "exact": 261,
+          "full_masking_recall": 0.9814126394052045,
+          "exact_boundary_recall": 0.9702602230483272,
+          "keep_total": 241,
+          "overmasked": 16,
+          "labels": {
+            "ADDRESS": {
+              "total": 12,
+              "masked": 12,
+              "exact": 12
+            },
+            "DATE": {
+              "total": 11,
+              "masked": 11,
+              "exact": 10
+            },
+            "EMAIL": {
+              "total": 25,
+              "masked": 25,
+              "exact": 24
+            },
+            "FINANCIAL": {
+              "total": 20,
+              "masked": 20,
+              "exact": 20
+            },
+            "GOV_ID": {
+              "total": 94,
+              "masked": 94,
+              "exact": 94
+            },
+            "IP": {
+              "total": 5,
+              "masked": 5,
+              "exact": 5
+            },
+            "OTHER": {
+              "total": 21,
+              "masked": 17,
+              "exact": 17
+            },
+            "PERSON": {
+              "total": 21,
+              "masked": 20,
+              "exact": 20
+            },
+            "PHONE": {
+              "total": 17,
+              "masked": 17,
+              "exact": 17
+            },
+            "SECRET": {
+              "total": 35,
+              "masked": 35,
+              "exact": 34
+            },
+            "USERNAME": {
+              "total": 8,
+              "masked": 8,
+              "exact": 8
+            }
+          }
+        }
+      },
+      "timings": {
+        "samples": 261,
+        "total_seconds": 50.797494964979705,
+        "median_seconds": 0.16456314399692928,
+        "p95_seconds": 0.22896720800054027
+      },
+      "warmup_load_seconds": 8.19192344199837,
+      "peak_rss": {
+        "available": true,
+        "value": 3096174592,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      }
+    },
+    {
+      "report": "local-models-holdout-multi.json",
+      "corpus_sha256": "0adba6393cd3cf59159d49bafec860f89bf9c51f19d1196043269bb970b1fb0c",
+      "backend": "gliner2",
+      "regex_enabled": true,
+      "totals": {
+        "cases": 32,
+        "successful_cases": 32,
+        "errors": 0,
+        "expected": 27,
+        "masked": 16,
+        "exact": 15,
+        "full_masking_recall": 0.5925925925925926,
+        "exact_boundary_recall": 0.5555555555555556,
+        "keep_total": 35,
+        "overmasked": 6,
+        "labels": {
+          "ADDRESS": {
+            "total": 1,
+            "masked": 1,
+            "exact": 1
+          },
+          "DATE": {
+            "total": 1,
+            "masked": 1,
+            "exact": 1
+          },
+          "EMAIL": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "FINANCIAL": {
+            "total": 1,
+            "masked": 0,
+            "exact": 0
+          },
+          "GOV_ID": {
+            "total": 1,
+            "masked": 1,
+            "exact": 1
+          },
+          "IP": {
+            "total": 2,
+            "masked": 2,
+            "exact": 2
+          },
+          "OTHER": {
+            "total": 11,
+            "masked": 1,
+            "exact": 1
+          },
+          "PERSON": {
+            "total": 2,
+            "masked": 2,
+            "exact": 1
+          },
+          "SECRET": {
+            "total": 5,
+            "masked": 5,
+            "exact": 5
+          }
+        }
+      },
+      "languages": {
+        "unspecified": {
+          "cases": 32,
+          "successful_cases": 32,
+          "errors": 0,
+          "expected": 27,
+          "masked": 16,
+          "exact": 15,
+          "full_masking_recall": 0.5925925925925926,
+          "exact_boundary_recall": 0.5555555555555556,
+          "keep_total": 35,
+          "overmasked": 6,
+          "labels": {
+            "ADDRESS": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "DATE": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "EMAIL": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            },
+            "FINANCIAL": {
+              "total": 1,
+              "masked": 0,
+              "exact": 0
+            },
+            "GOV_ID": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "IP": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 11,
+              "masked": 1,
+              "exact": 1
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 5,
+              "masked": 5,
+              "exact": 5
+            }
+          }
+        }
+      },
+      "timings": {
+        "samples": 32,
+        "total_seconds": 5.35120979698695,
+        "median_seconds": 0.15953934950084658,
+        "p95_seconds": 0.20914829600224039
+      },
+      "warmup_load_seconds": 7.683938294001564,
+      "peak_rss": {
+        "available": true,
+        "value": 3088285696,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      }
+    },
+    {
+      "report": "local-models-holdout-pii.json",
+      "corpus_sha256": "0adba6393cd3cf59159d49bafec860f89bf9c51f19d1196043269bb970b1fb0c",
+      "backend": "gliner2",
+      "regex_enabled": true,
+      "totals": {
+        "cases": 32,
+        "successful_cases": 32,
+        "errors": 0,
+        "expected": 27,
+        "masked": 16,
+        "exact": 16,
+        "full_masking_recall": 0.5925925925925926,
+        "exact_boundary_recall": 0.5925925925925926,
+        "keep_total": 35,
+        "overmasked": 4,
+        "labels": {
+          "ADDRESS": {
+            "total": 1,
+            "masked": 1,
+            "exact": 1
+          },
+          "DATE": {
+            "total": 1,
+            "masked": 1,
+            "exact": 1
+          },
+          "EMAIL": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "FINANCIAL": {
+            "total": 1,
+            "masked": 0,
+            "exact": 0
+          },
+          "GOV_ID": {
+            "total": 1,
+            "masked": 1,
+            "exact": 1
+          },
+          "IP": {
+            "total": 2,
+            "masked": 2,
+            "exact": 2
+          },
+          "OTHER": {
+            "total": 11,
+            "masked": 1,
+            "exact": 1
+          },
+          "PERSON": {
+            "total": 2,
+            "masked": 2,
+            "exact": 2
+          },
+          "SECRET": {
+            "total": 5,
+            "masked": 5,
+            "exact": 5
+          }
+        }
+      },
+      "languages": {
+        "unspecified": {
+          "cases": 32,
+          "successful_cases": 32,
+          "errors": 0,
+          "expected": 27,
+          "masked": 16,
+          "exact": 16,
+          "full_masking_recall": 0.5925925925925926,
+          "exact_boundary_recall": 0.5925925925925926,
+          "keep_total": 35,
+          "overmasked": 4,
+          "labels": {
+            "ADDRESS": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "DATE": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "EMAIL": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            },
+            "FINANCIAL": {
+              "total": 1,
+              "masked": 0,
+              "exact": 0
+            },
+            "GOV_ID": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "IP": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 11,
+              "masked": 1,
+              "exact": 1
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "SECRET": {
+              "total": 5,
+              "masked": 5,
+              "exact": 5
+            }
+          }
+        }
+      },
+      "timings": {
+        "samples": 32,
+        "total_seconds": 4.747497739022947,
+        "median_seconds": 0.1459958635023213,
+        "p95_seconds": 0.15716239999892423
+      },
+      "warmup_load_seconds": 8.037244113002089,
+      "peak_rss": {
+        "available": true,
+        "value": 3093479424,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      }
+    },
+    {
+      "report": "local-models-regression-adversarial-regex.json",
+      "corpus_sha256": "edf5b26cf65051ad222083214ec4c6f9232acee8f364b4b685745ebfa034eeb2",
+      "backend": "regex",
+      "regex_enabled": true,
+      "totals": {
+        "cases": 261,
+        "successful_cases": 261,
+        "errors": 0,
+        "expected": 269,
+        "masked": 221,
+        "exact": 219,
+        "full_masking_recall": 0.8215613382899628,
+        "exact_boundary_recall": 0.8141263940520446,
+        "keep_total": 241,
+        "overmasked": 1,
+        "labels": {
+          "ADDRESS": {
+            "total": 12,
+            "masked": 1,
+            "exact": 1
+          },
+          "DATE": {
+            "total": 11,
+            "masked": 0,
+            "exact": 0
+          },
+          "EMAIL": {
+            "total": 25,
+            "masked": 25,
+            "exact": 24
+          },
+          "FINANCIAL": {
+            "total": 20,
+            "masked": 20,
+            "exact": 20
+          },
+          "GOV_ID": {
+            "total": 94,
+            "masked": 94,
+            "exact": 94
+          },
+          "IP": {
+            "total": 5,
+            "masked": 5,
+            "exact": 5
+          },
+          "OTHER": {
+            "total": 21,
+            "masked": 16,
+            "exact": 16
+          },
+          "PERSON": {
+            "total": 21,
+            "masked": 0,
+            "exact": 0
+          },
+          "PHONE": {
+            "total": 17,
+            "masked": 17,
+            "exact": 17
+          },
+          "SECRET": {
+            "total": 35,
+            "masked": 35,
+            "exact": 34
+          },
+          "USERNAME": {
+            "total": 8,
+            "masked": 8,
+            "exact": 8
+          }
+        }
+      },
+      "languages": {
+        "unspecified": {
+          "cases": 261,
+          "successful_cases": 261,
+          "errors": 0,
+          "expected": 269,
+          "masked": 221,
+          "exact": 219,
+          "full_masking_recall": 0.8215613382899628,
+          "exact_boundary_recall": 0.8141263940520446,
+          "keep_total": 241,
+          "overmasked": 1,
+          "labels": {
+            "ADDRESS": {
+              "total": 12,
+              "masked": 1,
+              "exact": 1
+            },
+            "DATE": {
+              "total": 11,
+              "masked": 0,
+              "exact": 0
+            },
+            "EMAIL": {
+              "total": 25,
+              "masked": 25,
+              "exact": 24
+            },
+            "FINANCIAL": {
+              "total": 20,
+              "masked": 20,
+              "exact": 20
+            },
+            "GOV_ID": {
+              "total": 94,
+              "masked": 94,
+              "exact": 94
+            },
+            "IP": {
+              "total": 5,
+              "masked": 5,
+              "exact": 5
+            },
+            "OTHER": {
+              "total": 21,
+              "masked": 16,
+              "exact": 16
+            },
+            "PERSON": {
+              "total": 21,
+              "masked": 0,
+              "exact": 0
+            },
+            "PHONE": {
+              "total": 17,
+              "masked": 17,
+              "exact": 17
+            },
+            "SECRET": {
+              "total": 35,
+              "masked": 35,
+              "exact": 34
+            },
+            "USERNAME": {
+              "total": 8,
+              "masked": 8,
+              "exact": 8
+            }
+          }
+        }
+      },
+      "timings": {
+        "samples": 261,
+        "total_seconds": 0.11599254803149961,
+        "median_seconds": 0.00026036499912152067,
+        "p95_seconds": 0.0008269489990198053
+      },
+      "warmup_load_seconds": null,
+      "peak_rss": {
+        "available": true,
+        "value": 31756288,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      }
+    },
+    {
+      "report": "local-models-regression-holdout-regex.json",
+      "corpus_sha256": "0adba6393cd3cf59159d49bafec860f89bf9c51f19d1196043269bb970b1fb0c",
+      "backend": "regex",
+      "regex_enabled": true,
+      "totals": {
+        "cases": 32,
+        "successful_cases": 32,
+        "errors": 0,
+        "expected": 27,
+        "masked": 12,
+        "exact": 12,
+        "full_masking_recall": 0.4444444444444444,
+        "exact_boundary_recall": 0.4444444444444444,
+        "keep_total": 35,
+        "overmasked": 0,
+        "labels": {
+          "ADDRESS": {
+            "total": 1,
+            "masked": 0,
+            "exact": 0
+          },
+          "DATE": {
+            "total": 1,
+            "masked": 0,
+            "exact": 0
+          },
+          "EMAIL": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "FINANCIAL": {
+            "total": 1,
+            "masked": 0,
+            "exact": 0
+          },
+          "GOV_ID": {
+            "total": 1,
+            "masked": 1,
+            "exact": 1
+          },
+          "IP": {
+            "total": 2,
+            "masked": 2,
+            "exact": 2
+          },
+          "OTHER": {
+            "total": 11,
+            "masked": 1,
+            "exact": 1
+          },
+          "PERSON": {
+            "total": 2,
+            "masked": 0,
+            "exact": 0
+          },
+          "SECRET": {
+            "total": 5,
+            "masked": 5,
+            "exact": 5
+          }
+        }
+      },
+      "languages": {
+        "unspecified": {
+          "cases": 32,
+          "successful_cases": 32,
+          "errors": 0,
+          "expected": 27,
+          "masked": 12,
+          "exact": 12,
+          "full_masking_recall": 0.4444444444444444,
+          "exact_boundary_recall": 0.4444444444444444,
+          "keep_total": 35,
+          "overmasked": 0,
+          "labels": {
+            "ADDRESS": {
+              "total": 1,
+              "masked": 0,
+              "exact": 0
+            },
+            "DATE": {
+              "total": 1,
+              "masked": 0,
+              "exact": 0
+            },
+            "EMAIL": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            },
+            "FINANCIAL": {
+              "total": 1,
+              "masked": 0,
+              "exact": 0
+            },
+            "GOV_ID": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "IP": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "OTHER": {
+              "total": 11,
+              "masked": 1,
+              "exact": 1
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 0,
+              "exact": 0
+            },
+            "SECRET": {
+              "total": 5,
+              "masked": 5,
+              "exact": 5
+            }
+          }
+        }
+      },
+      "timings": {
+        "samples": 32,
+        "total_seconds": 0.006044430010661017,
+        "median_seconds": 0.0001655945015954785,
+        "p95_seconds": 0.00040184300451073796
+      },
+      "warmup_load_seconds": null,
+      "peak_rss": {
+        "available": true,
+        "value": 29687808,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      }
+    },
+    {
+      "report": "local-models-v1-multi-only.json",
+      "corpus_sha256": "42824a3652e18285ce9adc6b7709ad7035b6ce7a7582b8f0403da6f0acadaad9",
+      "backend": "gliner2",
+      "regex_enabled": false,
+      "totals": {
+        "cases": 48,
+        "successful_cases": 48,
+        "errors": 0,
+        "expected": 42,
+        "masked": 22,
+        "exact": 18,
+        "full_masking_recall": 0.5238095238095238,
+        "exact_boundary_recall": 0.42857142857142855,
+        "keep_total": 57,
+        "overmasked": 8,
+        "labels": {
+          "ADDRESS": {
+            "total": 6,
+            "masked": 1,
+            "exact": 1
+          },
+          "EMAIL": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "GOV_ID": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "OTHER": {
+            "total": 15,
+            "masked": 0,
+            "exact": 0
+          },
+          "PERSON": {
+            "total": 9,
+            "masked": 9,
+            "exact": 5
+          },
+          "PHONE": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "SECRET": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 16,
+          "successful_cases": 16,
+          "errors": 0,
+          "expected": 14,
+          "masked": 7,
+          "exact": 5,
+          "full_masking_recall": 0.5,
+          "exact_boundary_recall": 0.35714285714285715,
+          "keep_total": 19,
+          "overmasked": 3,
+          "labels": {
+            "ADDRESS": {
+              "total": 2,
+              "masked": 0,
+              "exact": 0
+            },
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "GOV_ID": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 5,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 3,
+              "masked": 3,
+              "exact": 1
+            },
+            "PHONE": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        },
+        "pl": {
+          "cases": 16,
+          "successful_cases": 16,
+          "errors": 0,
+          "expected": 14,
+          "masked": 8,
+          "exact": 6,
+          "full_masking_recall": 0.5714285714285714,
+          "exact_boundary_recall": 0.42857142857142855,
+          "keep_total": 19,
+          "overmasked": 4,
+          "labels": {
+            "ADDRESS": {
+              "total": 2,
+              "masked": 1,
+              "exact": 1
+            },
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "GOV_ID": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 5,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 3,
+              "masked": 3,
+              "exact": 1
+            },
+            "PHONE": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        },
+        "ru": {
+          "cases": 16,
+          "successful_cases": 16,
+          "errors": 0,
+          "expected": 14,
+          "masked": 7,
+          "exact": 7,
+          "full_masking_recall": 0.5,
+          "exact_boundary_recall": 0.5,
+          "keep_total": 19,
+          "overmasked": 1,
+          "labels": {
+            "ADDRESS": {
+              "total": 2,
+              "masked": 0,
+              "exact": 0
+            },
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "GOV_ID": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 5,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            },
+            "PHONE": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        }
+      },
+      "timings": {
+        "samples": 48,
+        "total_seconds": 8.201629264993244,
+        "median_seconds": 0.15995798699805164,
+        "p95_seconds": 0.22072080399811966
+      },
+      "warmup_load_seconds": 7.637138106001657,
+      "peak_rss": {
+        "available": true,
+        "value": 3093581824,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      }
+    },
+    {
+      "report": "local-models-v1-multi.json",
+      "corpus_sha256": "42824a3652e18285ce9adc6b7709ad7035b6ce7a7582b8f0403da6f0acadaad9",
+      "backend": "gliner2",
+      "regex_enabled": true,
+      "totals": {
+        "cases": 48,
+        "successful_cases": 48,
+        "errors": 0,
+        "expected": 42,
+        "masked": 22,
+        "exact": 17,
+        "full_masking_recall": 0.5238095238095238,
+        "exact_boundary_recall": 0.40476190476190477,
+        "keep_total": 57,
+        "overmasked": 8,
+        "labels": {
+          "ADDRESS": {
+            "total": 6,
+            "masked": 1,
+            "exact": 1
+          },
+          "EMAIL": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "GOV_ID": {
+            "total": 3,
+            "masked": 3,
+            "exact": 2
+          },
+          "OTHER": {
+            "total": 15,
+            "masked": 0,
+            "exact": 0
+          },
+          "PERSON": {
+            "total": 9,
+            "masked": 9,
+            "exact": 5
+          },
+          "PHONE": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "SECRET": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 16,
+          "successful_cases": 16,
+          "errors": 0,
+          "expected": 14,
+          "masked": 7,
+          "exact": 5,
+          "full_masking_recall": 0.5,
+          "exact_boundary_recall": 0.35714285714285715,
+          "keep_total": 19,
+          "overmasked": 3,
+          "labels": {
+            "ADDRESS": {
+              "total": 2,
+              "masked": 0,
+              "exact": 0
+            },
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "GOV_ID": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 5,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 3,
+              "masked": 3,
+              "exact": 1
+            },
+            "PHONE": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        },
+        "pl": {
+          "cases": 16,
+          "successful_cases": 16,
+          "errors": 0,
+          "expected": 14,
+          "masked": 8,
+          "exact": 6,
+          "full_masking_recall": 0.5714285714285714,
+          "exact_boundary_recall": 0.42857142857142855,
+          "keep_total": 19,
+          "overmasked": 4,
+          "labels": {
+            "ADDRESS": {
+              "total": 2,
+              "masked": 1,
+              "exact": 1
+            },
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "GOV_ID": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 5,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 3,
+              "masked": 3,
+              "exact": 1
+            },
+            "PHONE": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        },
+        "ru": {
+          "cases": 16,
+          "successful_cases": 16,
+          "errors": 0,
+          "expected": 14,
+          "masked": 7,
+          "exact": 6,
+          "full_masking_recall": 0.5,
+          "exact_boundary_recall": 0.42857142857142855,
+          "keep_total": 19,
+          "overmasked": 1,
+          "labels": {
+            "ADDRESS": {
+              "total": 2,
+              "masked": 0,
+              "exact": 0
+            },
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "GOV_ID": {
+              "total": 1,
+              "masked": 1,
+              "exact": 0
+            },
+            "OTHER": {
+              "total": 5,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            },
+            "PHONE": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        }
+      },
+      "timings": {
+        "samples": 48,
+        "total_seconds": 8.389182504994096,
+        "median_seconds": 0.16890618300021742,
+        "p95_seconds": 0.22799624400067842
+      },
+      "warmup_load_seconds": 13.057463145996735,
+      "peak_rss": {
+        "available": true,
+        "value": 3107987456,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      }
+    },
+    {
+      "report": "local-models-v1-pii-only.json",
+      "corpus_sha256": "42824a3652e18285ce9adc6b7709ad7035b6ce7a7582b8f0403da6f0acadaad9",
+      "backend": "gliner2",
+      "regex_enabled": false,
+      "totals": {
+        "cases": 48,
+        "successful_cases": 48,
+        "errors": 0,
+        "expected": 42,
+        "masked": 22,
+        "exact": 22,
+        "full_masking_recall": 0.5238095238095238,
+        "exact_boundary_recall": 0.5238095238095238,
+        "keep_total": 57,
+        "overmasked": 4,
+        "labels": {
+          "ADDRESS": {
+            "total": 6,
+            "masked": 2,
+            "exact": 2
+          },
+          "EMAIL": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "GOV_ID": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "OTHER": {
+            "total": 15,
+            "masked": 0,
+            "exact": 0
+          },
+          "PERSON": {
+            "total": 9,
+            "masked": 8,
+            "exact": 8
+          },
+          "PHONE": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "SECRET": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 16,
+          "successful_cases": 16,
+          "errors": 0,
+          "expected": 14,
+          "masked": 8,
+          "exact": 8,
+          "full_masking_recall": 0.5714285714285714,
+          "exact_boundary_recall": 0.5714285714285714,
+          "keep_total": 19,
+          "overmasked": 1,
+          "labels": {
+            "ADDRESS": {
+              "total": 2,
+              "masked": 1,
+              "exact": 1
+            },
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "GOV_ID": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 5,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            },
+            "PHONE": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        },
+        "pl": {
+          "cases": 16,
+          "successful_cases": 16,
+          "errors": 0,
+          "expected": 14,
+          "masked": 8,
+          "exact": 8,
+          "full_masking_recall": 0.5714285714285714,
+          "exact_boundary_recall": 0.5714285714285714,
+          "keep_total": 19,
+          "overmasked": 2,
+          "labels": {
+            "ADDRESS": {
+              "total": 2,
+              "masked": 1,
+              "exact": 1
+            },
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "GOV_ID": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 5,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            },
+            "PHONE": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        },
+        "ru": {
+          "cases": 16,
+          "successful_cases": 16,
+          "errors": 0,
+          "expected": 14,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 0.42857142857142855,
+          "exact_boundary_recall": 0.42857142857142855,
+          "keep_total": 19,
+          "overmasked": 1,
+          "labels": {
+            "ADDRESS": {
+              "total": 2,
+              "masked": 0,
+              "exact": 0
+            },
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "GOV_ID": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 5,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 3,
+              "masked": 2,
+              "exact": 2
+            },
+            "PHONE": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        }
+      },
+      "timings": {
+        "samples": 48,
+        "total_seconds": 7.306059138994897,
+        "median_seconds": 0.15148280100038392,
+        "p95_seconds": 0.16562181799963582
+      },
+      "warmup_load_seconds": 7.85044573200139,
+      "peak_rss": {
+        "available": true,
+        "value": 3093307392,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      }
+    },
+    {
+      "report": "local-models-v1-pii.json",
+      "corpus_sha256": "42824a3652e18285ce9adc6b7709ad7035b6ce7a7582b8f0403da6f0acadaad9",
+      "backend": "gliner2",
+      "regex_enabled": true,
+      "totals": {
+        "cases": 48,
+        "successful_cases": 48,
+        "errors": 0,
+        "expected": 42,
+        "masked": 22,
+        "exact": 21,
+        "full_masking_recall": 0.5238095238095238,
+        "exact_boundary_recall": 0.5,
+        "keep_total": 57,
+        "overmasked": 4,
+        "labels": {
+          "ADDRESS": {
+            "total": 6,
+            "masked": 2,
+            "exact": 2
+          },
+          "EMAIL": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "GOV_ID": {
+            "total": 3,
+            "masked": 3,
+            "exact": 2
+          },
+          "OTHER": {
+            "total": 15,
+            "masked": 0,
+            "exact": 0
+          },
+          "PERSON": {
+            "total": 9,
+            "masked": 8,
+            "exact": 8
+          },
+          "PHONE": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "SECRET": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 16,
+          "successful_cases": 16,
+          "errors": 0,
+          "expected": 14,
+          "masked": 8,
+          "exact": 8,
+          "full_masking_recall": 0.5714285714285714,
+          "exact_boundary_recall": 0.5714285714285714,
+          "keep_total": 19,
+          "overmasked": 1,
+          "labels": {
+            "ADDRESS": {
+              "total": 2,
+              "masked": 1,
+              "exact": 1
+            },
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "GOV_ID": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 5,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            },
+            "PHONE": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        },
+        "pl": {
+          "cases": 16,
+          "successful_cases": 16,
+          "errors": 0,
+          "expected": 14,
+          "masked": 8,
+          "exact": 8,
+          "full_masking_recall": 0.5714285714285714,
+          "exact_boundary_recall": 0.5714285714285714,
+          "keep_total": 19,
+          "overmasked": 2,
+          "labels": {
+            "ADDRESS": {
+              "total": 2,
+              "masked": 1,
+              "exact": 1
+            },
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "GOV_ID": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 5,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            },
+            "PHONE": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        },
+        "ru": {
+          "cases": 16,
+          "successful_cases": 16,
+          "errors": 0,
+          "expected": 14,
+          "masked": 6,
+          "exact": 5,
+          "full_masking_recall": 0.42857142857142855,
+          "exact_boundary_recall": 0.35714285714285715,
+          "keep_total": 19,
+          "overmasked": 1,
+          "labels": {
+            "ADDRESS": {
+              "total": 2,
+              "masked": 0,
+              "exact": 0
+            },
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "GOV_ID": {
+              "total": 1,
+              "masked": 1,
+              "exact": 0
+            },
+            "OTHER": {
+              "total": 5,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 3,
+              "masked": 2,
+              "exact": 2
+            },
+            "PHONE": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        }
+      },
+      "timings": {
+        "samples": 48,
+        "total_seconds": 7.932326008027303,
+        "median_seconds": 0.15871820949905668,
+        "p95_seconds": 0.2300206590007292
+      },
+      "warmup_load_seconds": 7.989173073998245,
+      "peak_rss": {
+        "available": true,
+        "value": 3092574208,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      }
+    },
+    {
+      "report": "local-models-v1-regex.json",
+      "corpus_sha256": "42824a3652e18285ce9adc6b7709ad7035b6ce7a7582b8f0403da6f0acadaad9",
+      "backend": "regex",
+      "regex_enabled": true,
+      "totals": {
+        "cases": 48,
+        "successful_cases": 48,
+        "errors": 0,
+        "expected": 42,
+        "masked": 8,
+        "exact": 7,
+        "full_masking_recall": 0.19047619047619047,
+        "exact_boundary_recall": 0.16666666666666666,
+        "keep_total": 57,
+        "overmasked": 0,
+        "labels": {
+          "ADDRESS": {
+            "total": 6,
+            "masked": 0,
+            "exact": 0
+          },
+          "EMAIL": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "GOV_ID": {
+            "total": 3,
+            "masked": 2,
+            "exact": 1
+          },
+          "OTHER": {
+            "total": 15,
+            "masked": 0,
+            "exact": 0
+          },
+          "PERSON": {
+            "total": 9,
+            "masked": 0,
+            "exact": 0
+          },
+          "PHONE": {
+            "total": 3,
+            "masked": 3,
+            "exact": 3
+          },
+          "SECRET": {
+            "total": 3,
+            "masked": 0,
+            "exact": 0
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 16,
+          "successful_cases": 16,
+          "errors": 0,
+          "expected": 14,
+          "masked": 2,
+          "exact": 2,
+          "full_masking_recall": 0.14285714285714285,
+          "exact_boundary_recall": 0.14285714285714285,
+          "keep_total": 19,
+          "overmasked": 0,
+          "labels": {
+            "ADDRESS": {
+              "total": 2,
+              "masked": 0,
+              "exact": 0
+            },
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "GOV_ID": {
+              "total": 1,
+              "masked": 0,
+              "exact": 0
+            },
+            "OTHER": {
+              "total": 5,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 3,
+              "masked": 0,
+              "exact": 0
+            },
+            "PHONE": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 1,
+              "masked": 0,
+              "exact": 0
+            }
+          }
+        },
+        "pl": {
+          "cases": 16,
+          "successful_cases": 16,
+          "errors": 0,
+          "expected": 14,
+          "masked": 3,
+          "exact": 3,
+          "full_masking_recall": 0.21428571428571427,
+          "exact_boundary_recall": 0.21428571428571427,
+          "keep_total": 19,
+          "overmasked": 0,
+          "labels": {
+            "ADDRESS": {
+              "total": 2,
+              "masked": 0,
+              "exact": 0
+            },
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "GOV_ID": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "OTHER": {
+              "total": 5,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 3,
+              "masked": 0,
+              "exact": 0
+            },
+            "PHONE": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 1,
+              "masked": 0,
+              "exact": 0
+            }
+          }
+        },
+        "ru": {
+          "cases": 16,
+          "successful_cases": 16,
+          "errors": 0,
+          "expected": 14,
+          "masked": 3,
+          "exact": 2,
+          "full_masking_recall": 0.21428571428571427,
+          "exact_boundary_recall": 0.14285714285714285,
+          "keep_total": 19,
+          "overmasked": 0,
+          "labels": {
+            "ADDRESS": {
+              "total": 2,
+              "masked": 0,
+              "exact": 0
+            },
+            "EMAIL": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "GOV_ID": {
+              "total": 1,
+              "masked": 1,
+              "exact": 0
+            },
+            "OTHER": {
+              "total": 5,
+              "masked": 0,
+              "exact": 0
+            },
+            "PERSON": {
+              "total": 3,
+              "masked": 0,
+              "exact": 0
+            },
+            "PHONE": {
+              "total": 1,
+              "masked": 1,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 1,
+              "masked": 0,
+              "exact": 0
+            }
+          }
+        }
+      },
+      "timings": {
+        "samples": 48,
+        "total_seconds": 0.017974445021536667,
+        "median_seconds": 0.0001951060003193561,
+        "p95_seconds": 0.001666543997998815
+      },
+      "warmup_load_seconds": null,
+      "peak_rss": {
+        "available": true,
+        "value": 29716480,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      }
+    }
+  ],
+  "historical_gemma": [
+    {
+      "report": "2026-11-14-llm-followup.json",
+      "corpus_sha256": "edf5b26cf65051ad222083214ec4c6f9232acee8f364b4b685745ebfa034eeb2",
+      "totals": {
+        "cases": 261,
+        "expected": 269,
+        "masked": 258,
+        "leaks": 11,
+        "keep_total": 241,
+        "overmasked": 2,
+        "errors": 0,
+        "roundtrip_failures": 0
+      },
+      "historical_not_rerun": true
+    },
+    {
+      "report": "2026-11-14-llm-holdout.json",
+      "corpus_sha256": "0adba6393cd3cf59159d49bafec860f89bf9c51f19d1196043269bb970b1fb0c",
+      "totals": {
+        "cases": 32,
+        "expected": 27,
+        "masked": 20,
+        "leaks": 7,
+        "keep_total": 35,
+        "overmasked": 0,
+        "errors": 0,
+        "roundtrip_failures": 0
+      },
+      "historical_not_rerun": true
+    }
+  ],
+  "stored_weights": {
+    "per_model_tensor_elements": 307098645,
+    "per_model_tensor_count": 227,
+    "dtype": "F32",
+    "per_model_weights_bytes": 1228421964,
+    "count_method": "Sum of products of tensor shapes from safetensors headers; includes any saved buffers."
+  }
+}

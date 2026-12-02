@@ -1,0 +1,167 @@
+{
+  "experiment": "context-v1",
+  "date": "2026-11-16",
+  "state": "superseded-before-main-training-or-heldout-predictions",
+  "base_fingerprints_sha256": {
+    "config.json": "7449d789b1be1423ce23549c02cc9bd87410d0fdf525a5468dcff4f0341f2986",
+    "model.safetensors": "7d982cda9e478d98933854a976f777e75732bce6d9fa54c3ee243562b804b627",
+    "tokenizer.json": "a1c7ccb287623cccb7c03150953b6d2a09dd95122933393c9151c3a60095c97e"
+  },
+  "reference_adapter_fingerprints_sha256": {
+    "adapter_config.json": "f68c55bc1e27737df1b589c889a80dac79760bf79271a72d8940bb454acdeb9a",
+    "adapter_model.safetensors": "6bea039e538895c6369e0240c96ae241b21834f92331afe6ccc4218102c8cd6d"
+  },
+  "schema": {
+    "schema_name": "sensitive-v1",
+    "schema": [
+      "person",
+      "full_name",
+      "first_name",
+      "last_name",
+      "date_of_birth",
+      "email",
+      "phone_number",
+      "address",
+      "street_address",
+      "postal_code",
+      "national_id_number",
+      "passport_number",
+      "drivers_license_number",
+      "tax_id",
+      "iban",
+      "bank_account",
+      "payment_card",
+      "username",
+      "ip_address",
+      "password",
+      "api_key",
+      "access_token",
+      "medical_condition",
+      "medical_treatment",
+      "personal_financial_situation",
+      "indirect_personal_identifier"
+    ],
+    "label_map": {
+      "person": "PERSON",
+      "full_name": "PERSON",
+      "first_name": "PERSON",
+      "last_name": "PERSON",
+      "date_of_birth": "DATE",
+      "email": "EMAIL",
+      "phone_number": "PHONE",
+      "address": "ADDRESS",
+      "street_address": "ADDRESS",
+      "postal_code": "ADDRESS",
+      "national_id_number": "GOV_ID",
+      "passport_number": "GOV_ID",
+      "drivers_license_number": "GOV_ID",
+      "tax_id": "GOV_ID",
+      "iban": "FINANCIAL",
+      "bank_account": "FINANCIAL",
+      "payment_card": "FINANCIAL",
+      "username": "USERNAME",
+      "ip_address": "IP",
+      "password": "SECRET",
+      "api_key": "SECRET",
+      "access_token": "SECRET",
+      "medical_condition": "OTHER",
+      "medical_treatment": "OTHER",
+      "personal_financial_situation": "OTHER",
+      "indirect_personal_identifier": "OTHER"
+    },
+    "schema_descriptions": {
+      "medical_condition": "A person's diagnosis, illness or mental health condition, with the words asserting that the person has it; exclude general educational mentions.",
+      "medical_treatment": "A person's statement about receiving medical or mental health treatment, including the treatment and what it is for.",
+      "personal_financial_situation": "A person's debt, arrears, bankruptcy or other private financial difficulty, including the amount if present.",
+      "indirect_personal_identifier": "A distinctive combination of a person's role, workplace, location or event that could identify that person, including relevant qualifiers."
+    },
+    "schema_sha256": "170686a72fc67acf19876a2ea0df03013ca154ea4533cde3f9062f8a9ace55f3"
+  },
+  "corpora": {
+    "train": {
+      "path": "examples/train/context-v1/train.jsonl",
+      "sha256": "5b0516734dc2c4e797f2d94a682d7526044c71d3c90ab4cfc9049fe336638760"
+    },
+    "validation": {
+      "path": "examples/train/context-v1/validation.jsonl",
+      "sha256": "c481b3aca3fe985a087f9b3fba4327e0140884de484440b899cfe1ef8e1b8405"
+    },
+    "test": {
+      "path": "examples/train/context-v1/test.jsonl",
+      "sha256": "69fce4547da466c9e8981835d7aadf40026f226a5a039b1c0a1acef9297cdafd"
+    }
+  },
+  "training_options": {
+    "output_dir": "/home/vi/pii-guard/.cache/context-v1-run",
+    "num_epochs": 1,
+    "max_steps": 288,
+    "batch_size": 1,
+    "gradient_accumulation_steps": 1,
+    "encoder_lr": 0.0001,
+    "task_lr": 0.0003,
+    "scheduler_type": "constant",
+    "warmup_ratio": 0.05,
+    "use_lora": true,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.0,
+    "lora_target_modules": [
+      "encoder.query",
+      "encoder.value",
+      "span_rep",
+      "count_embed",
+      "count_pred"
+    ],
+    "save_adapter_only": true,
+    "eval_strategy": "no",
+    "save_best": false,
+    "early_stopping": false,
+    "fp16": false,
+    "bf16": false,
+    "num_workers": 0,
+    "pin_memory": false,
+    "seed": 20261116,
+    "deterministic": true,
+    "strict_training": true,
+    "skip_step_errors": false,
+    "ignore_nonfinite_losses": false,
+    "allow_invalid_samples": false,
+    "report_to_wandb": false,
+    "logging_steps": 10,
+    "validate_data": true
+  },
+  "training_wall_limit_seconds": 900,
+  "training_query_policy": "explicit-negative-queries-v3",
+  "supervision": "Positive records query only their annotated type. Reviewed neutral negatives query all26; group labels may name topics.",
+  "candidate": "single adapted sensitive-v1 pass + regex; train from original multi base, not prior/smoke adapter",
+  "threshold": 0.35,
+  "regex_enabled": true,
+  "comparators": [
+    "previous corrected pilot adapter single26",
+    "previous dual22+4 with frozen originalbase"
+  ],
+  "quality_gate": {
+    "at_least3_fewer_masked_negative_cases_vs_previous_dual": true,
+    "sensitive_full_coverage_at_least_previous_dual_minus2": true,
+    "sensitive_full_coverage_at_least_previous_single": true,
+    "person_and_email_full_coverage_no_drop_in_any_language_vs_both": true
+  },
+  "plan": [
+    "candidate validation72",
+    "previous single test72",
+    "previous dual test72",
+    "candidate test72",
+    "candidate olddual72 regression",
+    "candidate oldlocal48 regression",
+    "candidate oldsensitive54 regression"
+  ],
+  "selection": "One fixed final288-step adapter. No heldout-based tuning/checkpoint choice. All previous evaluation sets are exposed development regression data.",
+  "limits": [
+    "Small authored synthetic corpus with shared structures, translated concepts and unnatural standalone inflected names; no real-distribution guarantee.",
+    "Broad negative supervision may suppress untrained structured positive types; legacy regression reports required.",
+    "Description presence randomized by GLiNER2 training library with fixedseed; inference always includes descriptions."
+  ],
+  "smoke_report": "context-v1-smoke-training.json",
+  "superseded_by": "context-v1-protocol-v2.json",
+  "reason": "Carrier wording improved after first smoke; review then removed safe-suffix polarity shortcut. Final actualword validation/smoke re-run on final corpus."
+}

@@ -89,9 +89,12 @@ def test_merge_takes_union_of_overlaps() -> None:
 def test_cache_returns_same_result() -> None:
     calls: list[dict[str, Any]] = []
     pipe = Pipeline(Settings(), [llm([], calls)], TermLists())
-    pipe.analyze("hello there")
-    pipe.analyze("hello there")
+    original = pipe.analyze("hello there")
+    cached = pipe.analyze("hello there")
     assert len(calls) == 1
+    assert not original.cache_hit
+    assert cached.cache_hit
+    assert cached.findings == original.findings
 
 
 def test_llm_parallel_chunks_keep_offsets() -> None:
@@ -117,3 +120,69 @@ def test_reason_requested_only_when_enabled() -> None:
     props = [body["format"]["properties"]["items"]["items"]["properties"] for body in seen]
     assert "reason" not in props[0]
     assert "reason" in props[1]
+
+
+def test_sensitive_pass_adds_facts_without_replacing_name_prompt() -> None:
+    seen: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        seen.append(body)
+        semantic = body["format"]["properties"]["items"]["items"]["properties"]["type"]["enum"] == ["OTHER"]
+        item = {
+            "text": "takes fictional medicine" if semantic else "Anna Test",
+            "type": "OTHER" if semantic else "PERSON",
+            "certainty": "certain",
+        }
+        return httpx.Response(200, json={"message": {"content": json.dumps({"items": [item]})}})
+
+    detector = LlmDetector("http://ollama.test", "m", 5, transport=httpx.MockTransport(handler), sensitive=True)
+    text = "Anna Test takes fictional medicine."
+    spans = detector.detect(text)
+    detector.close()
+    assert len(seen) == 2
+    assert "names of people" in seen[0]["messages"][0]["content"]
+    assert "private facts" in seen[1]["messages"][0]["content"]
+    assert {text[s.start : s.end] for s in spans} == {"Anna Test", "takes fictional medicine"}
+
+
+def test_failed_sensitive_pass_does_not_return_partial_findings() -> None:
+    calls = 0
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal calls
+        calls += 1
+        return (
+            httpx.Response(200, json={"message": {"content": '{"items": []}'}}) if calls == 1 else httpx.Response(503)
+        )
+
+    detector = LlmDetector("http://ollama.test", "m", 5, transport=httpx.MockTransport(handler), sensitive=True)
+    try:
+        with pytest.raises(DetectorError):
+            Pipeline(Settings(), [detector], TermLists()).analyze("A private statement")
+    finally:
+        detector.close()
+
+
+@pytest.mark.parametrize(
+    ("text", "value", "expected"),
+    [("Public price 100 EUR", "100 EUR", False), ("My salary is 100 EUR", "100 EUR", True)],
+)
+def test_sensitive_pass_requires_context_for_bare_amounts(text: str, value: str, expected: bool) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        semantic = body["format"]["properties"]["items"]["items"]["properties"]["type"]["enum"] == ["OTHER"]
+        items = [{"text": value, "type": "OTHER", "certainty": "certain"}] if semantic else []
+        return httpx.Response(200, json={"message": {"content": json.dumps({"items": items})}})
+
+    detector = LlmDetector("http://ollama.test", "m", 5, transport=httpx.MockTransport(handler), sensitive=True)
+    try:
+        assert bool(detector.detect(text)) is expected
+    finally:
+        detector.close()
+
+
+def test_sensitive_pass_is_enabled_by_pipeline_and_can_be_disabled(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("PII_GUARD_LLM_SENSITIVE", "0")
+    assert not Settings.from_env().llm_sensitive
+    assert Settings().llm_sensitive

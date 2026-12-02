@@ -39,9 +39,31 @@ def _re(pattern: str, flags: int = 0) -> re.Pattern[str]:
 
 
 PATTERNS: tuple[Pattern, ...] = (
-    Pattern("email", _re(r"(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[^\W\d_]{2,}"), Label.EMAIL, CERTAIN),
-    Pattern("card", _re(r"(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)"), Label.FINANCIAL, 0.95, validator=v.luhn),
-    Pattern("iban", _re(r"\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]){11,30}\b"), Label.FINANCIAL, CERTAIN, validator=v.iban),
+    Pattern(
+        "email",
+        _re(
+            r"""(?<![\w.+-])(?:"(?:\\.|[^"\r\n])+"|[\w.!#$%&'*+/=?^`{|}~-]+)@"""
+            r"(?:[\w-]+\.)+(?:xn--[A-Za-z0-9-]+|[^\W\d_]{2,})(?![\w-])",
+            re.I,
+        ),
+        Label.EMAIL,
+        CERTAIN,
+    ),
+    Pattern("card", _re(r"(?<!\d)(?:\d[\s-]?){12,18}\d(?!\d)"), Label.FINANCIAL, 0.95, validator=v.luhn),
+    Pattern(
+        "obfuscated_email",
+        _re(r"(?i)(?<!\w)[\w.+-]+\s*[\[(]at[\])]\s*[\w-]+(?:\s*[\[(]dot[\])]\s*[\w-]+)+"),
+        Label.EMAIL,
+        STRONG,
+    ),
+    Pattern(
+        "ocr_card",
+        _re(r"(?i)\b(?:card|карта)\s*[:=]?\s*((?:[0-9OIl][ -]?){12,18}[0-9OIl])(?!\w)"),
+        Label.FINANCIAL,
+        DOUBTFUL,
+        group=1,
+        validator=v.ocr_card,
+    ),
     Pattern(
         "ru_inn",
         _re(r"(?<!\d)(?:\d{10}|\d{12})(?!\d)"),
@@ -63,7 +85,7 @@ PATTERNS: tuple[Pattern, ...] = (
     ),
     Pattern(
         "passport",
-        _re(r"(?<![\w])[A-Z]{0,2}\d{2} ?\d{2} ?\d{5,6}(?!\w)"),
+        _re(r"(?<![\w])[A-Z]{0,2}\d{2}\s?\d{2}\s?\d{5,6}(?!\w)", re.I),
         Label.GOV_ID,
         0.0,
         context=("паспорт", "passport", "pass no", "reisepass", "passeport"),
@@ -77,7 +99,7 @@ PATTERNS: tuple[Pattern, ...] = (
     ),
     Pattern(
         "ru_driver_licence",
-        _re(r"(?<![\w])\d{2} ?\d{2} ?\d{6}(?!\w)"),
+        _re(r"(?<![\w])\d{2}\s?\d{2}\s?\d{6}(?!\w)"),
         Label.GOV_ID,
         0.0,
         context=("водительск", "вод. удост", "driver licen", "driving licen"),
@@ -103,18 +125,36 @@ PATTERNS: tuple[Pattern, ...] = (
         context_score=0.95,
     ),
     Pattern(
-        "es_dni", _re(r"(?<![\w])(?:\d{8}|[XYZxyz]\d{7})-?[A-Za-z](?!\w)"), Label.GOV_ID, STRONG, validator=v.es_dni
+        "pl_pesel_spaced",
+        _re(r"(?<!\d)\d{6} \d{5}(?!\d)"),
+        Label.GOV_ID,
+        0.0,
+        validator=v.pl_pesel,
+        context=("pesel",),
+        context_score=0.95,
+    ),
+    Pattern(
+        "us_ssn_context",
+        _re(r"(?<!\d)\d{3} ?\d{2} ?\d{4}(?!\d)"),
+        Label.GOV_ID,
+        0.0,
+        validator=v.us_ssn,
+        context=("ssn", "social security", "social security number"),
+        context_score=0.95,
+    ),
+    Pattern(
+        "es_dni", _re(r"(?<![\w])(?:\d{8}|[XYZxyz]\d{7})[ -]?[A-Za-z](?!\w)"), Label.GOV_ID, STRONG, validator=v.es_dni
     ),
     Pattern(
         "it_codice_fiscale",
-        _re(r"(?<![\w])[A-Za-z]{6}\d{2}[A-Za-z]\d{2}[A-Za-z]\d{3}[A-Za-z](?!\w)"),
+        _re(r"(?<!\w)[A-Z]{6}[0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z](?!\w)", re.I),
         Label.GOV_ID,
         0.95,
         validator=v.it_codice_fiscale,
     ),
     Pattern(
         "fr_nir",
-        _re(r"(?<!\d)[12] ?\d{2} ?\d{2} ?(?:\d{2}|2[AB]) ?\d{3} ?\d{3} ?\d{2}(?!\d)"),
+        _re(r"(?<!\d)[12] ?\d{2} ?\d{2} ?(?:\d{2}|2[AB]) ?\d{3} ?\d{3} ?\d{2}(?!\d)", re.I),
         Label.GOV_ID,
         0.95,
         validator=v.fr_nir,
@@ -130,7 +170,7 @@ PATTERNS: tuple[Pattern, ...] = (
     ),
     Pattern(
         "uk_nino",
-        _re(r"(?<![\w])[A-CEGHJ-PR-TW-Z][A-CEGHJ-NPR-TW-Z] ?\d{2} ?\d{2} ?\d{2} ?[A-D](?!\w)"),
+        _re(r"(?<![\w])[A-CEGHJ-PR-TW-Z][A-CEGHJ-NPR-TW-Z] ?\d{2} ?\d{2} ?\d{2} ?[A-D](?!\w)", re.I),
         Label.GOV_ID,
         0.8,
         validator=v.uk_nino,
@@ -143,9 +183,25 @@ PATTERNS: tuple[Pattern, ...] = (
     ),
     Pattern(
         "ipv6",
-        _re(r"(?<![\w:])(?:[0-9a-fA-F]{1,4}:){2,7}[0-9a-fA-F]{1,4}(?![\w:])"),
+        _re(
+            r"(?<![\w:.])(?=[0-9a-fA-F:.]*:)[0-9a-fA-F:.]+[0-9a-fA-F:](?:%[\w.-]+)?"
+            r"(?![\w:%]|\.[\w.%:])"
+        ),
         Label.IP,
         LIKELY,
+        validator=v.ip_address,
+    ),
+    # The generic rule excludes a preceding colon to avoid matching a suffix
+    # of a malformed address. Explicit fields also permit 'IP:2001:db8::42'.
+    Pattern(
+        "ipv6_field",
+        _re(
+            r"""(?i)(?<!\w)(?:ip(?:v6)?|peer|client(?:_ip)?|remote(?:_addr(?:ess)?)?|source|address)["']?"""
+            r"""\s*[:=]\s*["']?([0-9a-f:.]+[0-9a-f:](?:%[\w.-]+)?)(?![\w:%]|\.[\w.%:])""",
+        ),
+        Label.IP,
+        LIKELY,
+        group=1,
         validator=v.ip_address,
     ),
     # Secrets and credentials.
@@ -162,18 +218,24 @@ PATTERNS: tuple[Pattern, ...] = (
     Pattern("stripe_key", _re(r"\b[rsp]k_(?:live|test)_[A-Za-z0-9]{16,}\b"), Label.SECRET, CERTAIN),
     Pattern("jwt", _re(r"\beyJ[\w-]{8,}\.eyJ[\w-]{8,}\.[\w-]{8,}\b"), Label.SECRET, 0.95),
     Pattern("bearer", _re(r"(?i)\bbearer\s+([A-Za-z0-9._~+/-]{16,}=*)"), Label.SECRET, STRONG, group=1),
-    Pattern(
-        "assignment",
-        _re(
-            r"(?i)(?:password|passwd|pwd|secret|api[_-]?key|access[_-]?token|auth[_-]?token|"
-            r"client[_-]?secret|пароль|passwort|mot de passe)[\"']?\s*[:=]\s*[\"']?([^\s\"',;]{6,})"
-        ),
-        Label.SECRET,
-        0.85,
-        group=1,
-    ),
+    Pattern("gitlab_token", _re(r"\bglpat-[A-Za-z0-9_-]{20,}\b"), Label.SECRET, CERTAIN),
+    Pattern("google_key", _re(r"\bAIza[A-Za-z0-9_-]{30,}\b"), Label.SECRET, CERTAIN),
+    Pattern("telegram_token", _re(r"\b\d{8,12}:[A-Za-z0-9_-]{30,}\b"), Label.SECRET, CERTAIN),
     Pattern("url_credentials", _re(r"://([^\s/:@]+:[^\s/@]+)@"), Label.SECRET, 0.95, group=1),
     # Paths that reveal an OS user name.
     Pattern("home_path", _re(r"/(?:home|Users)/([\w.-]+)"), Label.USERNAME, 0.75, group=1),
-    Pattern("win_home_path", _re(r"(?i)[A-Z]:\\Users\\([^\\\s]+)"), Label.USERNAME, 0.75, group=1),
+    Pattern(
+        "profile_url",
+        _re(r"https?://[^\s/]+/(?:users|u|profiles?)/([\w.-]+)"),
+        Label.USERNAME,
+        STRONG,
+        group=1,
+    ),
+    Pattern(
+        "win_home_path",
+        _re(r"""(?i)[A-Z]:[/\\]Users[/\\]([^/\\\r\n"<>|]+?)(?=[/\\\r\n]|$)"""),
+        Label.USERNAME,
+        0.75,
+        group=1,
+    ),
 )

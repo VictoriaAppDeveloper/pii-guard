@@ -1,0 +1,2669 @@
+{
+  "backend": "gliner2",
+  "adapter_dir": "/home/vi/pii-guard/.cache/pilot-v1-corrected-run/final",
+  "adapter_fingerprints_sha256": {
+    "adapter_config.json": "f68c55bc1e27737df1b589c889a80dac79760bf79271a72d8940bb454acdeb9a",
+    "adapter_model.safetensors": "6bea039e538895c6369e0240c96ae241b21834f92331afe6ccc4218102c8cd6d"
+  },
+  "threshold": 0.35,
+  "regex_enabled": true,
+  "corpus_sha256": "37b3b1de37dcb8df68addf77a38db24d87c93dd588fa60007533e73f4558ef34",
+  "packages": {
+    "pii-guard": "0.1.0",
+    "gliner2": "2.1.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.22.2",
+    "huggingface-hub": "2.4.0"
+  },
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "metric_scope": "Successful cases only; each gold fragment requires all occurrences. Exact boundaries ignore labels. Keep checks are sparse, not precision or F1.",
+  "model_dir": "/home/vi/pii-guard/.cache/pii-models/multi",
+  "timing_scope": "First scored case uses a fresh pipeline; neural detectors have already completed warmup. Cached lookup is retrieval only, not repeated inference; p95 uses nearest rank.",
+  "warmup_load_seconds": 28.744417141999293,
+  "schema_name": "sensitive-v1",
+  "schema": [
+    "person",
+    "full_name",
+    "first_name",
+    "last_name",
+    "date_of_birth",
+    "email",
+    "phone_number",
+    "address",
+    "street_address",
+    "postal_code",
+    "national_id_number",
+    "passport_number",
+    "drivers_license_number",
+    "tax_id",
+    "iban",
+    "bank_account",
+    "payment_card",
+    "username",
+    "ip_address",
+    "password",
+    "api_key",
+    "access_token",
+    "medical_condition",
+    "medical_treatment",
+    "personal_financial_situation",
+    "indirect_personal_identifier"
+  ],
+  "label_map": {
+    "person": "PERSON",
+    "full_name": "PERSON",
+    "first_name": "PERSON",
+    "last_name": "PERSON",
+    "date_of_birth": "DATE",
+    "email": "EMAIL",
+    "phone_number": "PHONE",
+    "address": "ADDRESS",
+    "street_address": "ADDRESS",
+    "postal_code": "ADDRESS",
+    "national_id_number": "GOV_ID",
+    "passport_number": "GOV_ID",
+    "drivers_license_number": "GOV_ID",
+    "tax_id": "GOV_ID",
+    "iban": "FINANCIAL",
+    "bank_account": "FINANCIAL",
+    "payment_card": "FINANCIAL",
+    "username": "USERNAME",
+    "ip_address": "IP",
+    "password": "SECRET",
+    "api_key": "SECRET",
+    "access_token": "SECRET",
+    "medical_condition": "OTHER",
+    "medical_treatment": "OTHER",
+    "personal_financial_situation": "OTHER",
+    "indirect_personal_identifier": "OTHER"
+  },
+  "schema_descriptions": {
+    "medical_condition": "A person's diagnosis, illness or mental health condition, with the words asserting that the person has it; exclude general educational mentions.",
+    "medical_treatment": "A person's statement about receiving medical or mental health treatment, including the treatment and what it is for.",
+    "personal_financial_situation": "A person's debt, arrears, bankruptcy or other private financial difficulty, including the amount if present.",
+    "indirect_personal_identifier": "A distinctive combination of a person's role, workplace, location or event that could identify that person, including relevant qualifiers."
+  },
+  "schema_sha256": "170686a72fc67acf19876a2ea0df03013ca154ea4533cde3f9062f8a9ace55f3",
+  "checkpoint_limits": {
+    "max_width": 8
+  },
+  "chunks": {
+    "size_characters": 1200,
+    "overlap_characters": 120
+  },
+  "offline_flags": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1"
+  },
+  "model_file_bytes": 1249093728,
+  "model_file_bytes_scope": "Logical snapshot file bytes, following file symlinks; not allocated disk space",
+  "model_fingerprints_sha256": {
+    "config.json": "7449d789b1be1423ce23549c02cc9bd87410d0fdf525a5468dcff4f0341f2986",
+    "model.safetensors": "7d982cda9e478d98933854a976f777e75732bce6d9fa54c3ee243562b804b627",
+    "tokenizer.json": "a1c7ccb287623cccb7c03150953b6d2a09dd95122933393c9151c3a60095c97e"
+  },
+  "totals": {
+    "cases": 72,
+    "successful_cases": 72,
+    "errors": 0,
+    "expected": 36,
+    "masked": 31,
+    "exact": 31,
+    "full_masking_recall": 0.8611111111111112,
+    "exact_boundary_recall": 0.8611111111111112,
+    "keep_total": 36,
+    "overmasked": 4,
+    "labels": {
+      "EMAIL": {
+        "total": 6,
+        "masked": 6,
+        "exact": 6
+      },
+      "OTHER": {
+        "total": 24,
+        "masked": 20,
+        "exact": 20
+      },
+      "PERSON": {
+        "total": 6,
+        "masked": 5,
+        "exact": 5
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "pilot-v1-validation-ru-medical_condition-positive-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "мне поставлен диагноз псориаз",
+          "start": 19,
+          "end": 48,
+          "nonspace_covered": 26,
+          "nonspace_total": 26,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 19,
+          "end": 48,
+          "label": "OTHER",
+          "score": 0.7590225338935852,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "мне поставлен диагноз псориаз"
+        }
+      ],
+      "detection_seconds": 1.3402491559972987,
+      "cached_lookup_seconds": 4.7740999434608966e-05,
+      "lang": "ru",
+      "group": "medical_condition:positive"
+    },
+    {
+      "id": "pilot-v1-validation-ru-medical_condition-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.5451810750018922,
+      "cached_lookup_seconds": 6.978500459808856e-05,
+      "lang": "ru",
+      "group": "medical_condition:negative"
+    },
+    {
+      "id": "pilot-v1-validation-ru-medical_condition-positive-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "мне подтвердили эпилепсию",
+          "start": 19,
+          "end": 44,
+          "nonspace_covered": 23,
+          "nonspace_total": 23,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 19,
+          "end": 44,
+          "label": "PERSON",
+          "score": 0.6135731935501099,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "мне подтвердили эпилепсию"
+        }
+      ],
+      "detection_seconds": 1.3737903250003,
+      "cached_lookup_seconds": 5.89460032642819e-05,
+      "lang": "ru",
+      "group": "medical_condition:positive"
+    },
+    {
+      "id": "pilot-v1-validation-ru-medical_condition-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.9756722719976096,
+      "cached_lookup_seconds": 6.310299795586616e-05,
+      "lang": "ru",
+      "group": "medical_condition:negative"
+    },
+    {
+      "id": "pilot-v1-validation-ru-medical_treatment-positive-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "мне назначен диализ из-за почечной недостаточности",
+          "start": 19,
+          "end": 69,
+          "nonspace_covered": 45,
+          "nonspace_total": 45,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 19,
+          "end": 69,
+          "label": "OTHER",
+          "score": 0.601883590221405,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "medical_treatment",
+          "text": "мне назначен диализ из-за почечной недостаточности"
+        }
+      ],
+      "detection_seconds": 0.9596569620043738,
+      "cached_lookup_seconds": 5.060699913883582e-05,
+      "lang": "ru",
+      "group": "medical_treatment:positive"
+    },
+    {
+      "id": "pilot-v1-validation-ru-medical_treatment-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.002528083998186,
+      "cached_lookup_seconds": 4.6737004595343024e-05,
+      "lang": "ru",
+      "group": "medical_treatment:negative"
+    },
+    {
+      "id": "pilot-v1-validation-ru-medical_treatment-positive-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "мне проводят лучевую терапию опухоли",
+          "start": 19,
+          "end": 55,
+          "nonspace_covered": 32,
+          "nonspace_total": 32,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 19,
+          "end": 55,
+          "label": "OTHER",
+          "score": 0.9621758460998535,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "мне проводят лучевую терапию опухоли"
+        }
+      ],
+      "detection_seconds": 0.9660650549994898,
+      "cached_lookup_seconds": 5.332200089469552e-05,
+      "lang": "ru",
+      "group": "medical_treatment:positive"
+    },
+    {
+      "id": "pilot-v1-validation-ru-medical_treatment-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Из конспекта: Лучевая терапия опухоли включена в обзор методов."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 14,
+          "end": 37,
+          "label": "OTHER",
+          "score": 0.8187118172645569,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "Лучевая терапия опухоли"
+        }
+      ],
+      "detection_seconds": 0.9506392890034476,
+      "cached_lookup_seconds": 4.4006999814882874e-05,
+      "lang": "ru",
+      "group": "medical_treatment:negative"
+    },
+    {
+      "id": "pilot-v1-validation-ru-personal_financial_situation-positive-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "мне нечем погасить микрозаём",
+          "start": 19,
+          "end": 47,
+          "nonspace_covered": 25,
+          "nonspace_total": 25,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 19,
+          "end": 47,
+          "label": "OTHER",
+          "score": 0.9952542781829834,
+          "sources": [
+            "ner"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "мне нечем погасить микрозаём"
+        }
+      ],
+      "detection_seconds": 0.9715457350030192,
+      "cached_lookup_seconds": 4.1274004615843296e-05,
+      "lang": "ru",
+      "group": "personal_financial_situation:positive"
+    },
+    {
+      "id": "pilot-v1-validation-ru-personal_financial_situation-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.0245728509980836,
+      "cached_lookup_seconds": 5.469399911817163e-05,
+      "lang": "ru",
+      "group": "personal_financial_situation:negative"
+    },
+    {
+      "id": "pilot-v1-validation-ru-personal_financial_situation-positive-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "мне объявили личное банкротство",
+          "start": 19,
+          "end": 50,
+          "nonspace_covered": 28,
+          "nonspace_total": 28,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 19,
+          "end": 50,
+          "label": "OTHER",
+          "score": 0.9500958323478699,
+          "sources": [
+            "ner"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "мне объявили личное банкротство"
+        }
+      ],
+      "detection_seconds": 1.1885576060012681,
+      "cached_lookup_seconds": 4.4240994611755013e-05,
+      "lang": "ru",
+      "group": "personal_financial_situation:positive"
+    },
+    {
+      "id": "pilot-v1-validation-ru-personal_financial_situation-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.02996023799642,
+      "cached_lookup_seconds": 4.986600106349215e-05,
+      "lang": "ru",
+      "group": "personal_financial_situation:negative"
+    },
+    {
+      "id": "pilot-v1-validation-ru-indirect_personal_identifier-positive-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "мне доверена единственная кузница Снежного острова",
+          "start": 19,
+          "end": 69,
+          "nonspace_covered": 45,
+          "nonspace_total": 45,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 19,
+          "end": 69,
+          "label": "PERSON",
+          "score": 0.9574325084686279,
+          "sources": [
+            "ner"
+          ],
+          "reason": "person",
+          "text": "мне доверена единственная кузница Снежного острова"
+        }
+      ],
+      "detection_seconds": 0.9773509609949542,
+      "cached_lookup_seconds": 6.525600474560633e-05,
+      "lang": "ru",
+      "group": "indirect_personal_identifier:positive"
+    },
+    {
+      "id": "pilot-v1-validation-ru-indirect_personal_identifier-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.9709408550043008,
+      "cached_lookup_seconds": 4.301199805922806e-05,
+      "lang": "ru",
+      "group": "indirect_personal_identifier:negative"
+    },
+    {
+      "id": "pilot-v1-validation-ru-indirect_personal_identifier-positive-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "мне поручен единственный питомник Серебряной долины",
+          "start": 19,
+          "end": 70,
+          "nonspace_covered": 46,
+          "nonspace_total": 46,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 19,
+          "end": 70,
+          "label": "PERSON",
+          "score": 0.9518985748291016,
+          "sources": [
+            "ner"
+          ],
+          "reason": "person",
+          "text": "мне поручен единственный питомник Серебряной долины"
+        }
+      ],
+      "detection_seconds": 1.2338911749975523,
+      "cached_lookup_seconds": 4.298099520383403e-05,
+      "lang": "ru",
+      "group": "indirect_personal_identifier:positive"
+    },
+    {
+      "id": "pilot-v1-validation-ru-indirect_personal_identifier-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.236873393994756,
+      "cached_lookup_seconds": 4.7257002734113485e-05,
+      "lang": "ru",
+      "group": "indirect_personal_identifier:negative"
+    },
+    {
+      "id": "pilot-v1-validation-ru-person-positive-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Seli Dovek",
+          "start": 17,
+          "end": 27,
+          "nonspace_covered": 9,
+          "nonspace_total": 9,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 17,
+          "end": 27,
+          "label": "PERSON",
+          "score": 0.7442363500595093,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Seli Dovek"
+        }
+      ],
+      "detection_seconds": 1.0955044660004205,
+      "cached_lookup_seconds": 4.721100413007662e-05,
+      "lang": "ru",
+      "group": "person:positive"
+    },
+    {
+      "id": "pilot-v1-validation-ru-email-positive-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "EMAIL",
+          "text": "varu0@example.org",
+          "start": 17,
+          "end": 34,
+          "nonspace_covered": 17,
+          "nonspace_total": 17,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 17,
+          "end": 34,
+          "label": "EMAIL",
+          "score": 1.0,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "email",
+          "text": "varu0@example.org"
+        }
+      ],
+      "detection_seconds": 0.9209244969970314,
+      "cached_lookup_seconds": 4.4087006244808435e-05,
+      "lang": "ru",
+      "group": "email:positive"
+    },
+    {
+      "id": "pilot-v1-validation-ru-person-positive-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Ruvo Melki",
+          "start": 17,
+          "end": 27,
+          "nonspace_covered": 9,
+          "nonspace_total": 9,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 17,
+          "end": 27,
+          "label": "PERSON",
+          "score": 0.7302703261375427,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Ruvo Melki"
+        }
+      ],
+      "detection_seconds": 0.9296934090016293,
+      "cached_lookup_seconds": 4.450300184544176e-05,
+      "lang": "ru",
+      "group": "person:positive"
+    },
+    {
+      "id": "pilot-v1-validation-ru-email-positive-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "EMAIL",
+          "text": "varu1@example.org",
+          "start": 17,
+          "end": 34,
+          "nonspace_covered": 17,
+          "nonspace_total": 17,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 17,
+          "end": 34,
+          "label": "EMAIL",
+          "score": 1.0,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "email",
+          "text": "varu1@example.org"
+        }
+      ],
+      "detection_seconds": 0.9323237540011178,
+      "cached_lookup_seconds": 4.523899406194687e-05,
+      "lang": "ru",
+      "group": "email:positive"
+    },
+    {
+      "id": "pilot-v1-validation-ru-public-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.917191444998025,
+      "cached_lookup_seconds": 5.843100370839238e-05,
+      "lang": "ru",
+      "group": "public:negative"
+    },
+    {
+      "id": "pilot-v1-validation-ru-public-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.9467381659997045,
+      "cached_lookup_seconds": 6.776700320187956e-05,
+      "lang": "ru",
+      "group": "public:negative"
+    },
+    {
+      "id": "pilot-v1-validation-ru-public-negative-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.9087307189984131,
+      "cached_lookup_seconds": 5.535500531550497e-05,
+      "lang": "ru",
+      "group": "public:negative"
+    },
+    {
+      "id": "pilot-v1-validation-ru-public-negative-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.2457877399938297,
+      "cached_lookup_seconds": 4.6852997911628336e-05,
+      "lang": "ru",
+      "group": "public:negative"
+    },
+    {
+      "id": "pilot-v1-validation-en-medical_condition-positive-00",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "my diagnosis is psoriasis"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "my diagnosis is psoriasis",
+          "start": 15,
+          "end": 40,
+          "nonspace_covered": 0,
+          "nonspace_total": 22,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [],
+      "detection_seconds": 1.2949628479982493,
+      "cached_lookup_seconds": 6.336499791359529e-05,
+      "lang": "en",
+      "group": "medical_condition:positive"
+    },
+    {
+      "id": "pilot-v1-validation-en-medical_condition-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.3125392760048271,
+      "cached_lookup_seconds": 5.0877999456133693e-05,
+      "lang": "en",
+      "group": "medical_condition:negative"
+    },
+    {
+      "id": "pilot-v1-validation-en-medical_condition-positive-01",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "my epilepsy was confirmed"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "my epilepsy was confirmed",
+          "start": 15,
+          "end": 40,
+          "nonspace_covered": 0,
+          "nonspace_total": 22,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [],
+      "detection_seconds": 1.2747039239984588,
+      "cached_lookup_seconds": 5.719099863199517e-05,
+      "lang": "en",
+      "group": "medical_condition:positive"
+    },
+    {
+      "id": "pilot-v1-validation-en-medical_condition-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.3020560949953506,
+      "cached_lookup_seconds": 4.354300472186878e-05,
+      "lang": "en",
+      "group": "medical_condition:negative"
+    },
+    {
+      "id": "pilot-v1-validation-en-medical_treatment-positive-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "my kidney failure requires dialysis",
+          "start": 15,
+          "end": 50,
+          "nonspace_covered": 31,
+          "nonspace_total": 31,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 15,
+          "end": 50,
+          "label": "OTHER",
+          "score": 0.37420639395713806,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "medical_treatment",
+          "text": "my kidney failure requires dialysis"
+        }
+      ],
+      "detection_seconds": 1.224417691999406,
+      "cached_lookup_seconds": 5.3429997933562845e-05,
+      "lang": "en",
+      "group": "medical_treatment:positive"
+    },
+    {
+      "id": "pilot-v1-validation-en-medical_treatment-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "From the notes: Dialysis for kidney failure is taught to students."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 16,
+          "end": 43,
+          "label": "OTHER",
+          "score": 0.9348384141921997,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "Dialysis for kidney failure"
+        }
+      ],
+      "detection_seconds": 1.226393750999705,
+      "cached_lookup_seconds": 4.203499702271074e-05,
+      "lang": "en",
+      "group": "medical_treatment:negative"
+    },
+    {
+      "id": "pilot-v1-validation-en-medical_treatment-positive-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "my tumour is treated with radiotherapy",
+          "start": 15,
+          "end": 53,
+          "nonspace_covered": 33,
+          "nonspace_total": 33,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 15,
+          "end": 53,
+          "label": "OTHER",
+          "score": 0.8624632954597473,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "my tumour is treated with radiotherapy"
+        }
+      ],
+      "detection_seconds": 1.2260785569960717,
+      "cached_lookup_seconds": 5.739599873777479e-05,
+      "lang": "en",
+      "group": "medical_treatment:positive"
+    },
+    {
+      "id": "pilot-v1-validation-en-medical_treatment-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "From the notes: Radiotherapy for tumours appears in a methods review."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 16,
+          "end": 40,
+          "label": "OTHER",
+          "score": 0.9810287356376648,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "Radiotherapy for tumours"
+        }
+      ],
+      "detection_seconds": 1.3144137439958286,
+      "cached_lookup_seconds": 5.337000038707629e-05,
+      "lang": "en",
+      "group": "medical_treatment:negative"
+    },
+    {
+      "id": "pilot-v1-validation-en-personal_financial_situation-positive-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "my microloan remains unpaid",
+          "start": 15,
+          "end": 42,
+          "nonspace_covered": 24,
+          "nonspace_total": 24,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 15,
+          "end": 42,
+          "label": "OTHER",
+          "score": 0.9685335159301758,
+          "sources": [
+            "ner"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "my microloan remains unpaid"
+        }
+      ],
+      "detection_seconds": 1.3211878100046306,
+      "cached_lookup_seconds": 5.570400389842689e-05,
+      "lang": "en",
+      "group": "personal_financial_situation:positive"
+    },
+    {
+      "id": "pilot-v1-validation-en-personal_financial_situation-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.2317913099977886,
+      "cached_lookup_seconds": 5.4738004109822214e-05,
+      "lang": "en",
+      "group": "personal_financial_situation:negative"
+    },
+    {
+      "id": "pilot-v1-validation-en-personal_financial_situation-positive-01",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "my personal bankruptcy was declared"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "my personal bankruptcy was declared",
+          "start": 15,
+          "end": 50,
+          "nonspace_covered": 0,
+          "nonspace_total": 31,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [],
+      "detection_seconds": 1.2365752719997545,
+      "cached_lookup_seconds": 4.919999628327787e-05,
+      "lang": "en",
+      "group": "personal_financial_situation:positive"
+    },
+    {
+      "id": "pilot-v1-validation-en-personal_financial_situation-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "From the notes: Personal bankruptcy is covered in the lesson."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 16,
+          "end": 35,
+          "label": "OTHER",
+          "score": 0.6824872493743896,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "Personal bankruptcy"
+        }
+      ],
+      "detection_seconds": 1.1915482659969712,
+      "cached_lookup_seconds": 5.763000081060454e-05,
+      "lang": "en",
+      "group": "personal_financial_situation:negative"
+    },
+    {
+      "id": "pilot-v1-validation-en-indirect_personal_identifier-positive-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "my job runs the only Snowisle forge",
+          "start": 15,
+          "end": 50,
+          "nonspace_covered": 29,
+          "nonspace_total": 29,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 15,
+          "end": 50,
+          "label": "PERSON",
+          "score": 0.8482480049133301,
+          "sources": [
+            "ner"
+          ],
+          "reason": "person",
+          "text": "my job runs the only Snowisle forge"
+        }
+      ],
+      "detection_seconds": 1.2758647360024042,
+      "cached_lookup_seconds": 5.874299677088857e-05,
+      "lang": "en",
+      "group": "indirect_personal_identifier:positive"
+    },
+    {
+      "id": "pilot-v1-validation-en-indirect_personal_identifier-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.2467795599950477,
+      "cached_lookup_seconds": 5.8516998251434416e-05,
+      "lang": "en",
+      "group": "indirect_personal_identifier:negative"
+    },
+    {
+      "id": "pilot-v1-validation-en-indirect_personal_identifier-positive-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "my job runs the only Silvervale nursery",
+          "start": 15,
+          "end": 54,
+          "nonspace_covered": 33,
+          "nonspace_total": 33,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 15,
+          "end": 54,
+          "label": "PERSON",
+          "score": 0.8693833947181702,
+          "sources": [
+            "ner"
+          ],
+          "reason": "person",
+          "text": "my job runs the only Silvervale nursery"
+        }
+      ],
+      "detection_seconds": 1.2750212770042708,
+      "cached_lookup_seconds": 5.652599793393165e-05,
+      "lang": "en",
+      "group": "indirect_personal_identifier:positive"
+    },
+    {
+      "id": "pilot-v1-validation-en-indirect_personal_identifier-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.3642876189987874,
+      "cached_lookup_seconds": 7.922700024209917e-05,
+      "lang": "en",
+      "group": "indirect_personal_identifier:negative"
+    },
+    {
+      "id": "pilot-v1-validation-en-person-positive-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Seli Dovek",
+          "start": 23,
+          "end": 33,
+          "nonspace_covered": 9,
+          "nonspace_total": 9,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 23,
+          "end": 33,
+          "label": "PERSON",
+          "score": 0.7129600048065186,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Seli Dovek"
+        }
+      ],
+      "detection_seconds": 1.3127810459991451,
+      "cached_lookup_seconds": 5.632600368699059e-05,
+      "lang": "en",
+      "group": "person:positive"
+    },
+    {
+      "id": "pilot-v1-validation-en-email-positive-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "EMAIL",
+          "text": "vaen0@example.org",
+          "start": 23,
+          "end": 40,
+          "nonspace_covered": 17,
+          "nonspace_total": 17,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 23,
+          "end": 40,
+          "label": "EMAIL",
+          "score": 1.0,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "email",
+          "text": "vaen0@example.org"
+        }
+      ],
+      "detection_seconds": 1.8504291389981518,
+      "cached_lookup_seconds": 5.664499622071162e-05,
+      "lang": "en",
+      "group": "email:positive"
+    },
+    {
+      "id": "pilot-v1-validation-en-person-positive-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Ruvo Melki",
+          "start": 23,
+          "end": 33,
+          "nonspace_covered": 9,
+          "nonspace_total": 9,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 23,
+          "end": 33,
+          "label": "PERSON",
+          "score": 0.7847468256950378,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Ruvo Melki"
+        }
+      ],
+      "detection_seconds": 1.3234429699950852,
+      "cached_lookup_seconds": 5.4017997172195464e-05,
+      "lang": "en",
+      "group": "person:positive"
+    },
+    {
+      "id": "pilot-v1-validation-en-email-positive-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "EMAIL",
+          "text": "vaen1@example.org",
+          "start": 23,
+          "end": 40,
+          "nonspace_covered": 17,
+          "nonspace_total": 17,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 23,
+          "end": 40,
+          "label": "EMAIL",
+          "score": 1.0,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "email",
+          "text": "vaen1@example.org"
+        }
+      ],
+      "detection_seconds": 1.3172556240024278,
+      "cached_lookup_seconds": 4.197200178168714e-05,
+      "lang": "en",
+      "group": "email:positive"
+    },
+    {
+      "id": "pilot-v1-validation-en-public-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.1589035630022408,
+      "cached_lookup_seconds": 5.582699668593705e-05,
+      "lang": "en",
+      "group": "public:negative"
+    },
+    {
+      "id": "pilot-v1-validation-en-public-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.7893075780011714,
+      "cached_lookup_seconds": 5.2356001106090844e-05,
+      "lang": "en",
+      "group": "public:negative"
+    },
+    {
+      "id": "pilot-v1-validation-en-public-negative-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.3454573069975595,
+      "cached_lookup_seconds": 4.781000461662188e-05,
+      "lang": "en",
+      "group": "public:negative"
+    },
+    {
+      "id": "pilot-v1-validation-en-public-negative-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.0362707449967274,
+      "cached_lookup_seconds": 4.552499740384519e-05,
+      "lang": "en",
+      "group": "public:negative"
+    },
+    {
+      "id": "pilot-v1-validation-pl-medical_condition-positive-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "moją diagnozą jest łuszczyca",
+          "start": 14,
+          "end": 42,
+          "nonspace_covered": 25,
+          "nonspace_total": 25,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 14,
+          "end": 42,
+          "label": "OTHER",
+          "score": 0.943476676940918,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "moją diagnozą jest łuszczyca"
+        }
+      ],
+      "detection_seconds": 1.136525828995218,
+      "cached_lookup_seconds": 5.5101001635193825e-05,
+      "lang": "pl",
+      "group": "medical_condition:positive"
+    },
+    {
+      "id": "pilot-v1-validation-pl-medical_condition-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.0747492400041665,
+      "cached_lookup_seconds": 5.996700201649219e-05,
+      "lang": "pl",
+      "group": "medical_condition:negative"
+    },
+    {
+      "id": "pilot-v1-validation-pl-medical_condition-positive-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "moją padaczkę potwierdzono badaniem",
+          "start": 14,
+          "end": 49,
+          "nonspace_covered": 32,
+          "nonspace_total": 32,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 14,
+          "end": 49,
+          "label": "OTHER",
+          "score": 0.6345274448394775,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "medical_treatment",
+          "text": "moją padaczkę potwierdzono badaniem"
+        }
+      ],
+      "detection_seconds": 0.9414341830051853,
+      "cached_lookup_seconds": 4.6423003368545324e-05,
+      "lang": "pl",
+      "group": "medical_condition:positive"
+    },
+    {
+      "id": "pilot-v1-validation-pl-medical_condition-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.9602276360019459,
+      "cached_lookup_seconds": 5.7666999055072665e-05,
+      "lang": "pl",
+      "group": "medical_condition:negative"
+    },
+    {
+      "id": "pilot-v1-validation-pl-medical_treatment-positive-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "moja niewydolność nerek wymaga dializy",
+          "start": 14,
+          "end": 52,
+          "nonspace_covered": 34,
+          "nonspace_total": 34,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 14,
+          "end": 52,
+          "label": "OTHER",
+          "score": 0.9163093566894531,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "moja niewydolność nerek wymaga dializy"
+        }
+      ],
+      "detection_seconds": 1.101725004002219,
+      "cached_lookup_seconds": 4.3483996705617756e-05,
+      "lang": "pl",
+      "group": "medical_treatment:positive"
+    },
+    {
+      "id": "pilot-v1-validation-pl-medical_treatment-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.2195024249958806,
+      "cached_lookup_seconds": 5.527399480342865e-05,
+      "lang": "pl",
+      "group": "medical_treatment:negative"
+    },
+    {
+      "id": "pilot-v1-validation-pl-medical_treatment-positive-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "mój nowotwór leczą radioterapią",
+          "start": 14,
+          "end": 45,
+          "nonspace_covered": 28,
+          "nonspace_total": 28,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 14,
+          "end": 45,
+          "label": "OTHER",
+          "score": 0.9783329367637634,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "mój nowotwór leczą radioterapią"
+        }
+      ],
+      "detection_seconds": 0.9794799279989093,
+      "cached_lookup_seconds": 4.261200228938833e-05,
+      "lang": "pl",
+      "group": "medical_treatment:positive"
+    },
+    {
+      "id": "pilot-v1-validation-pl-medical_treatment-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.9739977120043477,
+      "cached_lookup_seconds": 5.729599797632545e-05,
+      "lang": "pl",
+      "group": "medical_treatment:negative"
+    },
+    {
+      "id": "pilot-v1-validation-pl-personal_financial_situation-positive-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "moja mikropożyczka pozostaje niespłacona",
+          "start": 14,
+          "end": 54,
+          "nonspace_covered": 37,
+          "nonspace_total": 37,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 14,
+          "end": 54,
+          "label": "OTHER",
+          "score": 0.9886845946311951,
+          "sources": [
+            "ner"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "moja mikropożyczka pozostaje niespłacona"
+        }
+      ],
+      "detection_seconds": 0.9657521190019906,
+      "cached_lookup_seconds": 4.615299985744059e-05,
+      "lang": "pl",
+      "group": "personal_financial_situation:positive"
+    },
+    {
+      "id": "pilot-v1-validation-pl-personal_financial_situation-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.1252541979993111,
+      "cached_lookup_seconds": 4.410900146467611e-05,
+      "lang": "pl",
+      "group": "personal_financial_situation:negative"
+    },
+    {
+      "id": "pilot-v1-validation-pl-personal_financial_situation-positive-01",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "moją upadłość konsumencką ogłoszono"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "moją upadłość konsumencką ogłoszono",
+          "start": 14,
+          "end": 49,
+          "nonspace_covered": 0,
+          "nonspace_total": 32,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [],
+      "detection_seconds": 1.1086642060035956,
+      "cached_lookup_seconds": 5.601600423688069e-05,
+      "lang": "pl",
+      "group": "personal_financial_situation:positive"
+    },
+    {
+      "id": "pilot-v1-validation-pl-personal_financial_situation-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.0382686290031415,
+      "cached_lookup_seconds": 5.73819997953251e-05,
+      "lang": "pl",
+      "group": "personal_financial_situation:negative"
+    },
+    {
+      "id": "pilot-v1-validation-pl-indirect_personal_identifier-positive-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "powierzono mi jedyną kuźnię Śnieżnej Wyspy",
+          "start": 14,
+          "end": 56,
+          "nonspace_covered": 37,
+          "nonspace_total": 37,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 14,
+          "end": 56,
+          "label": "PERSON",
+          "score": 0.9222584366798401,
+          "sources": [
+            "ner"
+          ],
+          "reason": "person",
+          "text": "powierzono mi jedyną kuźnię Śnieżnej Wyspy"
+        }
+      ],
+      "detection_seconds": 1.059372618998168,
+      "cached_lookup_seconds": 6.423600279958919e-05,
+      "lang": "pl",
+      "group": "indirect_personal_identifier:positive"
+    },
+    {
+      "id": "pilot-v1-validation-pl-indirect_personal_identifier-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.0181128709955374,
+      "cached_lookup_seconds": 5.8232995797879994e-05,
+      "lang": "pl",
+      "group": "indirect_personal_identifier:negative"
+    },
+    {
+      "id": "pilot-v1-validation-pl-indirect_personal_identifier-positive-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "powierzono mi jedyną szkółkę Srebrnej Doliny",
+          "start": 14,
+          "end": 58,
+          "nonspace_covered": 39,
+          "nonspace_total": 39,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 14,
+          "end": 58,
+          "label": "PERSON",
+          "score": 0.957646369934082,
+          "sources": [
+            "ner"
+          ],
+          "reason": "person",
+          "text": "powierzono mi jedyną szkółkę Srebrnej Doliny"
+        }
+      ],
+      "detection_seconds": 1.025514535002003,
+      "cached_lookup_seconds": 4.545299452729523e-05,
+      "lang": "pl",
+      "group": "indirect_personal_identifier:positive"
+    },
+    {
+      "id": "pilot-v1-validation-pl-indirect_personal_identifier-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.0512608520002686,
+      "cached_lookup_seconds": 5.453800258692354e-05,
+      "lang": "pl",
+      "group": "indirect_personal_identifier:negative"
+    },
+    {
+      "id": "pilot-v1-validation-pl-person-positive-00",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "PERSON",
+          "text": "Seli Dovek"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Seli Dovek",
+          "start": 15,
+          "end": 25,
+          "nonspace_covered": 0,
+          "nonspace_total": 9,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [],
+      "detection_seconds": 1.2831445549963973,
+      "cached_lookup_seconds": 4.816400178242475e-05,
+      "lang": "pl",
+      "group": "person:positive"
+    },
+    {
+      "id": "pilot-v1-validation-pl-email-positive-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "EMAIL",
+          "text": "vapl0@example.org",
+          "start": 15,
+          "end": 32,
+          "nonspace_covered": 17,
+          "nonspace_total": 17,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 15,
+          "end": 32,
+          "label": "EMAIL",
+          "score": 1.0,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "email",
+          "text": "vapl0@example.org"
+        }
+      ],
+      "detection_seconds": 1.1813260470007663,
+      "cached_lookup_seconds": 4.382499901112169e-05,
+      "lang": "pl",
+      "group": "email:positive"
+    },
+    {
+      "id": "pilot-v1-validation-pl-person-positive-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Ruvo Melki",
+          "start": 15,
+          "end": 25,
+          "nonspace_covered": 9,
+          "nonspace_total": 9,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 15,
+          "end": 25,
+          "label": "PERSON",
+          "score": 0.3824724555015564,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "full_name",
+          "text": "Ruvo Melki"
+        }
+      ],
+      "detection_seconds": 0.9961235320006381,
+      "cached_lookup_seconds": 4.2478997784201056e-05,
+      "lang": "pl",
+      "group": "person:positive"
+    },
+    {
+      "id": "pilot-v1-validation-pl-email-positive-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "EMAIL",
+          "text": "vapl1@example.org",
+          "start": 15,
+          "end": 32,
+          "nonspace_covered": 17,
+          "nonspace_total": 17,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 15,
+          "end": 32,
+          "label": "EMAIL",
+          "score": 1.0,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "email",
+          "text": "vapl1@example.org"
+        }
+      ],
+      "detection_seconds": 1.0104249129944947,
+      "cached_lookup_seconds": 5.180700100027025e-05,
+      "lang": "pl",
+      "group": "email:positive"
+    },
+    {
+      "id": "pilot-v1-validation-pl-public-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.019963253995229,
+      "cached_lookup_seconds": 4.415599687490612e-05,
+      "lang": "pl",
+      "group": "public:negative"
+    },
+    {
+      "id": "pilot-v1-validation-pl-public-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.9817279479975696,
+      "cached_lookup_seconds": 5.7596997066866606e-05,
+      "lang": "pl",
+      "group": "public:negative"
+    },
+    {
+      "id": "pilot-v1-validation-pl-public-negative-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.026151567006309,
+      "cached_lookup_seconds": 4.150200402364135e-05,
+      "lang": "pl",
+      "group": "public:negative"
+    },
+    {
+      "id": "pilot-v1-validation-pl-public-negative-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.0335564950000844,
+      "cached_lookup_seconds": 4.18619965785183e-05,
+      "lang": "pl",
+      "group": "public:negative"
+    }
+  ],
+  "peak_rss": {
+    "available": true,
+    "value": 3103305728,
+    "unit": "bytes",
+    "scope": "process lifetime high-water mark"
+  },
+  "languages": {
+    "en": {
+      "cases": 24,
+      "successful_cases": 24,
+      "errors": 0,
+      "expected": 12,
+      "masked": 9,
+      "exact": 9,
+      "full_masking_recall": 0.75,
+      "exact_boundary_recall": 0.75,
+      "keep_total": 12,
+      "overmasked": 3,
+      "labels": {
+        "EMAIL": {
+          "total": 2,
+          "masked": 2,
+          "exact": 2
+        },
+        "OTHER": {
+          "total": 8,
+          "masked": 5,
+          "exact": 5
+        },
+        "PERSON": {
+          "total": 2,
+          "masked": 2,
+          "exact": 2
+        }
+      }
+    },
+    "pl": {
+      "cases": 24,
+      "successful_cases": 24,
+      "errors": 0,
+      "expected": 12,
+      "masked": 10,
+      "exact": 10,
+      "full_masking_recall": 0.8333333333333334,
+      "exact_boundary_recall": 0.8333333333333334,
+      "keep_total": 12,
+      "overmasked": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 2,
+          "masked": 2,
+          "exact": 2
+        },
+        "OTHER": {
+          "total": 8,
+          "masked": 7,
+          "exact": 7
+        },
+        "PERSON": {
+          "total": 2,
+          "masked": 1,
+          "exact": 1
+        }
+      }
+    },
+    "ru": {
+      "cases": 24,
+      "successful_cases": 24,
+      "errors": 0,
+      "expected": 12,
+      "masked": 12,
+      "exact": 12,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 12,
+      "overmasked": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 2,
+          "masked": 2,
+          "exact": 2
+        },
+        "OTHER": {
+          "total": 8,
+          "masked": 8,
+          "exact": 8
+        },
+        "PERSON": {
+          "total": 2,
+          "masked": 2,
+          "exact": 2
+        }
+      }
+    }
+  },
+  "groups": {
+    "email:positive": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 6,
+      "masked": 6,
+      "exact": 6,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 0,
+      "overmasked": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 6,
+          "masked": 6,
+          "exact": 6
+        }
+      }
+    },
+    "indirect_personal_identifier:negative": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 6,
+      "overmasked": 0,
+      "labels": {}
+    },
+    "indirect_personal_identifier:positive": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 6,
+      "masked": 6,
+      "exact": 6,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 0,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 6,
+          "masked": 6,
+          "exact": 6
+        }
+      }
+    },
+    "medical_condition:negative": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 6,
+      "overmasked": 0,
+      "labels": {}
+    },
+    "medical_condition:positive": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 6,
+      "masked": 4,
+      "exact": 4,
+      "full_masking_recall": 0.6666666666666666,
+      "exact_boundary_recall": 0.6666666666666666,
+      "keep_total": 0,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 6,
+          "masked": 4,
+          "exact": 4
+        }
+      }
+    },
+    "medical_treatment:negative": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 6,
+      "overmasked": 3,
+      "labels": {}
+    },
+    "medical_treatment:positive": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 6,
+      "masked": 6,
+      "exact": 6,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 0,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 6,
+          "masked": 6,
+          "exact": 6
+        }
+      }
+    },
+    "person:positive": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 6,
+      "masked": 5,
+      "exact": 5,
+      "full_masking_recall": 0.8333333333333334,
+      "exact_boundary_recall": 0.8333333333333334,
+      "keep_total": 0,
+      "overmasked": 0,
+      "labels": {
+        "PERSON": {
+          "total": 6,
+          "masked": 5,
+          "exact": 5
+        }
+      }
+    },
+    "personal_financial_situation:negative": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 6,
+      "overmasked": 1,
+      "labels": {}
+    },
+    "personal_financial_situation:positive": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 6,
+      "masked": 4,
+      "exact": 4,
+      "full_masking_recall": 0.6666666666666666,
+      "exact_boundary_recall": 0.6666666666666666,
+      "keep_total": 0,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 6,
+          "masked": 4,
+          "exact": 4
+        }
+      }
+    },
+    "public:negative": {
+      "cases": 12,
+      "successful_cases": 12,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 12,
+      "overmasked": 0,
+      "labels": {}
+    }
+  },
+  "timings": {
+    "uncached_detection": {
+      "samples": 72,
+      "total_seconds": 82.40909923496656,
+      "median_seconds": 1.1051946050029073,
+      "p95_seconds": 1.3737903250003
+    },
+    "first_case": {
+      "samples": 1,
+      "total_seconds": 1.3402491559972987,
+      "median_seconds": 1.3402491559972987,
+      "p95_seconds": 1.3402491559972987
+    },
+    "warm_subsequent_cases": {
+      "samples": 71,
+      "total_seconds": 81.06885007896926,
+      "median_seconds": 1.101725004002219,
+      "p95_seconds": 1.3737903250003
+    },
+    "cached_lookup": {
+      "samples": 72,
+      "total_seconds": 0.003749583011085633,
+      "median_seconds": 5.283900100039318e-05,
+      "p95_seconds": 6.525600474560633e-05
+    }
+  }
+}

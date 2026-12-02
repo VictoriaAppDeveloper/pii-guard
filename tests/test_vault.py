@@ -57,7 +57,7 @@ def test_label_fixed_by_first_sighting() -> None:
     labels: LruTtlCache[str] = LruTtlCache(100, 60.0)
     secret = b"s" * 32
     first = Vault(secret, labels).placeholder("jdoe", "USERNAME")
-    second = Vault(secret, labels).placeholder("JDoe", "PERSON")  # another request, other label
+    second = Vault(secret, labels).placeholder("jdoe", "PERSON")  # another request, other label
     assert first == second
     assert first.startswith("[USERNAME_")
 
@@ -65,3 +65,33 @@ def test_label_fixed_by_first_sighting() -> None:
 def test_same_value_one_placeholder_within_vault() -> None:
     vault = Vault()
     assert vault.placeholder("jdoe", "USERNAME") == vault.placeholder("jdoe", "PERSON")
+
+
+def test_case_and_whitespace_are_preserved_exactly_after_save(tmp_path: Path) -> None:
+    values = ['Example "Secret"', 'example "secret"', 'Example  "Secret"', ' Example "Secret" ']
+    vault = Vault()
+    tokens = [vault.placeholder(value, "SECRET") for value in values]
+    assert len(set(tokens)) == len(values)
+    path = tmp_path / "vault.json"
+    vault.save(path)
+    restored = Vault.load(path)
+    assert [restored.unmask(token) for token in tokens] == values
+    assert [restored.placeholder(value, "SECRET") for value in values] == tokens
+
+
+def test_old_short_hash_collision_does_not_alias_across_requests() -> None:
+    # With this key both values have the old six-character HMAC prefix ea9816.
+    secret = b"s" * 32
+    first = Vault(secret).placeholder("synthetic-value-2732", "USERNAME")
+    second = Vault(secret).placeholder("synthetic-value-4838", "USERNAME")
+    assert first != second
+
+
+def test_existing_six_character_vaults_remain_readable(tmp_path: Path) -> None:
+    path = tmp_path / "old-vault.json"
+    token = "[EMAIL_abcdef]"
+    value = "Example.Name@example.com"
+    path.write_text(json.dumps({"secret": (b"s" * 32).hex(), "map": {token: value}}), encoding="utf-8")
+    vault = Vault.load(path)
+    assert vault.unmask(token) == value
+    assert vault.placeholder(value, "EMAIL") == token

@@ -1,0 +1,146 @@
+{
+  "dataset": "context-v2",
+  "synthetic_only": true,
+  "schema": {
+    "schema_name": "sensitive-v1",
+    "schema": [
+      "person",
+      "full_name",
+      "first_name",
+      "last_name",
+      "date_of_birth",
+      "email",
+      "phone_number",
+      "address",
+      "street_address",
+      "postal_code",
+      "national_id_number",
+      "passport_number",
+      "drivers_license_number",
+      "tax_id",
+      "iban",
+      "bank_account",
+      "payment_card",
+      "username",
+      "ip_address",
+      "password",
+      "api_key",
+      "access_token",
+      "medical_condition",
+      "medical_treatment",
+      "personal_financial_situation",
+      "indirect_personal_identifier"
+    ],
+    "label_map": {
+      "person": "PERSON",
+      "full_name": "PERSON",
+      "first_name": "PERSON",
+      "last_name": "PERSON",
+      "date_of_birth": "DATE",
+      "email": "EMAIL",
+      "phone_number": "PHONE",
+      "address": "ADDRESS",
+      "street_address": "ADDRESS",
+      "postal_code": "ADDRESS",
+      "national_id_number": "GOV_ID",
+      "passport_number": "GOV_ID",
+      "drivers_license_number": "GOV_ID",
+      "tax_id": "GOV_ID",
+      "iban": "FINANCIAL",
+      "bank_account": "FINANCIAL",
+      "payment_card": "FINANCIAL",
+      "username": "USERNAME",
+      "ip_address": "IP",
+      "password": "SECRET",
+      "api_key": "SECRET",
+      "access_token": "SECRET",
+      "medical_condition": "OTHER",
+      "medical_treatment": "OTHER",
+      "personal_financial_situation": "OTHER",
+      "indirect_personal_identifier": "OTHER"
+    },
+    "schema_descriptions": {
+      "medical_condition": "A person's diagnosis, illness or mental health condition, with the words asserting that the person has it; exclude general educational mentions.",
+      "medical_treatment": "A person's statement about receiving medical or mental health treatment, including the treatment and what it is for.",
+      "personal_financial_situation": "A person's debt, arrears, bankruptcy or other private financial difficulty, including the amount if present.",
+      "indirect_personal_identifier": "A distinctive combination of a person's role, workplace, location or event that could identify that person, including relevant qualifiers."
+    },
+    "schema_sha256": "170686a72fc67acf19876a2ea0df03013ca154ea4533cde3f9062f8a9ace55f3"
+  },
+  "method": "Locally authored fictional tables, fixed ordering, no model generation or downloads.",
+  "provenance": "Small synthetic shared-structure corpus; not sampled from a real distribution. Concept translations remain in one split. New statements, fictional three-part names and example.org mailboxes. Known generic false-positive classes inform negative design; no eval text is a training source.",
+  "supervision": "Train positives query only their exact raw target type; names query person only. Every train row queries exactly one raw type. Negative frames alternate their topic target and person except city second frames, which query email. All six queried types have positive and negative rows. Targets: disease=medical_condition, treatment=medical_treatment, finance=personal_financial_situation, profession=indirect_personal_identifier, city=person, code=email. Held-out files omit query_types.",
+  "isolation": "Case-insensitive whole-text equality and bidirectional gold-value substring checks against examples/eval and examples/train JSONL excluding context-v1 and context-v2; cross-split gold substring checks. Context-v1 examples are intentionally reused unchanged except train query_types; IDs retain context-v1 for traceability. Held-out examples were not model-predicted before this supervision revision.",
+  "limitations": "Shared sentence structures and handpicked vocabulary limit generalization claims. Regex word/punctuation width is bounded to 8; no tokenizer or model was executed. The same neutral suffix appears in both polarities, avoiding a suffix-presence shortcut. Profession/city/code negatives are educational mentions, not private identities. Only the six positive target types receive supervision; the full 26-type schema is retained but aliases and secret types are not queried. This does not establish that all false positives are fixed.",
+  "splits": {
+    "train": {
+      "sha256": "29444e0f1c59455fa837686b2f0db3a49a4b33fdfa1cf428a549727267d3062d",
+      "count": 288,
+      "languages": {
+        "ru": 96,
+        "en": 96,
+        "pl": 96
+      },
+      "groups": {
+        "city:negative": 24,
+        "code:negative": 24,
+        "disease:negative": 24,
+        "email:positive": 36,
+        "finance:negative": 24,
+        "indirect_personal_identifier:positive": 18,
+        "medical_condition:positive": 18,
+        "medical_treatment:positive": 18,
+        "person:positive": 36,
+        "personal_financial_situation:positive": 18,
+        "profession:negative": 24,
+        "treatment:negative": 24
+      }
+    },
+    "validation": {
+      "sha256": "a3ba036a7550bf5d2c2bf90bfb75f03afb0733dfebcad90aa0b3684c59eddb8d",
+      "count": 72,
+      "languages": {
+        "ru": 24,
+        "en": 24,
+        "pl": 24
+      },
+      "groups": {
+        "city:negative": 6,
+        "code:negative": 6,
+        "disease:negative": 6,
+        "email:positive": 6,
+        "finance:negative": 6,
+        "indirect_personal_identifier:positive": 6,
+        "medical_condition:positive": 6,
+        "medical_treatment:positive": 6,
+        "person:positive": 6,
+        "personal_financial_situation:positive": 6,
+        "profession:negative": 6,
+        "treatment:negative": 6
+      }
+    },
+    "test": {
+      "sha256": "4fcc41ba7be74c2a9fd5f45f3668de580e7e4424e4ef542a803178d37212ba25",
+      "count": 72,
+      "languages": {
+        "ru": 24,
+        "en": 24,
+        "pl": 24
+      },
+      "groups": {
+        "city:negative": 6,
+        "code:negative": 6,
+        "disease:negative": 6,
+        "email:positive": 6,
+        "finance:negative": 6,
+        "indirect_personal_identifier:positive": 6,
+        "medical_condition:positive": 6,
+        "medical_treatment:positive": 6,
+        "person:positive": 6,
+        "personal_financial_situation:positive": 6,
+        "profession:negative": 6,
+        "treatment:negative": 6
+      }
+    }
+  }
+}

@@ -1,0 +1,1186 @@
+{
+  "protocol": "repair-v1-name-protocol.json",
+  "training": "repair-v1-boundary-restart-training.json",
+  "regression_audit": "repair-v1-name-regression-audit.json",
+  "regression_passed": true,
+  "checks": {
+    "no_old_test_gold_losses": false,
+    "all_original_base_characters_preserved": true,
+    "no_more_negative_cases_masked": true,
+    "no_more_overmasked_controls": true,
+    "all6_test_names_fully_masked": true,
+    "all6_test_secrets_fully_masked": false,
+    "sensitive_coverage_not_lower": true
+  },
+  "all_checks_passed": false,
+  "regressed_gold": [
+    {
+      "id": "repair-v1-test-pl-password-00",
+      "label": "SECRET"
+    }
+  ],
+  "runs": {
+    "validation-new": {
+      "report": "repair-v1-name-validation-new.json",
+      "totals": {
+        "cases": 72,
+        "successful_cases": 72,
+        "errors": 0,
+        "expected": 36,
+        "masked": 36,
+        "exact": 31,
+        "full_masking_recall": 1.0,
+        "exact_boundary_recall": 0.8611111111111112,
+        "keep_total": 108,
+        "overmasked": 14,
+        "labels": {
+          "OTHER": {
+            "total": 24,
+            "masked": 24,
+            "exact": 24
+          },
+          "PERSON": {
+            "total": 6,
+            "masked": 6,
+            "exact": 2
+          },
+          "SECRET": {
+            "total": 6,
+            "masked": 6,
+            "exact": 5
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 12,
+          "exact": 11,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 0.9166666666666666,
+          "keep_total": 36,
+          "overmasked": 4,
+          "labels": {
+            "OTHER": {
+              "total": 8,
+              "masked": 8,
+              "exact": 8
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "pl": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 12,
+          "exact": 10,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 0.8333333333333334,
+          "keep_total": 36,
+          "overmasked": 4,
+          "labels": {
+            "OTHER": {
+              "total": 8,
+              "masked": 8,
+              "exact": 8
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 0
+            },
+            "SECRET": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "ru": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 12,
+          "exact": 10,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 0.8333333333333334,
+          "keep_total": 36,
+          "overmasked": 6,
+          "labels": {
+            "OTHER": {
+              "total": 8,
+              "masked": 8,
+              "exact": 8
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 2,
+              "masked": 2,
+              "exact": 1
+            }
+          }
+        }
+      },
+      "groups": {
+        "api_key:positive": {
+          "cases": 3,
+          "successful_cases": 3,
+          "errors": 0,
+          "expected": 3,
+          "masked": 3,
+          "exact": 3,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "SECRET": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            }
+          }
+        },
+        "city:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 5,
+          "labels": {}
+        },
+        "code:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        },
+        "disease:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 1,
+          "labels": {}
+        },
+        "finance:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        },
+        "indirect_personal_identifier:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 12,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "medical_condition:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 12,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "medical_treatment:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 12,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "password:positive": {
+          "cases": 3,
+          "successful_cases": 3,
+          "errors": 0,
+          "expected": 3,
+          "masked": 3,
+          "exact": 2,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 0.6666666666666666,
+          "keep_total": 6,
+          "overmasked": 1,
+          "labels": {
+            "SECRET": {
+              "total": 3,
+              "masked": 3,
+              "exact": 2
+            }
+          }
+        },
+        "person:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 2,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 0.3333333333333333,
+          "keep_total": 12,
+          "overmasked": 3,
+          "labels": {
+            "PERSON": {
+              "total": 6,
+              "masked": 6,
+              "exact": 2
+            }
+          }
+        },
+        "personal_financial_situation:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 12,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "profession:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 4,
+          "labels": {}
+        },
+        "treatment:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        }
+      },
+      "timings": {
+        "uncached_detection": {
+          "samples": 72,
+          "total_seconds": 52.42805779199989,
+          "median_seconds": 0.7273136564981542,
+          "p95_seconds": 0.7798760069999844
+        },
+        "first_case": {
+          "samples": 1,
+          "total_seconds": 0.7798760069999844,
+          "median_seconds": 0.7798760069999844,
+          "p95_seconds": 0.7798760069999844
+        },
+        "warm_subsequent_cases": {
+          "samples": 71,
+          "total_seconds": 51.648181784999906,
+          "median_seconds": 0.7268746760091744,
+          "p95_seconds": 0.7797295280033723
+        },
+        "cached_lookup": {
+          "samples": 72,
+          "total_seconds": 0.0006757240480510518,
+          "median_seconds": 8.426497515756637e-06,
+          "p95_seconds": 1.1758995242416859e-05
+        },
+        "stages": {
+          "base": {
+            "samples": 72,
+            "total_seconds": 21.82371080898156,
+            "median_seconds": 0.30138745700242,
+            "p95_seconds": 0.32506077901052777
+          },
+          "baseline_freeze": {
+            "samples": 72,
+            "total_seconds": 0.018526946994825266,
+            "median_seconds": 0.00023581400455441326,
+            "p95_seconds": 0.00037957800668664277
+          },
+          "sensitive": {
+            "samples": 72,
+            "total_seconds": 30.567996157042217,
+            "median_seconds": 0.4243326070063631,
+            "p95_seconds": 0.4609502609964693
+          }
+        }
+      },
+      "peak_rss": {
+        "available": true,
+        "value": 3109707776,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      },
+      "negative_cases_masked": 10
+    },
+    "test-old-dual": {
+      "report": "repair-v1-name-test-old-dual.json",
+      "totals": {
+        "cases": 72,
+        "successful_cases": 72,
+        "errors": 0,
+        "expected": 36,
+        "masked": 31,
+        "exact": 29,
+        "full_masking_recall": 0.8611111111111112,
+        "exact_boundary_recall": 0.8055555555555556,
+        "keep_total": 108,
+        "overmasked": 20,
+        "labels": {
+          "OTHER": {
+            "total": 24,
+            "masked": 19,
+            "exact": 19
+          },
+          "PERSON": {
+            "total": 6,
+            "masked": 6,
+            "exact": 5
+          },
+          "SECRET": {
+            "total": 6,
+            "masked": 6,
+            "exact": 5
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 10,
+          "exact": 9,
+          "full_masking_recall": 0.8333333333333334,
+          "exact_boundary_recall": 0.75,
+          "keep_total": 36,
+          "overmasked": 6,
+          "labels": {
+            "OTHER": {
+              "total": 8,
+              "masked": 6,
+              "exact": 6
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "pl": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 10,
+          "exact": 10,
+          "full_masking_recall": 0.8333333333333334,
+          "exact_boundary_recall": 0.8333333333333334,
+          "keep_total": 36,
+          "overmasked": 5,
+          "labels": {
+            "OTHER": {
+              "total": 8,
+              "masked": 6,
+              "exact": 6
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "SECRET": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "ru": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 11,
+          "exact": 10,
+          "full_masking_recall": 0.9166666666666666,
+          "exact_boundary_recall": 0.8333333333333334,
+          "keep_total": 36,
+          "overmasked": 9,
+          "labels": {
+            "OTHER": {
+              "total": 8,
+              "masked": 7,
+              "exact": 7
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            },
+            "SECRET": {
+              "total": 2,
+              "masked": 2,
+              "exact": 1
+            }
+          }
+        }
+      },
+      "groups": {
+        "api_key:positive": {
+          "cases": 3,
+          "successful_cases": 3,
+          "errors": 0,
+          "expected": 3,
+          "masked": 3,
+          "exact": 3,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "SECRET": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            }
+          }
+        },
+        "city:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 6,
+          "labels": {}
+        },
+        "code:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 2,
+          "labels": {}
+        },
+        "disease:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 3,
+          "labels": {}
+        },
+        "finance:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        },
+        "indirect_personal_identifier:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 12,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "medical_condition:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 1,
+          "exact": 1,
+          "full_masking_recall": 0.16666666666666666,
+          "exact_boundary_recall": 0.16666666666666666,
+          "keep_total": 12,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        },
+        "medical_treatment:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 12,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "password:positive": {
+          "cases": 3,
+          "successful_cases": 3,
+          "errors": 0,
+          "expected": 3,
+          "masked": 3,
+          "exact": 2,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 0.6666666666666666,
+          "keep_total": 6,
+          "overmasked": 1,
+          "labels": {
+            "SECRET": {
+              "total": 3,
+              "masked": 3,
+              "exact": 2
+            }
+          }
+        },
+        "person:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 5,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 0.8333333333333334,
+          "keep_total": 12,
+          "overmasked": 1,
+          "labels": {
+            "PERSON": {
+              "total": 6,
+              "masked": 6,
+              "exact": 5
+            }
+          }
+        },
+        "personal_financial_situation:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 12,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "profession:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 5,
+          "labels": {}
+        },
+        "treatment:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 2,
+          "labels": {}
+        }
+      },
+      "timings": {
+        "uncached_detection": {
+          "samples": 72,
+          "total_seconds": 50.53965754498495,
+          "median_seconds": 0.6978135745011969,
+          "p95_seconds": 0.7481138369912514
+        },
+        "first_case": {
+          "samples": 1,
+          "total_seconds": 0.7044741749996319,
+          "median_seconds": 0.7044741749996319,
+          "p95_seconds": 0.7044741749996319
+        },
+        "warm_subsequent_cases": {
+          "samples": 71,
+          "total_seconds": 49.835183369985316,
+          "median_seconds": 0.6974645269947359,
+          "p95_seconds": 0.7481138369912514
+        },
+        "cached_lookup": {
+          "samples": 72,
+          "total_seconds": 0.0006421319558285177,
+          "median_seconds": 8.264003554359078e-06,
+          "p95_seconds": 1.2814998626708984e-05
+        },
+        "stages": {
+          "base": {
+            "samples": 72,
+            "total_seconds": 21.055675137016806,
+            "median_seconds": 0.2897925835059141,
+            "p95_seconds": 0.3177668580028694
+          },
+          "baseline_freeze": {
+            "samples": 72,
+            "total_seconds": 0.01861572003690526,
+            "median_seconds": 0.00022720100241713226,
+            "p95_seconds": 0.0003708649892359972
+          },
+          "sensitive": {
+            "samples": 72,
+            "total_seconds": 29.447955394163728,
+            "median_seconds": 0.40601622750546085,
+            "p95_seconds": 0.441118043003371
+          }
+        }
+      },
+      "peak_rss": {
+        "available": true,
+        "value": 3110035456,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      },
+      "negative_cases_masked": 18
+    },
+    "test-new": {
+      "report": "repair-v1-name-test-new.json",
+      "totals": {
+        "cases": 72,
+        "successful_cases": 72,
+        "errors": 0,
+        "expected": 36,
+        "masked": 35,
+        "exact": 31,
+        "full_masking_recall": 0.9722222222222222,
+        "exact_boundary_recall": 0.8611111111111112,
+        "keep_total": 108,
+        "overmasked": 17,
+        "labels": {
+          "OTHER": {
+            "total": 24,
+            "masked": 24,
+            "exact": 24
+          },
+          "PERSON": {
+            "total": 6,
+            "masked": 6,
+            "exact": 3
+          },
+          "SECRET": {
+            "total": 6,
+            "masked": 5,
+            "exact": 4
+          }
+        }
+      },
+      "languages": {
+        "en": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 12,
+          "exact": 11,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 0.9166666666666666,
+          "keep_total": 36,
+          "overmasked": 7,
+          "labels": {
+            "OTHER": {
+              "total": 8,
+              "masked": 8,
+              "exact": 8
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 2,
+              "masked": 2,
+              "exact": 2
+            }
+          }
+        },
+        "pl": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 11,
+          "exact": 10,
+          "full_masking_recall": 0.9166666666666666,
+          "exact_boundary_recall": 0.8333333333333334,
+          "keep_total": 36,
+          "overmasked": 4,
+          "labels": {
+            "OTHER": {
+              "total": 8,
+              "masked": 8,
+              "exact": 8
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 2,
+              "masked": 1,
+              "exact": 1
+            }
+          }
+        },
+        "ru": {
+          "cases": 24,
+          "successful_cases": 24,
+          "errors": 0,
+          "expected": 12,
+          "masked": 12,
+          "exact": 10,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 0.8333333333333334,
+          "keep_total": 36,
+          "overmasked": 6,
+          "labels": {
+            "OTHER": {
+              "total": 8,
+              "masked": 8,
+              "exact": 8
+            },
+            "PERSON": {
+              "total": 2,
+              "masked": 2,
+              "exact": 1
+            },
+            "SECRET": {
+              "total": 2,
+              "masked": 2,
+              "exact": 1
+            }
+          }
+        }
+      },
+      "groups": {
+        "api_key:positive": {
+          "cases": 3,
+          "successful_cases": 3,
+          "errors": 0,
+          "expected": 3,
+          "masked": 3,
+          "exact": 3,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {
+            "SECRET": {
+              "total": 3,
+              "masked": 3,
+              "exact": 3
+            }
+          }
+        },
+        "city:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 6,
+          "labels": {}
+        },
+        "code:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 1,
+          "labels": {}
+        },
+        "disease:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 1,
+          "labels": {}
+        },
+        "finance:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        },
+        "indirect_personal_identifier:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 12,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "medical_condition:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 12,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "medical_treatment:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 12,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "password:positive": {
+          "cases": 3,
+          "successful_cases": 3,
+          "errors": 0,
+          "expected": 3,
+          "masked": 2,
+          "exact": 1,
+          "full_masking_recall": 0.6666666666666666,
+          "exact_boundary_recall": 0.3333333333333333,
+          "keep_total": 6,
+          "overmasked": 1,
+          "labels": {
+            "SECRET": {
+              "total": 3,
+              "masked": 2,
+              "exact": 1
+            }
+          }
+        },
+        "person:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 3,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 0.5,
+          "keep_total": 12,
+          "overmasked": 3,
+          "labels": {
+            "PERSON": {
+              "total": 6,
+              "masked": 6,
+              "exact": 3
+            }
+          }
+        },
+        "personal_financial_situation:positive": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 6,
+          "masked": 6,
+          "exact": 6,
+          "full_masking_recall": 1.0,
+          "exact_boundary_recall": 1.0,
+          "keep_total": 12,
+          "overmasked": 0,
+          "labels": {
+            "OTHER": {
+              "total": 6,
+              "masked": 6,
+              "exact": 6
+            }
+          }
+        },
+        "profession:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 5,
+          "labels": {}
+        },
+        "treatment:negative": {
+          "cases": 6,
+          "successful_cases": 6,
+          "errors": 0,
+          "expected": 0,
+          "masked": 0,
+          "exact": 0,
+          "full_masking_recall": null,
+          "exact_boundary_recall": null,
+          "keep_total": 6,
+          "overmasked": 0,
+          "labels": {}
+        }
+      },
+      "timings": {
+        "uncached_detection": {
+          "samples": 72,
+          "total_seconds": 50.831563134037424,
+          "median_seconds": 0.6990749365068041,
+          "p95_seconds": 0.7757371260086074
+        },
+        "first_case": {
+          "samples": 1,
+          "total_seconds": 0.6963580599986017,
+          "median_seconds": 0.6963580599986017,
+          "p95_seconds": 0.6963580599986017
+        },
+        "warm_subsequent_cases": {
+          "samples": 71,
+          "total_seconds": 50.13520507403882,
+          "median_seconds": 0.6993036270141602,
+          "p95_seconds": 0.7757371260086074
+        },
+        "cached_lookup": {
+          "samples": 72,
+          "total_seconds": 0.000622609950369224,
+          "median_seconds": 8.450995665043592e-06,
+          "p95_seconds": 1.1030002497136593e-05
+        },
+        "stages": {
+          "base": {
+            "samples": 72,
+            "total_seconds": 21.109105241994257,
+            "median_seconds": 0.29242879649973474,
+            "p95_seconds": 0.3206489949952811
+          },
+          "baseline_freeze": {
+            "samples": 72,
+            "total_seconds": 0.01918831699003931,
+            "median_seconds": 0.00023930750467116013,
+            "p95_seconds": 0.00038293299439828843
+          },
+          "sensitive": {
+            "samples": 72,
+            "total_seconds": 29.6852482509712,
+            "median_seconds": 0.4095729174950975,
+            "p95_seconds": 0.4550401689921273
+          }
+        }
+      },
+      "peak_rss": {
+        "available": true,
+        "value": 3108823040,
+        "unit": "bytes",
+        "scope": "process lifetime high-water mark"
+      },
+      "negative_cases_masked": 13
+    }
+  },
+  "scope": "Authored synthetic holdouts; masked nonspace coverage and sparse safe-controls, not precision/F1. Protected positions are retained; final labels/bounds may change."
+}

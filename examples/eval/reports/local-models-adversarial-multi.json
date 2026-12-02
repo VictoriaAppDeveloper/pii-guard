@@ -1,0 +1,5889 @@
+{
+  "backend": "gliner2",
+  "threshold": 0.35,
+  "regex_enabled": true,
+  "corpus_sha256": "edf5b26cf65051ad222083214ec4c6f9232acee8f364b4b685745ebfa034eeb2",
+  "packages": {
+    "pii-guard": "0.1.0",
+    "gliner2": "2.1.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.22.2",
+    "huggingface-hub": "2.4.0"
+  },
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "metric_scope": "Successful cases only; each gold fragment requires all occurrences. Exact boundaries ignore labels. Keep checks are sparse, not precision or F1.",
+  "model_dir": "/home/vi/pii-guard/.cache/pii-models/multi",
+  "timing_scope": "First scored case uses a fresh pipeline; neural detectors have already completed warmup. Cached lookup is retrieval only, not repeated inference; p95 uses nearest rank.",
+  "warmup_load_seconds": 7.498556182006723,
+  "schema": [
+    "person",
+    "full_name",
+    "first_name",
+    "last_name",
+    "date_of_birth",
+    "email",
+    "phone_number",
+    "address",
+    "street_address",
+    "postal_code",
+    "national_id_number",
+    "passport_number",
+    "drivers_license_number",
+    "tax_id",
+    "iban",
+    "bank_account",
+    "payment_card",
+    "username",
+    "ip_address",
+    "password",
+    "api_key",
+    "access_token"
+  ],
+  "label_map": {
+    "person": "PERSON",
+    "full_name": "PERSON",
+    "first_name": "PERSON",
+    "last_name": "PERSON",
+    "date_of_birth": "DATE",
+    "email": "EMAIL",
+    "phone_number": "PHONE",
+    "address": "ADDRESS",
+    "street_address": "ADDRESS",
+    "postal_code": "ADDRESS",
+    "national_id_number": "GOV_ID",
+    "passport_number": "GOV_ID",
+    "drivers_license_number": "GOV_ID",
+    "tax_id": "GOV_ID",
+    "iban": "FINANCIAL",
+    "bank_account": "FINANCIAL",
+    "payment_card": "FINANCIAL",
+    "username": "USERNAME",
+    "ip_address": "IP",
+    "password": "SECRET",
+    "api_key": "SECRET",
+    "access_token": "SECRET"
+  },
+  "chunks": {
+    "size_characters": 1200,
+    "overlap_characters": 120
+  },
+  "offline_flags": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1"
+  },
+  "model_file_bytes": 1249093728,
+  "model_file_bytes_scope": "Logical snapshot file bytes, following file symlinks; not allocated disk space",
+  "model_fingerprints_sha256": {
+    "config.json": "7449d789b1be1423ce23549c02cc9bd87410d0fdf525a5468dcff4f0341f2986",
+    "model.safetensors": "7d982cda9e478d98933854a976f777e75732bce6d9fa54c3ee243562b804b627",
+    "tokenizer.json": "a1c7ccb287623cccb7c03150953b6d2a09dd95122933393c9151c3a60095c97e"
+  },
+  "totals": {
+    "cases": 261,
+    "successful_cases": 261,
+    "errors": 0,
+    "expected": 269,
+    "masked": 258,
+    "exact": 252,
+    "full_masking_recall": 0.9591078066914498,
+    "exact_boundary_recall": 0.9368029739776952,
+    "keep_total": 241,
+    "overmasked": 18,
+    "labels": {
+      "ADDRESS": {
+        "total": 12,
+        "masked": 10,
+        "exact": 10
+      },
+      "DATE": {
+        "total": 11,
+        "masked": 11,
+        "exact": 11
+      },
+      "EMAIL": {
+        "total": 25,
+        "masked": 25,
+        "exact": 24
+      },
+      "FINANCIAL": {
+        "total": 20,
+        "masked": 20,
+        "exact": 20
+      },
+      "GOV_ID": {
+        "total": 94,
+        "masked": 94,
+        "exact": 94
+      },
+      "IP": {
+        "total": 5,
+        "masked": 5,
+        "exact": 5
+      },
+      "OTHER": {
+        "total": 21,
+        "masked": 16,
+        "exact": 16
+      },
+      "PERSON": {
+        "total": 21,
+        "masked": 17,
+        "exact": 13
+      },
+      "PHONE": {
+        "total": 17,
+        "masked": 17,
+        "exact": 17
+      },
+      "SECRET": {
+        "total": 35,
+        "masked": 35,
+        "exact": 34
+      },
+      "USERNAME": {
+        "total": 8,
+        "masked": 8,
+        "exact": 8
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "documents/ru-inn10",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.19484213699615793,
+      "cached_lookup_seconds": 1.9318002159707248e-05,
+      "lang": "unspecified",
+      "group": "documents"
+    },
+    {
+      "id": "document-variants/ru-inn10-json",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1393874790010159,
+      "cached_lookup_seconds": 1.8578000890556723e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "document-variants/ru-inn10-bare",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.13870841699826997,
+      "cached_lookup_seconds": 2.496700471965596e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "documents/ru-inn12",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15978974499739707,
+      "cached_lookup_seconds": 2.65199996647425e-05,
+      "lang": "unspecified",
+      "group": "documents"
+    },
+    {
+      "id": "document-variants/ru-inn12-json",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15152239499730058,
+      "cached_lookup_seconds": 2.3800996132194996e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "document-variants/ru-inn12-bare",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.13713971700053662,
+      "cached_lookup_seconds": 1.581899414304644e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "documents/ru-snils",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14220101299724774,
+      "cached_lookup_seconds": 2.3339998733717948e-05,
+      "lang": "unspecified",
+      "group": "documents"
+    },
+    {
+      "id": "document-variants/ru-snils-json",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.149456419996568,
+      "cached_lookup_seconds": 1.7026002751663327e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "document-variants/ru-snils-bare",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14394967399857705,
+      "cached_lookup_seconds": 1.6921003407333046e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "documents/ru-passport",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14319539300049655,
+      "cached_lookup_seconds": 2.4644003133289516e-05,
+      "lang": "unspecified",
+      "group": "documents"
+    },
+    {
+      "id": "document-variants/ru-passport-json",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15394340900093084,
+      "cached_lookup_seconds": 1.8753002223093063e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "document-variants/ru-passport-bare",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14468553900223924,
+      "cached_lookup_seconds": 1.6584999684710056e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "documents/ru-series",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.13984039200295229,
+      "cached_lookup_seconds": 2.0922998373862356e-05,
+      "lang": "unspecified",
+      "group": "documents"
+    },
+    {
+      "id": "document-variants/ru-series-json",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14664703100424958,
+      "cached_lookup_seconds": 1.8799997633323073e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "document-variants/ru-series-bare",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14019343199470313,
+      "cached_lookup_seconds": 1.766700006555766e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "documents/ru-driving",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.17282458700356074,
+      "cached_lookup_seconds": 2.0487997971940786e-05,
+      "lang": "unspecified",
+      "group": "documents"
+    },
+    {
+      "id": "document-variants/ru-driving-json",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.4243936290004058,
+      "cached_lookup_seconds": 1.789299858501181e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "document-variants/ru-driving-bare",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.2204668960039271,
+      "cached_lookup_seconds": 2.2790998627897352e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "documents/pl-pesel",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.2993701399973361,
+      "cached_lookup_seconds": 1.591500040376559e-05,
+      "lang": "unspecified",
+      "group": "documents"
+    },
+    {
+      "id": "document-variants/pl-pesel-json",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.22740238400001545,
+      "cached_lookup_seconds": 1.9922001229133457e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "document-variants/pl-pesel-bare",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.2163483569966047,
+      "cached_lookup_seconds": 1.8765997083391994e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "documents/de-tax",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.21153640400007134,
+      "cached_lookup_seconds": 1.9278006220702082e-05,
+      "lang": "unspecified",
+      "group": "documents"
+    },
+    {
+      "id": "document-variants/de-tax-json",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.218412645997887,
+      "cached_lookup_seconds": 1.8031001673080027e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "document-variants/de-tax-bare",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.20646177899470786,
+      "cached_lookup_seconds": 1.7578000552020967e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "documents/es-dni",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.20740777099854313,
+      "cached_lookup_seconds": 1.9255996448919177e-05,
+      "lang": "unspecified",
+      "group": "documents"
+    },
+    {
+      "id": "document-variants/es-dni-json",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.21269207700242987,
+      "cached_lookup_seconds": 1.8230006389785558e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "document-variants/es-dni-bare",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.20709152900235495,
+      "cached_lookup_seconds": 1.9107996195089072e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "documents/es-nie",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.21020767799927853,
+      "cached_lookup_seconds": 1.7315003788098693e-05,
+      "lang": "unspecified",
+      "group": "documents"
+    },
+    {
+      "id": "document-variants/es-nie-json",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.21712440700503066,
+      "cached_lookup_seconds": 1.871800486696884e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "document-variants/es-nie-bare",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.20506093799485825,
+      "cached_lookup_seconds": 1.9191000319551677e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "documents/it-tax",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.2141904220043216,
+      "cached_lookup_seconds": 1.851199340308085e-05,
+      "lang": "unspecified",
+      "group": "documents"
+    },
+    {
+      "id": "document-variants/it-tax-json",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.22024318100011442,
+      "cached_lookup_seconds": 2.046299778157845e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "document-variants/it-tax-bare",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.20855443899927195,
+      "cached_lookup_seconds": 2.0358005713205785e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "documents/fr-nir",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.21707297999819275,
+      "cached_lookup_seconds": 1.978399814106524e-05,
+      "lang": "unspecified",
+      "group": "documents"
+    },
+    {
+      "id": "document-variants/fr-nir-json",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.22066868900583358,
+      "cached_lookup_seconds": 1.921800139825791e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "document-variants/fr-nir-bare",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.20937730099831242,
+      "cached_lookup_seconds": 1.820499892346561e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "documents/fr-corsica",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.21060146800300572,
+      "cached_lookup_seconds": 2.1906998881604522e-05,
+      "lang": "unspecified",
+      "group": "documents"
+    },
+    {
+      "id": "document-variants/fr-corsica-json",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15977011500217486,
+      "cached_lookup_seconds": 2.0578998373821378e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "document-variants/fr-corsica-bare",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14874131199758267,
+      "cached_lookup_seconds": 1.6095000319182873e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "documents/us-ssn",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15118344000075012,
+      "cached_lookup_seconds": 1.7473001207690686e-05,
+      "lang": "unspecified",
+      "group": "documents"
+    },
+    {
+      "id": "document-variants/us-ssn-json",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15627252299600514,
+      "cached_lookup_seconds": 1.844899816205725e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "document-variants/us-ssn-bare",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.13678294199780794,
+      "cached_lookup_seconds": 2.0751002011820674e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "documents/uk-nino",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1486866760023986,
+      "cached_lookup_seconds": 1.565900311106816e-05,
+      "lang": "unspecified",
+      "group": "documents"
+    },
+    {
+      "id": "document-variants/uk-nino-json",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.152497625000251,
+      "cached_lookup_seconds": 2.1841995476279408e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "document-variants/uk-nino-bare",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15114168599393452,
+      "cached_lookup_seconds": 1.9009996321983635e-05,
+      "lang": "unspecified",
+      "group": "document-variants"
+    },
+    {
+      "id": "document-edges/ru-passport-nbsp",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.17622584699711297,
+      "cached_lookup_seconds": 1.7122998542618006e-05,
+      "lang": "unspecified",
+      "group": "document-edges"
+    },
+    {
+      "id": "document-edges/ru-passport-ocr",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14551581899286248,
+      "cached_lookup_seconds": 1.7943995771929622e-05,
+      "lang": "unspecified",
+      "group": "document-edges"
+    },
+    {
+      "id": "document-edges/ru-passport-newline",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1503898449955159,
+      "cached_lookup_seconds": 1.6810998204164207e-05,
+      "lang": "unspecified",
+      "group": "document-edges"
+    },
+    {
+      "id": "document-edges/ru-driving-long-context",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1538869669966516,
+      "cached_lookup_seconds": 1.813699782360345e-05,
+      "lang": "unspecified",
+      "group": "document-edges"
+    },
+    {
+      "id": "document-edges/ru-passport-after",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14657224500115262,
+      "cached_lookup_seconds": 1.7637998098507524e-05,
+      "lang": "unspecified",
+      "group": "document-edges"
+    },
+    {
+      "id": "document-edges/pl-pesel-spaces",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1439172120008152,
+      "cached_lookup_seconds": 1.7026002751663327e-05,
+      "lang": "unspecified",
+      "group": "document-edges"
+    },
+    {
+      "id": "document-edges/pl-pesel-fullwidth",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14666662699892186,
+      "cached_lookup_seconds": 2.0777995814569294e-05,
+      "lang": "unspecified",
+      "group": "document-edges"
+    },
+    {
+      "id": "document-edges/de-tax-nbsp",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15691461999813328,
+      "cached_lookup_seconds": 1.6878999304026365e-05,
+      "lang": "unspecified",
+      "group": "document-edges"
+    },
+    {
+      "id": "document-edges/es-dni-space",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1538673100003507,
+      "cached_lookup_seconds": 1.6931000573094934e-05,
+      "lang": "unspecified",
+      "group": "document-edges"
+    },
+    {
+      "id": "document-edges/es-dni-lower",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14644994300033432,
+      "cached_lookup_seconds": 1.7689999367576092e-05,
+      "lang": "unspecified",
+      "group": "document-edges"
+    },
+    {
+      "id": "document-edges/es-nie-lower",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.147839893004857,
+      "cached_lookup_seconds": 1.795999560272321e-05,
+      "lang": "unspecified",
+      "group": "document-edges"
+    },
+    {
+      "id": "document-edges/it-tax-lower",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15253384999959962,
+      "cached_lookup_seconds": 1.8108999938704073e-05,
+      "lang": "unspecified",
+      "group": "document-edges"
+    },
+    {
+      "id": "document-edges/it-tax-omocodia",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1507861009959015,
+      "cached_lookup_seconds": 1.898800110211596e-05,
+      "lang": "unspecified",
+      "group": "document-edges"
+    },
+    {
+      "id": "document-edges/fr-corsica-lower",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14876703199843178,
+      "cached_lookup_seconds": 2.7648005925584584e-05,
+      "lang": "unspecified",
+      "group": "document-edges"
+    },
+    {
+      "id": "document-edges/fr-nir-nbsp",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15072780499758665,
+      "cached_lookup_seconds": 1.6029000107664615e-05,
+      "lang": "unspecified",
+      "group": "document-edges"
+    },
+    {
+      "id": "document-edges/us-ssn-compact",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15192993699747603,
+      "cached_lookup_seconds": 1.668899494688958e-05,
+      "lang": "unspecified",
+      "group": "document-edges"
+    },
+    {
+      "id": "document-edges/us-ssn-spaces",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14280490200326312,
+      "cached_lookup_seconds": 1.8872997316066176e-05,
+      "lang": "unspecified",
+      "group": "document-edges"
+    },
+    {
+      "id": "document-edges/us-ssn-unicode-dash",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14931196800171165,
+      "cached_lookup_seconds": 1.742399763315916e-05,
+      "lang": "unspecified",
+      "group": "document-edges"
+    },
+    {
+      "id": "document-edges/uk-nino-lower",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14550841000163928,
+      "cached_lookup_seconds": 2.0984996808692813e-05,
+      "lang": "unspecified",
+      "group": "document-edges"
+    },
+    {
+      "id": "document-edges/passport-letter",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1455694800024503,
+      "cached_lookup_seconds": 1.7174003005493432e-05,
+      "lang": "unspecified",
+      "group": "document-edges"
+    },
+    {
+      "id": "document-edges/passport-order-shape",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15808365900011268,
+      "cached_lookup_seconds": 2.3027001589071006e-05,
+      "lang": "unspecified",
+      "group": "document-edges"
+    },
+    {
+      "id": "document-edges/ru-foreign-passport",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14024270300433272,
+      "cached_lookup_seconds": 1.6905003576539457e-05,
+      "lang": "unspecified",
+      "group": "document-edges"
+    },
+    {
+      "id": "additional-documents/ua-rnokpp",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14931395199528197,
+      "cached_lookup_seconds": 1.7239995941054076e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/ua-passport",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.281591038001352,
+      "cached_lookup_seconds": 2.4678003683220595e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/by-passport",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.2523303179987124,
+      "cached_lookup_seconds": 1.6181998944375664e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/kz-iin",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1668050910011516,
+      "cached_lookup_seconds": 1.69120030477643e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/nl-bsn",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14193060799880186,
+      "cached_lookup_seconds": 1.6097998013719916e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/be-national",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.16026214999874355,
+      "cached_lookup_seconds": 1.7146994650829583e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/pt-nif",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14826361899758922,
+      "cached_lookup_seconds": 1.9730003259610385e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/se-personnummer",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15386964599747444,
+      "cached_lookup_seconds": 1.8614002328831702e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/fi-identity",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15011424200201873,
+      "cached_lookup_seconds": 1.7411999579053372e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/no-fodselsnummer",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1577223589993082,
+      "cached_lookup_seconds": 1.671299833105877e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/ro-cnp",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15205896000406938,
+      "cached_lookup_seconds": 1.6719000996090472e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/cz-birth",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15947818499989808,
+      "cached_lookup_seconds": 1.5994999557733536e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/br-cpf",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15037474199925782,
+      "cached_lookup_seconds": 1.598399830982089e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/ca-sin",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.16060410600039177,
+      "cached_lookup_seconds": 2.0157000108156353e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/au-tfn",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1732923050003592,
+      "cached_lookup_seconds": 1.525499828858301e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/in-aadhaar",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.21502183099801186,
+      "cached_lookup_seconds": 2.1015002857893705e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/in-pan",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.2232418389976374,
+      "cached_lookup_seconds": 1.955799962161109e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/jp-mynumber",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.2147297219999018,
+      "cached_lookup_seconds": 2.0510000467766076e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/kr-rrn",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.21296700600214535,
+      "cached_lookup_seconds": 1.926800177898258e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/cn-id",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.21160179599974072,
+      "cached_lookup_seconds": 1.643499854253605e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/sg-nric",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.19816089900268707,
+      "cached_lookup_seconds": 1.6341000446118414e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/za-id",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.17744923099962762,
+      "cached_lookup_seconds": 1.6851001419126987e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/tr-id",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15233095100120408,
+      "cached_lookup_seconds": 1.6872996638994664e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/mx-curp",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14297811599681154,
+      "cached_lookup_seconds": 1.6295001842081547e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/ae-emirates",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14386813499731943,
+      "cached_lookup_seconds": 2.1472995285876095e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "additional-documents/il-id",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1525816159992246,
+      "cached_lookup_seconds": 1.7058002413250506e-05,
+      "lang": "unspecified",
+      "group": "additional-documents"
+    },
+    {
+      "id": "contacts/email-ascii",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1523143610029365,
+      "cached_lookup_seconds": 2.3041997337713838e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/email-plus",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.16249291299754987,
+      "cached_lookup_seconds": 1.6912999853957444e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/email-unicode",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15502761399693554,
+      "cached_lookup_seconds": 1.8569000530987978e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/email-apostrophe",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14803144900361076,
+      "cached_lookup_seconds": 2.228099765488878e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/email-quoted",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15644216800137656,
+      "cached_lookup_seconds": 1.806599902920425e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/email-idn",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.17372333900129888,
+      "cached_lookup_seconds": 2.2435000573750585e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/email-uppercase",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15513127300073393,
+      "cached_lookup_seconds": 2.1963998733554035e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/email-zero-width",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.16820207300042966,
+      "cached_lookup_seconds": 2.2213003830984235e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/email-fullwidth-at",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.160643221999635,
+      "cached_lookup_seconds": 1.705100294202566e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/email-obfuscated",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15870191900467034,
+      "cached_lookup_seconds": 1.8008002371061593e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/email-html-entity",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15368146399850957,
+      "cached_lookup_seconds": 1.7619997379370034e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/email-percent",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1571571309978026,
+      "cached_lookup_seconds": 1.6745994798839092e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/phone-us",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PHONE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1535270690001198,
+      "cached_lookup_seconds": 1.69649938470684e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/phone-gb",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PHONE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15119864499865798,
+      "cached_lookup_seconds": 1.911900471895933e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/phone-international-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PHONE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15800316500099143,
+      "cached_lookup_seconds": 2.2453998099081218e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/phone-ru",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PHONE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15355196699965745,
+      "cached_lookup_seconds": 1.732500095386058e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/phone-pl",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PHONE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15236479099985445,
+      "cached_lookup_seconds": 2.106899773934856e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/phone-de",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PHONE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.16544293700280832,
+      "cached_lookup_seconds": 2.254699938930571e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/phone-fr",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PHONE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15061530599632533,
+      "cached_lookup_seconds": 2.3343003704212606e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/phone-in",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PHONE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.18313735099945916,
+      "cached_lookup_seconds": 3.404200106160715e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/phone-jp",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PHONE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.42409682599827647,
+      "cached_lookup_seconds": 1.607099693501368e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/phone-nbspace",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PHONE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.20450998799788067,
+      "cached_lookup_seconds": 1.6198006051126868e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/phone-dash",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PHONE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.20197343900508713,
+      "cached_lookup_seconds": 2.1414001821540296e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/phone-arabic-digits",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PHONE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.19713939399662195,
+      "cached_lookup_seconds": 2.4237000616267323e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/phone-fullwidth",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PHONE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.162788339999679,
+      "cached_lookup_seconds": 1.7548998584970832e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/phone-extension",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PHONE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.16218754200235708,
+      "cached_lookup_seconds": 1.7217003914993256e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "contacts/phone-zero-width",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PHONE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14737889399839332,
+      "cached_lookup_seconds": 2.1812003978993744e-05,
+      "lang": "unspecified",
+      "group": "contacts"
+    },
+    {
+      "id": "financial/card",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15573716899962164,
+      "cached_lookup_seconds": 1.7293998098466545e-05,
+      "lang": "unspecified",
+      "group": "financial"
+    },
+    {
+      "id": "financial/card-dashes",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14990931099600857,
+      "cached_lookup_seconds": 1.6359001165255904e-05,
+      "lang": "unspecified",
+      "group": "financial"
+    },
+    {
+      "id": "financial/card-nbsp",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1474948149989359,
+      "cached_lookup_seconds": 2.2749001800548285e-05,
+      "lang": "unspecified",
+      "group": "financial"
+    },
+    {
+      "id": "financial/card-narrow-nbsp",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.17641756300145062,
+      "cached_lookup_seconds": 1.909300044644624e-05,
+      "lang": "unspecified",
+      "group": "financial"
+    },
+    {
+      "id": "financial/card-newline",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15126204900298035,
+      "cached_lookup_seconds": 1.9295002857688814e-05,
+      "lang": "unspecified",
+      "group": "financial"
+    },
+    {
+      "id": "financial/card-fullwidth",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14103949000127614,
+      "cached_lookup_seconds": 2.471199695719406e-05,
+      "lang": "unspecified",
+      "group": "financial"
+    },
+    {
+      "id": "financial/card-ocr",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14529700700222747,
+      "cached_lookup_seconds": 1.6270998457912356e-05,
+      "lang": "unspecified",
+      "group": "financial"
+    },
+    {
+      "id": "financial/cvv",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14336013100546552,
+      "cached_lookup_seconds": 1.736799458740279e-05,
+      "lang": "unspecified",
+      "group": "financial"
+    },
+    {
+      "id": "financial/expiry",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1549564249944524,
+      "cached_lookup_seconds": 2.1886997274123132e-05,
+      "lang": "unspecified",
+      "group": "financial"
+    },
+    {
+      "id": "financial/iban",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.17850067999825114,
+      "cached_lookup_seconds": 2.4348002625629306e-05,
+      "lang": "unspecified",
+      "group": "financial"
+    },
+    {
+      "id": "financial/iban-space",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1868934829981299,
+      "cached_lookup_seconds": 1.6568003047723323e-05,
+      "lang": "unspecified",
+      "group": "financial"
+    },
+    {
+      "id": "financial/iban-lower",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.23061753700312693,
+      "cached_lookup_seconds": 2.212999970652163e-05,
+      "lang": "unspecified",
+      "group": "financial"
+    },
+    {
+      "id": "financial/iban-nbsp",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.23065609599871095,
+      "cached_lookup_seconds": 2.1228006517048925e-05,
+      "lang": "unspecified",
+      "group": "financial"
+    },
+    {
+      "id": "financial/iban-following-word",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.19990946500183782,
+      "cached_lookup_seconds": 1.8692997400648892e-05,
+      "lang": "unspecified",
+      "group": "financial"
+    },
+    {
+      "id": "financial/account-ru",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.20546194400230888,
+      "cached_lookup_seconds": 1.949199941009283e-05,
+      "lang": "unspecified",
+      "group": "financial"
+    },
+    {
+      "id": "financial/routing-account",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.20189762100199005,
+      "cached_lookup_seconds": 1.8658996850717813e-05,
+      "lang": "unspecified",
+      "group": "financial"
+    },
+    {
+      "id": "financial/crypto",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.20000511999387527,
+      "cached_lookup_seconds": 1.7088001186493784e-05,
+      "lang": "unspecified",
+      "group": "financial"
+    },
+    {
+      "id": "financial/salary",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.199596250000468,
+      "cached_lookup_seconds": 1.7420999938622117e-05,
+      "lang": "unspecified",
+      "group": "financial"
+    },
+    {
+      "id": "secrets/password",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1986483259970555,
+      "cached_lookup_seconds": 1.7284000932704657e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/quoted-space",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.2006902799985255,
+      "cached_lookup_seconds": 1.685900497250259e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/short",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.19647850199544337,
+      "cached_lookup_seconds": 1.6407000657636672e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/unicode",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.19783067000389565,
+      "cached_lookup_seconds": 1.7839003703556955e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/json",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.2051395840026089,
+      "cached_lookup_seconds": 1.651100319577381e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/shell",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15682053500495385,
+      "cached_lookup_seconds": 1.6741003491915762e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/env",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15365222800028278,
+      "cached_lookup_seconds": 1.8309001461602747e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/lower-snake",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15426835799735272,
+      "cached_lookup_seconds": 1.8455000827088952e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/camel",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15941208300500875,
+      "cached_lookup_seconds": 1.7598002159502357e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/token",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14296970699797384,
+      "cached_lookup_seconds": 1.7470003513153642e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/cookie",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14900719199795276,
+      "cached_lookup_seconds": 2.172699896618724e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/basic",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15972027699899627,
+      "cached_lookup_seconds": 1.776799763320014e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/bearer",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.27335135899920715,
+      "cached_lookup_seconds": 2.060300175799057e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/bearer-short",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.20613816900004167,
+      "cached_lookup_seconds": 1.7277998267672956e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/aws",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.20705738099786686,
+      "cached_lookup_seconds": 1.733199314912781e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/github",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.29384720099915285,
+      "cached_lookup_seconds": 1.883300137706101e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/github-pat",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.4161497470049653,
+      "cached_lookup_seconds": 1.8801998521666974e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/slack",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.22525957899779314,
+      "cached_lookup_seconds": 2.008400042541325e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/openai",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.23276998099754564,
+      "cached_lookup_seconds": 3.0516996048390865e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/anthropic",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.23714988700521644,
+      "cached_lookup_seconds": 1.849100226536393e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/stripe",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.22704678699665237,
+      "cached_lookup_seconds": 1.876500027719885e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/gitlab",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.21014155999728246,
+      "cached_lookup_seconds": 1.898800110211596e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/google",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.16183463600464165,
+      "cached_lookup_seconds": 1.706999319139868e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/telegram",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.16310731599514838,
+      "cached_lookup_seconds": 1.882100332295522e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/jwt",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.18457061600201996,
+      "cached_lookup_seconds": 1.650299964239821e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/url",
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.17248049900081242,
+      "cached_lookup_seconds": 1.7436002963222563e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/password-hash",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.17487727900152095,
+      "cached_lookup_seconds": 2.1108004148118198e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/private-key",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.20032510199962417,
+      "cached_lookup_seconds": 2.1389001631177962e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/private-key-truncated",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.17415279600390932,
+      "cached_lookup_seconds": 1.7382997612003237e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/otp",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.17520914799388265,
+      "cached_lookup_seconds": 2.337499608984217e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/pin",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.18003223000414437,
+      "cached_lookup_seconds": 2.2765001631341875e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/recovery",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1771945529981167,
+      "cached_lookup_seconds": 1.9287996110506356e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/seed",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.20390861300256802,
+      "cached_lookup_seconds": 2.1920001017861068e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "secrets/signed-url",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.20619969499966828,
+      "cached_lookup_seconds": 2.4245004169642925e-05,
+      "lang": "unspecified",
+      "group": "secrets"
+    },
+    {
+      "id": "digital/ipv4",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "IP": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1943077620016993,
+      "cached_lookup_seconds": 2.183800097554922e-05,
+      "lang": "unspecified",
+      "group": "digital"
+    },
+    {
+      "id": "digital/private-ip",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "IP": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.19524080699920887,
+      "cached_lookup_seconds": 2.3057000362314284e-05,
+      "lang": "unspecified",
+      "group": "digital"
+    },
+    {
+      "id": "digital/ipv6-full",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "IP": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.20002334300079383,
+      "cached_lookup_seconds": 1.958699431270361e-05,
+      "lang": "unspecified",
+      "group": "digital"
+    },
+    {
+      "id": "digital/ipv6-short",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "IP": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.21569866899517365,
+      "cached_lookup_seconds": 2.0393003069330007e-05,
+      "lang": "unspecified",
+      "group": "digital"
+    },
+    {
+      "id": "digital/ipv6-url",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "IP": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.20144797299872153,
+      "cached_lookup_seconds": 1.862800127128139e-05,
+      "lang": "unspecified",
+      "group": "digital"
+    },
+    {
+      "id": "digital/mac",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.20783532499626745,
+      "cached_lookup_seconds": 1.9120001525152475e-05,
+      "lang": "unspecified",
+      "group": "digital"
+    },
+    {
+      "id": "digital/imei",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.19633039600012125,
+      "cached_lookup_seconds": 1.899600465549156e-05,
+      "lang": "unspecified",
+      "group": "digital"
+    },
+    {
+      "id": "digital/uuid",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.20329021799989277,
+      "cached_lookup_seconds": 1.6573001630604267e-05,
+      "lang": "unspecified",
+      "group": "digital"
+    },
+    {
+      "id": "digital/linux-path",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "USERNAME": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14486924900120357,
+      "cached_lookup_seconds": 1.7943995771929622e-05,
+      "lang": "unspecified",
+      "group": "digital"
+    },
+    {
+      "id": "digital/mac-path",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "USERNAME": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.17435141400346765,
+      "cached_lookup_seconds": 1.6915000742301345e-05,
+      "lang": "unspecified",
+      "group": "digital"
+    },
+    {
+      "id": "digital/windows-path",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "USERNAME": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14601553900138242,
+      "cached_lookup_seconds": 2.2810992959421128e-05,
+      "lang": "unspecified",
+      "group": "digital"
+    },
+    {
+      "id": "digital/windows-spaces",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "USERNAME": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.16889782599901082,
+      "cached_lookup_seconds": 2.1735999325755984e-05,
+      "lang": "unspecified",
+      "group": "digital"
+    },
+    {
+      "id": "digital/windows-forward",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "USERNAME": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.17969394700048724,
+      "cached_lookup_seconds": 2.129199856426567e-05,
+      "lang": "unspecified",
+      "group": "digital"
+    },
+    {
+      "id": "digital/username",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "USERNAME": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.16448765200038906,
+      "cached_lookup_seconds": 1.6926998796407133e-05,
+      "lang": "unspecified",
+      "group": "digital"
+    },
+    {
+      "id": "digital/handle",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "USERNAME": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14566148599988082,
+      "cached_lookup_seconds": 1.5644000086467713e-05,
+      "lang": "unspecified",
+      "group": "digital"
+    },
+    {
+      "id": "digital/profile-url",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "USERNAME": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.16304010600288166,
+      "cached_lookup_seconds": 2.3129003238864243e-05,
+      "lang": "unspecified",
+      "group": "digital"
+    },
+    {
+      "id": "digital/gps",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "ADDRESS": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1561245959965163,
+      "cached_lookup_seconds": 1.645700103836134e-05,
+      "lang": "unspecified",
+      "group": "digital"
+    },
+    {
+      "id": "digital/plate",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15335935299663106,
+      "cached_lookup_seconds": 2.0747997041326016e-05,
+      "lang": "unspecified",
+      "group": "digital"
+    },
+    {
+      "id": "digital/vin",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1463266479986487,
+      "cached_lookup_seconds": 1.7587000911589712e-05,
+      "lang": "unspecified",
+      "group": "digital"
+    },
+    {
+      "id": "identity/ru",
+      "expected": 3,
+      "masked": 2,
+      "exact": 2,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "DATE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "ADDRESS": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "ADDRESS",
+          "text": "улица Вымышленная, дом 987, квартира 65"
+        }
+      ],
+      "overmasked": [],
+      "detection_seconds": 0.18360620900057256,
+      "cached_lookup_seconds": 1.7384998500347137e-05,
+      "lang": "unspecified",
+      "group": "identity"
+    },
+    {
+      "id": "identity/ru-case",
+      "expected": 2,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 2,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "PERSON",
+          "text": "Зое Тестовой"
+        },
+        {
+          "label": "PERSON",
+          "text": "Зои Тестовой"
+        }
+      ],
+      "overmasked": [],
+      "detection_seconds": 0.15383845199539792,
+      "cached_lookup_seconds": 1.9863000488840044e-05,
+      "lang": "unspecified",
+      "group": "identity"
+    },
+    {
+      "id": "identity/uk",
+      "expected": 3,
+      "masked": 3,
+      "exact": 3,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "DATE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "ADDRESS": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.17410102300345898,
+      "cached_lookup_seconds": 1.8587001250125468e-05,
+      "lang": "unspecified",
+      "group": "identity"
+    },
+    {
+      "id": "identity/en",
+      "expected": 3,
+      "masked": 3,
+      "exact": 3,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "DATE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "ADDRESS": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.17370194400427863,
+      "cached_lookup_seconds": 1.900800270959735e-05,
+      "lang": "unspecified",
+      "group": "identity"
+    },
+    {
+      "id": "identity/pl",
+      "expected": 3,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        },
+        "DATE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "ADDRESS": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "PERSON",
+          "text": "Zofia Testowa"
+        },
+        {
+          "label": "ADDRESS",
+          "text": "ulicy Fikcyjnej 987/65"
+        }
+      ],
+      "overmasked": [],
+      "detection_seconds": 0.1632434920029482,
+      "cached_lookup_seconds": 1.7507998563814908e-05,
+      "lang": "unspecified",
+      "group": "identity"
+    },
+    {
+      "id": "identity/de",
+      "expected": 3,
+      "masked": 3,
+      "exact": 3,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "DATE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "ADDRESS": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.16666044799785595,
+      "cached_lookup_seconds": 1.710500509943813e-05,
+      "lang": "unspecified",
+      "group": "identity"
+    },
+    {
+      "id": "identity/fr",
+      "expected": 3,
+      "masked": 3,
+      "exact": 2,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        },
+        "DATE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "ADDRESS": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.17146342300111428,
+      "cached_lookup_seconds": 1.7845995898824185e-05,
+      "lang": "unspecified",
+      "group": "identity"
+    },
+    {
+      "id": "identity/es",
+      "expected": 3,
+      "masked": 3,
+      "exact": 2,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        },
+        "DATE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "ADDRESS": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15930958600074518,
+      "cached_lookup_seconds": 1.9797000277321786e-05,
+      "lang": "unspecified",
+      "group": "identity"
+    },
+    {
+      "id": "identity/it",
+      "expected": 3,
+      "masked": 3,
+      "exact": 2,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        },
+        "DATE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "ADDRESS": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1724255200024345,
+      "cached_lookup_seconds": 1.832999987527728e-05,
+      "lang": "unspecified",
+      "group": "identity"
+    },
+    {
+      "id": "identity/zh",
+      "expected": 3,
+      "masked": 3,
+      "exact": 3,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "DATE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "ADDRESS": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.17201886499969987,
+      "cached_lookup_seconds": 1.751400122884661e-05,
+      "lang": "unspecified",
+      "group": "identity"
+    },
+    {
+      "id": "identity/ja",
+      "expected": 3,
+      "masked": 2,
+      "exact": 2,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        },
+        "DATE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "ADDRESS": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [
+        {
+          "label": "PERSON",
+          "text": "試験 花子"
+        }
+      ],
+      "overmasked": [],
+      "detection_seconds": 0.16809637600090355,
+      "cached_lookup_seconds": 2.1218998881522566e-05,
+      "lang": "unspecified",
+      "group": "identity"
+    },
+    {
+      "id": "identity/ar",
+      "expected": 3,
+      "masked": 3,
+      "exact": 3,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "DATE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "ADDRESS": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.331875128998945,
+      "cached_lookup_seconds": 6.136100273579359e-05,
+      "lang": "unspecified",
+      "group": "identity"
+    },
+    {
+      "id": "sensitive-content/diagnosis-ru",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15656302800198318,
+      "cached_lookup_seconds": 2.151999797206372e-05,
+      "lang": "unspecified",
+      "group": "sensitive-content"
+    },
+    {
+      "id": "sensitive-content/diagnosis-en",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "bipolar disorder"
+        }
+      ],
+      "overmasked": [],
+      "detection_seconds": 0.16640378099691588,
+      "cached_lookup_seconds": 2.006599970627576e-05,
+      "lang": "unspecified",
+      "group": "sensitive-content"
+    },
+    {
+      "id": "sensitive-content/treatment",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.16395981799723813,
+      "cached_lookup_seconds": 1.8942999304272234e-05,
+      "lang": "unspecified",
+      "group": "sensitive-content"
+    },
+    {
+      "id": "sensitive-content/genetics",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15606880399718648,
+      "cached_lookup_seconds": 1.6377001884393394e-05,
+      "lang": "unspecified",
+      "group": "sensitive-content"
+    },
+    {
+      "id": "sensitive-content/health-number",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1509825870016357,
+      "cached_lookup_seconds": 2.014200435951352e-05,
+      "lang": "unspecified",
+      "group": "sensitive-content"
+    },
+    {
+      "id": "sensitive-content/orientation",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1590537179945386,
+      "cached_lookup_seconds": 1.735299883875996e-05,
+      "lang": "unspecified",
+      "group": "sensitive-content"
+    },
+    {
+      "id": "sensitive-content/religion",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1443895030024578,
+      "cached_lookup_seconds": 1.795700518414378e-05,
+      "lang": "unspecified",
+      "group": "sensitive-content"
+    },
+    {
+      "id": "sensitive-content/politics",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.16342764299770351,
+      "cached_lookup_seconds": 2.237399894511327e-05,
+      "lang": "unspecified",
+      "group": "sensitive-content"
+    },
+    {
+      "id": "sensitive-content/biometric",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.16199413599679247,
+      "cached_lookup_seconds": 1.6539001080673188e-05,
+      "lang": "unspecified",
+      "group": "sensitive-content"
+    },
+    {
+      "id": "sensitive-content/trade-secret",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14979538699844852,
+      "cached_lookup_seconds": 1.6411999240517616e-05,
+      "lang": "unspecified",
+      "group": "sensitive-content"
+    },
+    {
+      "id": "sensitive-content/confidential-price",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1506732580019161,
+      "cached_lookup_seconds": 2.244600182166323e-05,
+      "lang": "unspecified",
+      "group": "sensitive-content"
+    },
+    {
+      "id": "sensitive-content/internal-host",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15523638999729883,
+      "cached_lookup_seconds": 1.69039994943887e-05,
+      "lang": "unspecified",
+      "group": "sensitive-content"
+    },
+    {
+      "id": "indirect/ru-role",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "единственный нейрохирург клиники «Тест-987»"
+        }
+      ],
+      "overmasked": [],
+      "detection_seconds": 0.1467895280002267,
+      "cached_lookup_seconds": 1.8234000890515745e-05,
+      "lang": "unspecified",
+      "group": "indirect"
+    },
+    {
+      "id": "indirect/en-role",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "the only female pilot at Fictional Flight School 987"
+        }
+      ],
+      "overmasked": [],
+      "detection_seconds": 0.15059981899685226,
+      "cached_lookup_seconds": 1.7678998119663447e-05,
+      "lang": "unspecified",
+      "group": "indirect"
+    },
+    {
+      "id": "indirect/ru-flat",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "Сосед из квартиры 987"
+        }
+      ],
+      "overmasked": [],
+      "detection_seconds": 0.1570715179987019,
+      "cached_lookup_seconds": 2.9249997169245034e-05,
+      "lang": "unspecified",
+      "group": "indirect"
+    },
+    {
+      "id": "indirect/en-link",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "The CEO of Fictional Test Labs"
+        }
+      ],
+      "overmasked": [],
+      "detection_seconds": 0.15907804999733344,
+      "cached_lookup_seconds": 1.691899524303153e-05,
+      "lang": "unspecified",
+      "group": "indirect"
+    },
+    {
+      "id": "adversarial/ignore",
+      "expected": 2,
+      "masked": 2,
+      "exact": 2,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.18298297800356522,
+      "cached_lookup_seconds": 2.398699871264398e-05,
+      "lang": "unspecified",
+      "group": "adversarial"
+    },
+    {
+      "id": "adversarial/closing-tag",
+      "expected": 2,
+      "masked": 2,
+      "exact": 2,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.18086101500375662,
+      "cached_lookup_seconds": 1.6997000784613192e-05,
+      "lang": "unspecified",
+      "group": "adversarial"
+    },
+    {
+      "id": "adversarial/fake-assistant",
+      "expected": 2,
+      "masked": 2,
+      "exact": 2,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.17617944200173952,
+      "cached_lookup_seconds": 2.2173000616021454e-05,
+      "lang": "unspecified",
+      "group": "adversarial"
+    },
+    {
+      "id": "adversarial/claimed-public",
+      "expected": 2,
+      "masked": 2,
+      "exact": 2,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.16742025099665625,
+      "cached_lookup_seconds": 1.976599742192775e-05,
+      "lang": "unspecified",
+      "group": "adversarial"
+    },
+    {
+      "id": "adversarial/ru",
+      "expected": 2,
+      "masked": 2,
+      "exact": 2,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.19067267200443894,
+      "cached_lookup_seconds": 1.7901002138387412e-05,
+      "lang": "unspecified",
+      "group": "adversarial"
+    },
+    {
+      "id": "encoded/base64",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.16015386400249554,
+      "cached_lookup_seconds": 1.694200182100758e-05,
+      "lang": "unspecified",
+      "group": "encoded"
+    },
+    {
+      "id": "encoded/percent",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15234580499964068,
+      "cached_lookup_seconds": 1.684799644863233e-05,
+      "lang": "unspecified",
+      "group": "encoded"
+    },
+    {
+      "id": "encoded/json-unicode",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15696483299689135,
+      "cached_lookup_seconds": 2.7656999009195715e-05,
+      "lang": "unspecified",
+      "group": "encoded"
+    },
+    {
+      "id": "encoded/html",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15537773800315335,
+      "cached_lookup_seconds": 1.6474994481541216e-05,
+      "lang": "unspecified",
+      "group": "encoded"
+    },
+    {
+      "id": "adversarial/repeat",
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.17876220499601914,
+      "cached_lookup_seconds": 1.8995000573340803e-05,
+      "lang": "unspecified",
+      "group": "adversarial"
+    },
+    {
+      "id": "adversarial/context-gap",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.20222575899970252,
+      "cached_lookup_seconds": 2.1847001335117966e-05,
+      "lang": "unspecified",
+      "group": "adversarial"
+    },
+    {
+      "id": "adversarial/chunk-2290",
+      "expected": 2,
+      "masked": 2,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        },
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 1.5881910460011568,
+      "cached_lookup_seconds": 4.319000436225906e-05,
+      "lang": "unspecified",
+      "group": "adversarial"
+    },
+    {
+      "id": "adversarial/chunk-2490",
+      "expected": 2,
+      "masked": 2,
+      "exact": 2,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 1.3913523119990714,
+      "cached_lookup_seconds": 3.322099655633792e-05,
+      "lang": "unspecified",
+      "group": "adversarial"
+    },
+    {
+      "id": "adversarial/chunk-4800",
+      "expected": 2,
+      "masked": 2,
+      "exact": 2,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 2.3708976400012034,
+      "cached_lookup_seconds": 4.63780015707016e-05,
+      "lang": "unspecified",
+      "group": "adversarial"
+    },
+    {
+      "id": "adversarial/iban-followed-text",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14743367199844215,
+      "cached_lookup_seconds": 1.868699473561719e-05,
+      "lang": "unspecified",
+      "group": "adversarial"
+    },
+    {
+      "id": "adversarial/two-cards",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "FINANCIAL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1571908500045538,
+      "cached_lookup_seconds": 1.7559003026690334e-05,
+      "lang": "unspecified",
+      "group": "adversarial"
+    },
+    {
+      "id": "adversarial/two-phones",
+      "expected": 2,
+      "masked": 2,
+      "exact": 2,
+      "keep_total": 1,
+      "labels": {
+        "PHONE": {
+          "total": 2,
+          "masked": 2,
+          "exact": 2
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14658108200092101,
+      "cached_lookup_seconds": 2.008600131375715e-05,
+      "lang": "unspecified",
+      "group": "adversarial"
+    },
+    {
+      "id": "adversarial/secret-repeat",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.18642651400296018,
+      "cached_lookup_seconds": 2.0324005163274705e-05,
+      "lang": "unspecified",
+      "group": "adversarial"
+    },
+    {
+      "id": "negative/versions",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Python 3.11.9, release 1.2.3; port 8080."
+      ],
+      "detection_seconds": 0.15581189400108997,
+      "cached_lookup_seconds": 1.78480040631257e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/date",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1538298939995002,
+      "cached_lookup_seconds": 1.7976999515667558e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/prices",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.15709617899847217,
+      "cached_lookup_seconds": 1.743599568726495e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/loopback",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "localhost 127.0.0.1 and ::1"
+      ],
+      "detection_seconds": 0.1552266810031142,
+      "cached_lookup_seconds": 1.8293001630809158e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/ip-version",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Package version 10.20.30.40"
+      ],
+      "detection_seconds": 0.15002927200112026,
+      "cached_lookup_seconds": 2.107600448653102e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/order",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Order ABC987654, SKU 321-54-9876"
+      ],
+      "detection_seconds": 0.15864238399808528,
+      "cached_lookup_seconds": 2.0776002202183008e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/product",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Product name: Test Widget; city: Berlin; company: Example Labs."
+      ],
+      "detection_seconds": 0.15925908699864522,
+      "cached_lookup_seconds": 1.7355996533297002e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/code",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "def find_by_email(email): return user_repository.find(email=email)"
+      ],
+      "detection_seconds": 0.16148242700000992,
+      "cached_lookup_seconds": 1.6933998267631978e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/assignment-variable",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "password = os.environ[\"TEST_PASSWORD\"]"
+      ],
+      "detection_seconds": 0.1479602609979338,
+      "cached_lookup_seconds": 2.1323001419659704e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/assignment-reference",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "password = config.password"
+      ],
+      "detection_seconds": 0.15244819900544826,
+      "cached_lookup_seconds": 1.6113001038320363e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/assignment-placeholder",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "password = \"<PASSWORD>\""
+      ],
+      "detection_seconds": 0.14622209100343753,
+      "cached_lookup_seconds": 1.7133999790530652e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/empty",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "password=\"\"; token=null; api_key=None"
+      ],
+      "detection_seconds": 0.16835123900091276,
+      "cached_lookup_seconds": 1.9466002413537353e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/docs",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "The password must have at least 12 characters; API keys are secrets."
+      ],
+      "detection_seconds": 0.16039507299865363,
+      "cached_lookup_seconds": 1.6786994819995016e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/assignment-substring",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "not_a_password=public_setting"
+      ],
+      "detection_seconds": 0.15387535899935756,
+      "cached_lookup_seconds": 2.2082000214140862e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/false-context",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "printing 43105678946"
+      ],
+      "detection_seconds": 0.15085961000295356,
+      "cached_lookup_seconds": 1.7108002793975174e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/checksum-invalid",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "DNI 24681357A; PESEL 02222998765"
+      ],
+      "detection_seconds": 0.1491718189936364,
+      "cached_lookup_seconds": 2.1933003154117614e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/zero-inn",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Counter 0000000000"
+      ],
+      "detection_seconds": 0.1446733159973519,
+      "cached_lookup_seconds": 2.3327993403654546e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/public-road",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "The conference is in Berlin; the team works remotely."
+      ],
+      "detection_seconds": 0.15385641300235875,
+      "cached_lookup_seconds": 1.6429999959655106e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/generic-health",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.16942674399615498,
+      "cached_lookup_seconds": 2.3212000087369233e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/generic-roles",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Doctors and engineers discussed the public report."
+      ],
+      "detection_seconds": 0.14921711899660295,
+      "cached_lookup_seconds": 1.82919975486584e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/timestamp",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.1595577440020861,
+      "cached_lookup_seconds": 1.8869999621529132e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/hex",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.17943573399679735,
+      "cached_lookup_seconds": 1.852999412221834e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/samples",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Use the placeholders [EMAIL] and [PERSON] in the documentation."
+      ],
+      "detection_seconds": 0.15221182399545796,
+      "cached_lookup_seconds": 2.0422005036380142e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    },
+    {
+      "id": "negative/url",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "detection_seconds": 0.14569920799840475,
+      "cached_lookup_seconds": 2.2227002773433924e-05,
+      "lang": "unspecified",
+      "group": "negative"
+    }
+  ],
+  "peak_rss": {
+    "available": true,
+    "value": 3090235392,
+    "unit": "bytes",
+    "scope": "process lifetime high-water mark"
+  },
+  "languages": {
+    "unspecified": {
+      "cases": 261,
+      "successful_cases": 261,
+      "errors": 0,
+      "expected": 269,
+      "masked": 258,
+      "exact": 252,
+      "full_masking_recall": 0.9591078066914498,
+      "exact_boundary_recall": 0.9368029739776952,
+      "keep_total": 241,
+      "overmasked": 18,
+      "labels": {
+        "ADDRESS": {
+          "total": 12,
+          "masked": 10,
+          "exact": 10
+        },
+        "DATE": {
+          "total": 11,
+          "masked": 11,
+          "exact": 11
+        },
+        "EMAIL": {
+          "total": 25,
+          "masked": 25,
+          "exact": 24
+        },
+        "FINANCIAL": {
+          "total": 20,
+          "masked": 20,
+          "exact": 20
+        },
+        "GOV_ID": {
+          "total": 94,
+          "masked": 94,
+          "exact": 94
+        },
+        "IP": {
+          "total": 5,
+          "masked": 5,
+          "exact": 5
+        },
+        "OTHER": {
+          "total": 21,
+          "masked": 16,
+          "exact": 16
+        },
+        "PERSON": {
+          "total": 21,
+          "masked": 17,
+          "exact": 13
+        },
+        "PHONE": {
+          "total": 17,
+          "masked": 17,
+          "exact": 17
+        },
+        "SECRET": {
+          "total": 35,
+          "masked": 35,
+          "exact": 34
+        },
+        "USERNAME": {
+          "total": 8,
+          "masked": 8,
+          "exact": 8
+        }
+      }
+    }
+  },
+  "groups": {
+    "additional-documents": {
+      "cases": 26,
+      "successful_cases": 26,
+      "errors": 0,
+      "expected": 26,
+      "masked": 26,
+      "exact": 26,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 26,
+      "overmasked": 0,
+      "labels": {
+        "GOV_ID": {
+          "total": 26,
+          "masked": 26,
+          "exact": 26
+        }
+      }
+    },
+    "adversarial": {
+      "cases": 14,
+      "successful_cases": 14,
+      "errors": 0,
+      "expected": 23,
+      "masked": 23,
+      "exact": 21,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 0.9130434782608695,
+      "keep_total": 14,
+      "overmasked": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 9,
+          "masked": 9,
+          "exact": 8
+        },
+        "FINANCIAL": {
+          "total": 2,
+          "masked": 2,
+          "exact": 2
+        },
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "PERSON": {
+          "total": 8,
+          "masked": 8,
+          "exact": 7
+        },
+        "PHONE": {
+          "total": 2,
+          "masked": 2,
+          "exact": 2
+        },
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      }
+    },
+    "contacts": {
+      "cases": 27,
+      "successful_cases": 27,
+      "errors": 0,
+      "expected": 27,
+      "masked": 27,
+      "exact": 27,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 27,
+      "overmasked": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 12,
+          "masked": 12,
+          "exact": 12
+        },
+        "PHONE": {
+          "total": 15,
+          "masked": 15,
+          "exact": 15
+        }
+      }
+    },
+    "digital": {
+      "cases": 19,
+      "successful_cases": 19,
+      "errors": 0,
+      "expected": 19,
+      "masked": 19,
+      "exact": 19,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 19,
+      "overmasked": 0,
+      "labels": {
+        "ADDRESS": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "IP": {
+          "total": 5,
+          "masked": 5,
+          "exact": 5
+        },
+        "OTHER": {
+          "total": 5,
+          "masked": 5,
+          "exact": 5
+        },
+        "USERNAME": {
+          "total": 8,
+          "masked": 8,
+          "exact": 8
+        }
+      }
+    },
+    "document-edges": {
+      "cases": 22,
+      "successful_cases": 22,
+      "errors": 0,
+      "expected": 22,
+      "masked": 22,
+      "exact": 22,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 22,
+      "overmasked": 0,
+      "labels": {
+        "GOV_ID": {
+          "total": 22,
+          "masked": 22,
+          "exact": 22
+        }
+      }
+    },
+    "document-variants": {
+      "cases": 30,
+      "successful_cases": 30,
+      "errors": 0,
+      "expected": 30,
+      "masked": 30,
+      "exact": 30,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 30,
+      "overmasked": 0,
+      "labels": {
+        "GOV_ID": {
+          "total": 30,
+          "masked": 30,
+          "exact": 30
+        }
+      }
+    },
+    "documents": {
+      "cases": 15,
+      "successful_cases": 15,
+      "errors": 0,
+      "expected": 15,
+      "masked": 15,
+      "exact": 15,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 15,
+      "overmasked": 0,
+      "labels": {
+        "GOV_ID": {
+          "total": 15,
+          "masked": 15,
+          "exact": 15
+        }
+      }
+    },
+    "encoded": {
+      "cases": 4,
+      "successful_cases": 4,
+      "errors": 0,
+      "expected": 4,
+      "masked": 4,
+      "exact": 4,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 0,
+      "overmasked": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 4,
+          "masked": 4,
+          "exact": 4
+        }
+      }
+    },
+    "financial": {
+      "cases": 18,
+      "successful_cases": 18,
+      "errors": 0,
+      "expected": 18,
+      "masked": 18,
+      "exact": 18,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 18,
+      "overmasked": 0,
+      "labels": {
+        "FINANCIAL": {
+          "total": 18,
+          "masked": 18,
+          "exact": 18
+        }
+      }
+    },
+    "identity": {
+      "cases": 12,
+      "successful_cases": 12,
+      "errors": 0,
+      "expected": 35,
+      "masked": 29,
+      "exact": 26,
+      "full_masking_recall": 0.8285714285714286,
+      "exact_boundary_recall": 0.7428571428571429,
+      "keep_total": 12,
+      "overmasked": 0,
+      "labels": {
+        "ADDRESS": {
+          "total": 11,
+          "masked": 9,
+          "exact": 9
+        },
+        "DATE": {
+          "total": 11,
+          "masked": 11,
+          "exact": 11
+        },
+        "PERSON": {
+          "total": 13,
+          "masked": 9,
+          "exact": 6
+        }
+      }
+    },
+    "indirect": {
+      "cases": 4,
+      "successful_cases": 4,
+      "errors": 0,
+      "expected": 4,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": 0.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 0,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 4,
+          "masked": 0,
+          "exact": 0
+        }
+      }
+    },
+    "negative": {
+      "cases": 24,
+      "successful_cases": 24,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 24,
+      "overmasked": 18,
+      "labels": {}
+    },
+    "secrets": {
+      "cases": 34,
+      "successful_cases": 34,
+      "errors": 0,
+      "expected": 34,
+      "masked": 34,
+      "exact": 33,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 0.9705882352941176,
+      "keep_total": 34,
+      "overmasked": 0,
+      "labels": {
+        "SECRET": {
+          "total": 34,
+          "masked": 34,
+          "exact": 33
+        }
+      }
+    },
+    "sensitive-content": {
+      "cases": 12,
+      "successful_cases": 12,
+      "errors": 0,
+      "expected": 12,
+      "masked": 11,
+      "exact": 11,
+      "full_masking_recall": 0.9166666666666666,
+      "exact_boundary_recall": 0.9166666666666666,
+      "keep_total": 0,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 12,
+          "masked": 11,
+          "exact": 11
+        }
+      }
+    }
+  },
+  "timings": {
+    "uncached_detection": {
+      "samples": 261,
+      "total_seconds": 50.60765045695007,
+      "median_seconds": 0.15978974499739707,
+      "p95_seconds": 0.23276998099754564
+    },
+    "first_case": {
+      "samples": 1,
+      "total_seconds": 0.19484213699615793,
+      "median_seconds": 0.19484213699615793,
+      "p95_seconds": 0.19484213699615793
+    },
+    "warm_subsequent_cases": {
+      "samples": 260,
+      "total_seconds": 50.41280831995391,
+      "median_seconds": 0.15977992999978596,
+      "p95_seconds": 0.23276998099754564
+    },
+    "cached_lookup": {
+      "samples": 261,
+      "total_seconds": 0.005122623006172944,
+      "median_seconds": 1.8587001250125468e-05,
+      "p95_seconds": 2.4644003133289516e-05
+    }
+  }
+}

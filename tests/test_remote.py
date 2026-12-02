@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+import httpx
 import pytest
 
 from pii_guard.cli import main
@@ -24,6 +25,8 @@ from tests.test_pipeline import fake_ollama
         ("http://127.0.0.1:11434", "gemma4:cloud", True),
         ("https://ollama.com", "gemma4:31b", True),
         ("http://192.168.1.20:11434", "gemma4:e2b", True),
+        ("http://127.0.0.1.example.com:11434", "gemma4:e2b", True),
+        ("http://127.attacker.example:11434", "gemma4:e2b", True),
     ],
 )
 def test_remote_detection(url: str, model: str, remote: bool) -> None:
@@ -67,10 +70,34 @@ def test_parse_items_tolerates_wrapping(content: str) -> None:
     assert parse_items(content)[0]["text"] == "Anna"
 
 
-@pytest.mark.parametrize("content", ["no json here", '{"items": "nope"}', "[1, 2]"])
+@pytest.mark.parametrize(
+    "content",
+    ["no json here", '{"items": "nope"}', "[1, 2]", "{}", '{"items": [null]}', '{"items": [{"text": "Anna"}]}'],
+)
 def test_parse_items_rejects_garbage(content: str) -> None:
     with pytest.raises(ValueError):
         parse_items(content)
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"message": {"content": "{}"}},
+        {"message": {"content": '{"items": [null]}'}},
+        {"message": {"content": None}},
+        {"message": {"content": '{"items": []}'}, "done_reason": "length"},
+        {"message": {"content": '{"items": []}'}, "done": False},
+        [],
+    ],
+)
+def test_invalid_or_incomplete_detector_response_is_fatal(payload: Any) -> None:
+    transport = httpx.MockTransport(lambda _: httpx.Response(200, json=payload))
+    detector = LlmDetector("http://ollama.test", "m", 5.0, transport=transport)
+    try:
+        with pytest.raises(DetectorError):
+            detector.detect("Example Name")
+    finally:
+        detector.close()
 
 
 def test_unstructured_mode_omits_format_and_asks_for_json() -> None:

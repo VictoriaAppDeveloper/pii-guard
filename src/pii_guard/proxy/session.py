@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import threading
 from collections import Counter
 from typing import Any
 
@@ -11,8 +12,15 @@ from pii_guard.service import mask_all, resolve
 from pii_guard.types import Decision, Finding
 from pii_guard.vault import Vault
 
-PREVIEW_CHARS = 2
 MAX_REPORTED = 20
+# Appended to the system prompt of requests that contain placeholders (PII_GUARD_PROXY_HINT=1).
+PLACEHOLDER_HINT = (
+    "Some values in this conversation are shown as tokens like [PERSON_3f9a1c2b4d5e6f70] or [GOV_ID_...]. "
+    "They stand for real values that are restored for the user automatically. Treat each token as the "
+    "ordinary value it replaces: do not mention masking, redaction or placeholders, and do not refuse "
+    "or ask for the real value because of them. Copy a token exactly and completely, with brackets, "
+    "whenever you need to refer to it."
+)
 
 
 class ReviewRequiredError(Exception):
@@ -27,8 +35,6 @@ class ReviewRequiredError(Exception):
             {
                 "label": f.label.value,
                 "score": round(f.score, 2),
-                "preview": f.text[:PREVIEW_CHARS] + "…",
-                "reason": f.reason,
             }
             for f in self.items[:MAX_REPORTED]
         ]
@@ -36,6 +42,26 @@ class ReviewRequiredError(Exception):
 
 class BinaryContentError(Exception):
     """Images/PDFs cannot be inspected; refused unless explicitly allowed."""
+
+
+class InvalidRequestError(ValueError):
+    """Malformed provider payload; never forward a partially inspected request."""
+
+
+class UnsupportedContentError(ValueError):
+    """Content cannot be safely inspected or rewritten by this adapter."""
+
+
+def object_list(value: Any) -> list[dict[str, Any]]:
+    if not isinstance(value, list) or any(not isinstance(item, dict) for item in value):
+        raise InvalidRequestError("Expected an array of objects")
+    return value
+
+
+def object_value(value: Any) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        raise InvalidRequestError("Expected an object")
+    return value
 
 
 class MaskSession:
@@ -49,9 +75,23 @@ class MaskSession:
         self._review: list[Finding] = []
         self.labels: Counter[str] = Counter()
         self.degraded: set[str] = set()
+        self._stats = {"texts_checked": 0, "cached_texts": 0, "text_chars": 0}
+        self._stats_lock = threading.Lock()
 
-    def text(self, value: str) -> str:
+    @property
+    def stats(self) -> dict[str, int]:
+        """Return content-free counters safe for progress reports from another thread."""
+        with self._stats_lock:
+            return dict(self._stats)
+
+    def text(self, value: Any) -> str:
+        if not isinstance(value, str):
+            raise InvalidRequestError("Expected a text string")
         analysis = self.pipeline.analyze(value)
+        with self._stats_lock:
+            self._stats["texts_checked"] += 1
+            self._stats["cached_texts"] += int(analysis.cache_hit)
+            self._stats["text_chars"] += len(value)
         self.degraded.update(analysis.degraded)
         if self._block:
             self._review.extend(analysis.review)
@@ -60,14 +100,24 @@ class MaskSession:
         return self.vault.mask(value, findings, include_review=False)
 
     def values(self, obj: Any) -> Any:
-        """Mask string values of a JSON-like structure; keys are left as they are."""
+        """Mask user data, including dictionary keys that can themselves contain PII."""
         if isinstance(obj, str):
             return self.text(obj)
         if isinstance(obj, list):
             return [self.values(v) for v in obj]
         if isinstance(obj, dict):
-            return {k: self.values(v) for k, v in obj.items()}
+            return {self.text(k): self.values(v) for k, v in obj.items()}
         return obj
+
+    def fields(self, obj: dict[str, Any], handled: set[str]) -> None:
+        """Inspect remaining request fields, preserving protocol field names."""
+        for key in obj.keys() - handled:
+            obj[key] = self.values(obj[key])
+
+    def signed_text(self, value: str) -> None:
+        """Signed plaintext cannot be changed: refuse it if masking is needed."""
+        if self.text(value) != value:
+            raise UnsupportedContentError("Signed content contains PII; start a new conversation through the proxy")
 
     def json_string(self, raw: str) -> str:
         """Tool arguments arrive as a JSON string; mask values, keep it valid JSON."""
@@ -94,5 +144,5 @@ def unmask_values(obj: Any, vault: Vault) -> Any:
     if isinstance(obj, list):
         return [unmask_values(v, vault) for v in obj]
     if isinstance(obj, dict):
-        return {k: unmask_values(v, vault) for k, v in obj.items()}
+        return {vault.unmask(k): unmask_values(v, vault) for k, v in obj.items()}
     return obj

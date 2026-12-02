@@ -1,0 +1,1940 @@
+{
+  "config": {
+    "output_dir": ".cache/repair-v1-run",
+    "num_epochs": 2,
+    "max_steps": 480,
+    "batch_size": 1,
+    "gradient_accumulation_steps": 1,
+    "encoder_lr": 0.0001,
+    "task_lr": 0.0003,
+    "scheduler_type": "constant",
+    "warmup_ratio": 0.05,
+    "use_lora": true,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.0,
+    "lora_target_modules": [
+      "encoder.query",
+      "encoder.value",
+      "span_rep",
+      "count_embed",
+      "count_pred"
+    ],
+    "save_adapter_only": true,
+    "eval_strategy": "no",
+    "save_best": false,
+    "early_stopping": false,
+    "fp16": false,
+    "bf16": false,
+    "num_workers": 0,
+    "pin_memory": false,
+    "seed": 20261116,
+    "deterministic": true,
+    "strict_training": true,
+    "skip_step_errors": false,
+    "ignore_nonfinite_losses": false,
+    "allow_invalid_samples": false,
+    "report_to_wandb": false,
+    "logging_steps": 10,
+    "validate_data": true
+  },
+  "sampling_config": {
+    "remove_json_structure_prob": 0.2,
+    "shuffle_json_fields": true,
+    "remove_json_field_prob": 0.2,
+    "remove_entities_prob": 0,
+    "shuffle_entities": false,
+    "remove_entity_prob": 0,
+    "synthetic_entity_label_prob": 0,
+    "remove_relations_prob": 0.2,
+    "swap_head_tail_prob": 0.2,
+    "remove_classification_prob": 0.0,
+    "shuffle_classification_labels": true,
+    "remove_classification_label_prob": 0.5,
+    "synthetic_label_prob": 0.5,
+    "include_true_label_prob": 0.5,
+    "max_num_labels": 1000
+  },
+  "description_sampling": "Library randomly includes/omits unchanged descriptions; fixed seed; no override",
+  "schema": {
+    "schema_name": "sensitive-v1",
+    "schema": [
+      "person",
+      "full_name",
+      "first_name",
+      "last_name",
+      "date_of_birth",
+      "email",
+      "phone_number",
+      "address",
+      "street_address",
+      "postal_code",
+      "national_id_number",
+      "passport_number",
+      "drivers_license_number",
+      "tax_id",
+      "iban",
+      "bank_account",
+      "payment_card",
+      "username",
+      "ip_address",
+      "password",
+      "api_key",
+      "access_token",
+      "medical_condition",
+      "medical_treatment",
+      "personal_financial_situation",
+      "indirect_personal_identifier"
+    ],
+    "label_map": {
+      "person": "PERSON",
+      "full_name": "PERSON",
+      "first_name": "PERSON",
+      "last_name": "PERSON",
+      "date_of_birth": "DATE",
+      "email": "EMAIL",
+      "phone_number": "PHONE",
+      "address": "ADDRESS",
+      "street_address": "ADDRESS",
+      "postal_code": "ADDRESS",
+      "national_id_number": "GOV_ID",
+      "passport_number": "GOV_ID",
+      "drivers_license_number": "GOV_ID",
+      "tax_id": "GOV_ID",
+      "iban": "FINANCIAL",
+      "bank_account": "FINANCIAL",
+      "payment_card": "FINANCIAL",
+      "username": "USERNAME",
+      "ip_address": "IP",
+      "password": "SECRET",
+      "api_key": "SECRET",
+      "access_token": "SECRET",
+      "medical_condition": "OTHER",
+      "medical_treatment": "OTHER",
+      "personal_financial_situation": "OTHER",
+      "indirect_personal_identifier": "OTHER"
+    },
+    "schema_descriptions": {
+      "medical_condition": "A person's diagnosis, illness or mental health condition, with the words asserting that the person has it; exclude general educational mentions.",
+      "medical_treatment": "A person's statement about receiving medical or mental health treatment, including the treatment and what it is for.",
+      "personal_financial_situation": "A person's debt, arrears, bankruptcy or other private financial difficulty, including the amount if present.",
+      "indirect_personal_identifier": "A distinctive combination of a person's role, workplace, location or event that could identify that person, including relevant qualifiers."
+    },
+    "schema_sha256": "170686a72fc67acf19876a2ea0df03013ca154ea4533cde3f9062f8a9ace55f3"
+  },
+  "schema_role": "definitions_catalog",
+  "target_schema": {
+    "schema_name": "sensitive-only-v1",
+    "schema": [
+      "medical_condition",
+      "medical_treatment",
+      "personal_financial_situation",
+      "indirect_personal_identifier"
+    ],
+    "label_map": {
+      "medical_condition": "OTHER",
+      "medical_treatment": "OTHER",
+      "personal_financial_situation": "OTHER",
+      "indirect_personal_identifier": "OTHER"
+    },
+    "schema_descriptions": {
+      "medical_condition": "A person's diagnosis, illness or mental health condition, with the words asserting that the person has it; exclude general educational mentions.",
+      "medical_treatment": "A person's statement about receiving medical or mental health treatment, including the treatment and what it is for.",
+      "personal_financial_situation": "A person's debt, arrears, bankruptcy or other private financial difficulty, including the amount if present.",
+      "indirect_personal_identifier": "A distinctive combination of a person's role, workplace, location or event that could identify that person, including relevant qualifiers."
+    },
+    "schema_sha256": "8ac91bd674b29fc8117e4a41073bb22aed9b9928e05f0886bbf52d2f4d4d70dc",
+    "adapter_enabled": true
+  },
+  "training_query_policy": "sensitive-complete-v1",
+  "training_conditioning": "All four sensitive types per record; identical schema and descriptions to the adapted inference stage",
+  "supervised_types": [
+    "medical_condition",
+    "medical_treatment",
+    "personal_financial_situation",
+    "indirect_personal_identifier"
+  ],
+  "per_record_query_counts": [
+    {
+      "id": "pilot-v1-train-ru-medical_condition-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-medical_condition-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-medical_condition-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-medical_condition-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-medical_condition-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-medical_condition-negative-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-medical_condition-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-medical_condition-negative-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-medical_treatment-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-medical_treatment-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-medical_treatment-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-medical_treatment-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-medical_treatment-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-medical_treatment-negative-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-medical_treatment-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-medical_treatment-negative-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-personal_financial_situation-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-personal_financial_situation-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-personal_financial_situation-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-personal_financial_situation-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-personal_financial_situation-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-personal_financial_situation-negative-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-personal_financial_situation-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-personal_financial_situation-negative-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-indirect_personal_identifier-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-indirect_personal_identifier-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-indirect_personal_identifier-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-indirect_personal_identifier-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-indirect_personal_identifier-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-indirect_personal_identifier-negative-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-indirect_personal_identifier-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-indirect_personal_identifier-negative-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-person-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-person-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-email-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-ru-email-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-medical_condition-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-medical_condition-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-medical_condition-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-medical_condition-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-medical_condition-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-medical_condition-negative-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-medical_condition-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-medical_condition-negative-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-medical_treatment-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-medical_treatment-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-medical_treatment-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-medical_treatment-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-medical_treatment-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-medical_treatment-negative-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-medical_treatment-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-medical_treatment-negative-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-personal_financial_situation-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-personal_financial_situation-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-personal_financial_situation-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-personal_financial_situation-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-personal_financial_situation-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-personal_financial_situation-negative-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-personal_financial_situation-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-personal_financial_situation-negative-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-indirect_personal_identifier-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-indirect_personal_identifier-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-indirect_personal_identifier-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-indirect_personal_identifier-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-indirect_personal_identifier-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-indirect_personal_identifier-negative-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-indirect_personal_identifier-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-indirect_personal_identifier-negative-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-person-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-person-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-email-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-en-email-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-medical_condition-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-medical_condition-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-medical_condition-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-medical_condition-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-medical_condition-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-medical_condition-negative-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-medical_condition-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-medical_condition-negative-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-medical_treatment-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-medical_treatment-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-medical_treatment-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-medical_treatment-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-medical_treatment-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-medical_treatment-negative-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-medical_treatment-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-medical_treatment-negative-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-personal_financial_situation-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-personal_financial_situation-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-personal_financial_situation-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-personal_financial_situation-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-personal_financial_situation-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-personal_financial_situation-negative-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-personal_financial_situation-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-personal_financial_situation-negative-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-indirect_personal_identifier-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-indirect_personal_identifier-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-indirect_personal_identifier-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-indirect_personal_identifier-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-indirect_personal_identifier-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-indirect_personal_identifier-negative-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-indirect_personal_identifier-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-indirect_personal_identifier-negative-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-person-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-person-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-email-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "pilot-v1-train-pl-email-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-medical_condition-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-medical_condition-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-medical_condition-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-medical_condition-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-medical_condition-positive-04",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-medical_condition-positive-05",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-medical_treatment-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-medical_treatment-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-medical_treatment-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-medical_treatment-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-medical_treatment-positive-04",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-medical_treatment-positive-05",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-personal_financial_situation-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-personal_financial_situation-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-personal_financial_situation-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-personal_financial_situation-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-personal_financial_situation-positive-04",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-personal_financial_situation-positive-05",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-indirect_personal_identifier-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-indirect_personal_identifier-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-indirect_personal_identifier-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-indirect_personal_identifier-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-indirect_personal_identifier-positive-04",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-indirect_personal_identifier-positive-05",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-disease-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-disease-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-treatment-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-treatment-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-finance-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-finance-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-profession-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-profession-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-city-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-city-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-code-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-code-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-person-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-person-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-email-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-ru-email-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-medical_condition-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-medical_condition-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-medical_condition-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-medical_condition-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-medical_condition-positive-04",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-medical_condition-positive-05",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-medical_treatment-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-medical_treatment-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-medical_treatment-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-medical_treatment-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-medical_treatment-positive-04",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-medical_treatment-positive-05",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-personal_financial_situation-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-personal_financial_situation-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-personal_financial_situation-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-personal_financial_situation-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-personal_financial_situation-positive-04",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-personal_financial_situation-positive-05",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-indirect_personal_identifier-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-indirect_personal_identifier-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-indirect_personal_identifier-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-indirect_personal_identifier-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-indirect_personal_identifier-positive-04",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-indirect_personal_identifier-positive-05",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-disease-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-disease-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-treatment-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-treatment-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-finance-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-finance-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-profession-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-profession-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-city-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-city-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-code-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-code-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-person-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-person-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-email-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-en-email-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-medical_condition-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-medical_condition-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-medical_condition-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-medical_condition-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-medical_condition-positive-04",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-medical_condition-positive-05",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-medical_treatment-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-medical_treatment-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-medical_treatment-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-medical_treatment-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-medical_treatment-positive-04",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-medical_treatment-positive-05",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-personal_financial_situation-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-personal_financial_situation-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-personal_financial_situation-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-personal_financial_situation-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-personal_financial_situation-positive-04",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-personal_financial_situation-positive-05",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-indirect_personal_identifier-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-indirect_personal_identifier-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-indirect_personal_identifier-positive-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-indirect_personal_identifier-positive-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-indirect_personal_identifier-positive-04",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-indirect_personal_identifier-positive-05",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-disease-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-disease-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-treatment-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-treatment-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-finance-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-finance-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-profession-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-profession-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-city-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-city-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-code-negative-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-code-negative-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-person-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-person-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-email-positive-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "context-v1-train-pl-email-positive-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "repair-v1-train-ru-password-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "repair-v1-train-ru-api_key-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "repair-v1-train-ru-access_token-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "repair-v1-train-ru-password-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "repair-v1-train-en-password-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "repair-v1-train-en-api_key-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "repair-v1-train-en-access_token-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "repair-v1-train-en-password-03",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "repair-v1-train-pl-password-00",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "repair-v1-train-pl-api_key-01",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "repair-v1-train-pl-access_token-02",
+      "query_count": 4,
+      "selected_for_training": true
+    },
+    {
+      "id": "repair-v1-train-pl-password-03",
+      "query_count": 4,
+      "selected_for_training": true
+    }
+  ],
+  "packages": {
+    "gliner2": "2.1.0",
+    "torch": "2.15.0+cpu",
+    "peft": "0.21.2"
+  },
+  "base_dir": "/home/vi/pii-guard/.cache/pii-models/multi",
+  "base_fingerprints_sha256": {
+    "config.json": "7449d789b1be1423ce23549c02cc9bd87410d0fdf525a5468dcff4f0341f2986",
+    "model.safetensors": "7d982cda9e478d98933854a976f777e75732bce6d9fa54c3ee243562b804b627",
+    "tokenizer.json": "a1c7ccb287623cccb7c03150953b6d2a09dd95122933393c9151c3a60095c97e"
+  },
+  "train_file": "/home/vi/pii-guard/examples/train/repair-v1/train.jsonl",
+  "train_sha256": "c104bf4679a0384757a27a846a632e61a0cf4aaf5d0c3e2ac7c383bad2ad4109",
+  "train_records": 240,
+  "selected_records": 240,
+  "validation": {
+    "valid": 240,
+    "invalid": 0,
+    "total": 240,
+    "invalid_indices": [],
+    "errors": []
+  },
+  "held_out_data_used": false,
+  "checkpoint_selection": "predetermined final; no evaluation",
+  "parameters": {
+    "trainable": 583840,
+    "total": 307682485
+  },
+  "optimizer_steps": 480,
+  "train_metrics_history": [
+    {
+      "loss": 7.076661586761475,
+      "classification_loss": 0.0,
+      "structure_loss": 0.37728655338287354,
+      "count_loss": 0.0,
+      "learning_rate": 0.000125,
+      "epoch": 0.0375,
+      "step": 10,
+      "samples_seen": 10,
+      "throughput": 1.2368417785604446
+    },
+    {
+      "loss": 4.331892967224121,
+      "classification_loss": 0.0,
+      "structure_loss": 0.08393049240112305,
+      "count_loss": 0.0,
+      "learning_rate": 0.00025,
+      "epoch": 0.07916666666666666,
+      "step": 20,
+      "samples_seen": 20,
+      "throughput": 1.2936472720463164
+    },
+    {
+      "loss": 5.289615154266357,
+      "classification_loss": 0.0,
+      "structure_loss": 0.0522308349609375,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 0.12083333333333333,
+      "step": 30,
+      "samples_seen": 30,
+      "throughput": 1.1842764001295776
+    },
+    {
+      "loss": 1.1690808534622192,
+      "classification_loss": 0.0,
+      "structure_loss": 9.822845458984375e-05,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 0.1625,
+      "step": 40,
+      "samples_seen": 40,
+      "throughput": 1.2331852047817804
+    },
+    {
+      "loss": 3.4178977012634277,
+      "classification_loss": 0.0,
+      "structure_loss": 5.403658866882324,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 0.20416666666666666,
+      "step": 50,
+      "samples_seen": 50,
+      "throughput": 1.2448099431701458
+    },
+    {
+      "loss": 1.216770887374878,
+      "classification_loss": 0.0,
+      "structure_loss": 0.12120938301086426,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 0.24583333333333332,
+      "step": 60,
+      "samples_seen": 60,
+      "throughput": 1.2570984084606243
+    },
+    {
+      "loss": 3.039597988128662,
+      "classification_loss": 0.0,
+      "structure_loss": 26.34130859375,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 0.2875,
+      "step": 70,
+      "samples_seen": 70,
+      "throughput": 1.2331770974205492
+    },
+    {
+      "loss": 0.2065437287092209,
+      "classification_loss": 0.0,
+      "structure_loss": 0.31560811400413513,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 0.32916666666666666,
+      "step": 80,
+      "samples_seen": 80,
+      "throughput": 1.2320783903436847
+    },
+    {
+      "loss": 0.8536187410354614,
+      "classification_loss": 0.0,
+      "structure_loss": 0.5641071200370789,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 0.37083333333333335,
+      "step": 90,
+      "samples_seen": 90,
+      "throughput": 1.2712558870505846
+    },
+    {
+      "loss": 0.12714500725269318,
+      "classification_loss": 0.0,
+      "structure_loss": 0.0038943348918110132,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 0.4125,
+      "step": 100,
+      "samples_seen": 100,
+      "throughput": 1.273377303299416
+    },
+    {
+      "loss": 1.4016350507736206,
+      "classification_loss": 0.0,
+      "structure_loss": 0.049404166638851166,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 0.45416666666666666,
+      "step": 110,
+      "samples_seen": 110,
+      "throughput": 1.235590085272943
+    },
+    {
+      "loss": 0.5884320735931396,
+      "classification_loss": 0.0,
+      "structure_loss": 0.11277502775192261,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 0.49583333333333335,
+      "step": 120,
+      "samples_seen": 120,
+      "throughput": 1.2423493973798103
+    },
+    {
+      "loss": 0.6116786003112793,
+      "classification_loss": 0.0,
+      "structure_loss": 0.0,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 0.5375,
+      "step": 130,
+      "samples_seen": 130,
+      "throughput": 1.2632545026475464
+    },
+    {
+      "loss": 0.10834018141031265,
+      "classification_loss": 0.0,
+      "structure_loss": 0.00017579091945663095,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 0.5791666666666667,
+      "step": 140,
+      "samples_seen": 140,
+      "throughput": 1.2830287260816777
+    },
+    {
+      "loss": 0.20104053616523743,
+      "classification_loss": 0.0,
+      "structure_loss": 0.0,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 0.6208333333333333,
+      "step": 150,
+      "samples_seen": 150,
+      "throughput": 1.2771578327275557
+    },
+    {
+      "loss": 0.0023216069675982,
+      "classification_loss": 0.0,
+      "structure_loss": 0.0004982948303222656,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 0.6625,
+      "step": 160,
+      "samples_seen": 160,
+      "throughput": 1.263620469575378
+    },
+    {
+      "loss": 0.07791116088628769,
+      "classification_loss": 0.0,
+      "structure_loss": 0.0,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 0.7041666666666667,
+      "step": 170,
+      "samples_seen": 170,
+      "throughput": 1.2256111109784713
+    },
+    {
+      "loss": 1.5062284469604492,
+      "classification_loss": 0.0,
+      "structure_loss": 0.0,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 0.7458333333333333,
+      "step": 180,
+      "samples_seen": 180,
+      "throughput": 1.2084244357806635
+    },
+    {
+      "loss": 0.24819448590278625,
+      "classification_loss": 0.0,
+      "structure_loss": 0.0,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 0.7875,
+      "step": 190,
+      "samples_seen": 190,
+      "throughput": 1.2036990883204424
+    },
+    {
+      "loss": 0.5817743539810181,
+      "classification_loss": 0.0,
+      "structure_loss": 0.19908159971237183,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 0.8291666666666667,
+      "step": 200,
+      "samples_seen": 200,
+      "throughput": 1.195158823499576
+    },
+    {
+      "loss": 0.49329671263694763,
+      "classification_loss": 0.0,
+      "structure_loss": 0.0006469577783718705,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 0.8708333333333333,
+      "step": 210,
+      "samples_seen": 210,
+      "throughput": 1.2070207155616806
+    },
+    {
+      "loss": 4.178384304046631,
+      "classification_loss": 0.0,
+      "structure_loss": 0.006608620751649141,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 0.9125,
+      "step": 220,
+      "samples_seen": 220,
+      "throughput": 1.213664338590828
+    },
+    {
+      "loss": 0.1998632848262787,
+      "classification_loss": 0.0,
+      "structure_loss": 1.9814984798431396,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 0.9541666666666667,
+      "step": 230,
+      "samples_seen": 230,
+      "throughput": 1.214427509786922
+    },
+    {
+      "loss": 0.015822404995560646,
+      "classification_loss": 0.0,
+      "structure_loss": 0.05618472397327423,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 0.9958333333333333,
+      "step": 240,
+      "samples_seen": 240,
+      "throughput": 1.2109976821558324
+    },
+    {
+      "loss": 0.088333860039711,
+      "classification_loss": 0.0,
+      "structure_loss": 0.003941404167562723,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.0375,
+      "step": 250,
+      "samples_seen": 250,
+      "throughput": 1.2124864822181134
+    },
+    {
+      "loss": 0.8695119619369507,
+      "classification_loss": 0.0,
+      "structure_loss": 5.8374520449433476e-05,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.0791666666666666,
+      "step": 260,
+      "samples_seen": 260,
+      "throughput": 1.2035955199595056
+    },
+    {
+      "loss": 0.7514444589614868,
+      "classification_loss": 0.0,
+      "structure_loss": 7.51436710357666,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.1208333333333333,
+      "step": 270,
+      "samples_seen": 270,
+      "throughput": 1.1999843268852095
+    },
+    {
+      "loss": 0.0002754863235168159,
+      "classification_loss": 0.0,
+      "structure_loss": 0.002231597900390625,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.1625,
+      "step": 280,
+      "samples_seen": 280,
+      "throughput": 1.1946969606639999
+    },
+    {
+      "loss": 0.46539512276649475,
+      "classification_loss": 0.0,
+      "structure_loss": 0.0,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.2041666666666666,
+      "step": 290,
+      "samples_seen": 290,
+      "throughput": 1.1881305687013568
+    },
+    {
+      "loss": 0.3332328200340271,
+      "classification_loss": 0.0,
+      "structure_loss": 0.0,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.2458333333333333,
+      "step": 300,
+      "samples_seen": 300,
+      "throughput": 1.1919641272803714
+    },
+    {
+      "loss": 0.3507252335548401,
+      "classification_loss": 0.0,
+      "structure_loss": 0.0,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.2875,
+      "step": 310,
+      "samples_seen": 310,
+      "throughput": 1.183923527860365
+    },
+    {
+      "loss": 0.0009483778849244118,
+      "classification_loss": 0.0,
+      "structure_loss": 6.200786447152495e-05,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.3291666666666666,
+      "step": 320,
+      "samples_seen": 320,
+      "throughput": 1.1818548342511805
+    },
+    {
+      "loss": 0.6202179193496704,
+      "classification_loss": 0.0,
+      "structure_loss": 0.013767789117991924,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.3708333333333333,
+      "step": 330,
+      "samples_seen": 330,
+      "throughput": 1.1848106035165922
+    },
+    {
+      "loss": 0.07252855598926544,
+      "classification_loss": 0.0,
+      "structure_loss": 0.0,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.4125,
+      "step": 340,
+      "samples_seen": 340,
+      "throughput": 1.1849389041361749
+    },
+    {
+      "loss": 0.16487158834934235,
+      "classification_loss": 0.0,
+      "structure_loss": 8.162783227128045e-10,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.4541666666666666,
+      "step": 350,
+      "samples_seen": 350,
+      "throughput": 1.185369085143969
+    },
+    {
+      "loss": 0.026084428653120995,
+      "classification_loss": 0.0,
+      "structure_loss": 0.233984112739563,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.4958333333333333,
+      "step": 360,
+      "samples_seen": 360,
+      "throughput": 1.1884678791802548
+    },
+    {
+      "loss": 0.9025829434394836,
+      "classification_loss": 0.0,
+      "structure_loss": 0.0,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.5375,
+      "step": 370,
+      "samples_seen": 370,
+      "throughput": 1.1890000512830106
+    },
+    {
+      "loss": 0.002605422167107463,
+      "classification_loss": 0.0,
+      "structure_loss": 0.0,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.5791666666666666,
+      "step": 380,
+      "samples_seen": 380,
+      "throughput": 1.1820514616402504
+    },
+    {
+      "loss": 1.3381309509277344,
+      "classification_loss": 0.0,
+      "structure_loss": 12.699932098388672,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.6208333333333333,
+      "step": 390,
+      "samples_seen": 390,
+      "throughput": 1.1789869774280475
+    },
+    {
+      "loss": 0.14536799490451813,
+      "classification_loss": 0.0,
+      "structure_loss": 9.5367431640625e-07,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.6625,
+      "step": 400,
+      "samples_seen": 400,
+      "throughput": 1.1513527258219594
+    },
+    {
+      "loss": 0.12874378263950348,
+      "classification_loss": 0.0,
+      "structure_loss": 0.0004195139335934073,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.7041666666666666,
+      "step": 410,
+      "samples_seen": 410,
+      "throughput": 1.143121574509549
+    },
+    {
+      "loss": 0.1032576933503151,
+      "classification_loss": 0.0,
+      "structure_loss": 0.0,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.7458333333333333,
+      "step": 420,
+      "samples_seen": 420,
+      "throughput": 1.1368339295667658
+    },
+    {
+      "loss": 1.1945364519760915e-07,
+      "classification_loss": 0.0,
+      "structure_loss": 0.0,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.7875,
+      "step": 430,
+      "samples_seen": 430,
+      "throughput": 1.138748055413497
+    },
+    {
+      "loss": 0.4873124659061432,
+      "classification_loss": 0.0,
+      "structure_loss": 0.0013462355127558112,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.8291666666666666,
+      "step": 440,
+      "samples_seen": 440,
+      "throughput": 1.1408260313477268
+    },
+    {
+      "loss": 0.0012272100429981947,
+      "classification_loss": 0.0,
+      "structure_loss": 0.0,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.8708333333333333,
+      "step": 450,
+      "samples_seen": 450,
+      "throughput": 1.1411023554974338
+    },
+    {
+      "loss": 0.7231745719909668,
+      "classification_loss": 0.0,
+      "structure_loss": 3.7047789096832275,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.9125,
+      "step": 460,
+      "samples_seen": 460,
+      "throughput": 1.13930151117902
+    },
+    {
+      "loss": 2.5672523406683467e-05,
+      "classification_loss": 0.0,
+      "structure_loss": 1.5430381608894095e-05,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.9541666666666666,
+      "step": 470,
+      "samples_seen": 470,
+      "throughput": 1.1406073959958984
+    },
+    {
+      "loss": 1.1250094757997431e-05,
+      "classification_loss": 0.0,
+      "structure_loss": 0.0,
+      "count_loss": 0.0,
+      "learning_rate": 0.0003,
+      "epoch": 1.9958333333333333,
+      "step": 480,
+      "samples_seen": 480,
+      "throughput": 1.1393356338440725
+    }
+  ],
+  "loss_summary": {
+    "logged_samples": 48,
+    "first": 7.076661586761475,
+    "last": 1.1250094757997431e-05,
+    "minimum": 1.1945364519760915e-07,
+    "mean": 0.9274949522962416
+  },
+  "setup_seconds": 8.679610453997157,
+  "train_seconds": 421.3383187339932,
+  "peak_rss": {
+    "available": true,
+    "value": 3100426240,
+    "unit": "bytes",
+    "scope": "process lifetime high-water mark"
+  },
+  "adapter_dir": "/home/vi/pii-guard/.cache/repair-v1-run/final",
+  "adapter_fingerprints_sha256": {
+    "README.md": "3b6f79e31135bceda43785a52df89320ee00445d46846d3220bcfaa2be278989",
+    "adapter_config.json": "ba89edba7924f1039d0e1d03129ac69b516157bac519a5d51d12743128019fb3",
+    "adapter_model.safetensors": "2de05e6a27a0a4b4b0a02acf8699e471038a47919e7b59a7a6c2694c9c691e19",
+    "pii_guard_adapter.json": "8f00da24b23e3c5113083d68849fb5ea6527b6e065a27f81795e2de2d151ca6f"
+  }
+}

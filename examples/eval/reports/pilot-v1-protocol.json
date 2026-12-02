@@ -1,0 +1,124 @@
+{
+  "date": "2026-11-16",
+  "base_model": "fastino/gliner2-multi-v1",
+  "schema_sha256": "170686a72fc67acf19876a2ea0df03013ca154ea4533cde3f9062f8a9ace55f3",
+  "dataset_manifest_sha256": "82ac0b39d86383af208fac0ecab55f33037e96cfa16c264d105dd2cc78e1216e",
+  "splits": {
+    "train": {
+      "sha256": "d9ba26a2bc298e0a48316fcd7928347e29dda7f66a38498b08413f2f6e8601b6",
+      "count": 144,
+      "languages": {
+        "ru": 48,
+        "en": 48,
+        "pl": 48
+      },
+      "categories": {
+        "email:positive": 12,
+        "indirect_personal_identifier:negative": 12,
+        "indirect_personal_identifier:positive": 12,
+        "medical_condition:negative": 12,
+        "medical_condition:positive": 12,
+        "medical_treatment:negative": 12,
+        "medical_treatment:positive": 12,
+        "person:positive": 12,
+        "personal_financial_situation:negative": 12,
+        "personal_financial_situation:positive": 12,
+        "public:negative": 24
+      }
+    },
+    "validation": {
+      "sha256": "37b3b1de37dcb8df68addf77a38db24d87c93dd588fa60007533e73f4558ef34",
+      "count": 72,
+      "languages": {
+        "ru": 24,
+        "en": 24,
+        "pl": 24
+      },
+      "categories": {
+        "email:positive": 6,
+        "indirect_personal_identifier:negative": 6,
+        "indirect_personal_identifier:positive": 6,
+        "medical_condition:negative": 6,
+        "medical_condition:positive": 6,
+        "medical_treatment:negative": 6,
+        "medical_treatment:positive": 6,
+        "person:positive": 6,
+        "personal_financial_situation:negative": 6,
+        "personal_financial_situation:positive": 6,
+        "public:negative": 12
+      }
+    },
+    "test": {
+      "sha256": "40709fb1b7ab14cdd6aefa62a2800a12ebd7d5d948c6675170f5f3aa5ee12651",
+      "count": 72,
+      "languages": {
+        "ru": 24,
+        "en": 24,
+        "pl": 24
+      },
+      "categories": {
+        "email:positive": 6,
+        "indirect_personal_identifier:negative": 6,
+        "indirect_personal_identifier:positive": 6,
+        "medical_condition:negative": 6,
+        "medical_condition:positive": 6,
+        "medical_treatment:negative": 6,
+        "medical_treatment:positive": 6,
+        "person:positive": 6,
+        "personal_financial_situation:negative": 6,
+        "personal_financial_situation:positive": 6,
+        "public:negative": 12
+      }
+    }
+  },
+  "training_config": {
+    "output_dir": "/home/vi/pii-guard/.cache/pilot-v1-run",
+    "num_epochs": 2,
+    "max_steps": 180,
+    "batch_size": 1,
+    "gradient_accumulation_steps": 1,
+    "encoder_lr": 0.0001,
+    "task_lr": 0.0003,
+    "scheduler_type": "constant",
+    "warmup_ratio": 0.05,
+    "use_lora": true,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.0,
+    "lora_target_modules": [
+      "encoder.query",
+      "encoder.value",
+      "span_rep",
+      "count_embed",
+      "count_pred"
+    ],
+    "save_adapter_only": true,
+    "eval_strategy": "no",
+    "save_best": false,
+    "early_stopping": false,
+    "fp16": false,
+    "bf16": false,
+    "num_workers": 0,
+    "pin_memory": false,
+    "seed": 20261116,
+    "deterministic": true,
+    "strict_training": true,
+    "skip_step_errors": false,
+    "ignore_nonfinite_losses": false,
+    "allow_invalid_samples": false,
+    "report_to_wandb": false,
+    "logging_steps": 10,
+    "validate_data": true
+  },
+  "effective_optimizer": "Installed GLiNER2 LoRA optimizer uses task_lr=0.0003 for all adapter parameters; encoder_lr is configured but not a separate optimizer group.",
+  "smoke_report": "pilot-v1-smoke-training.json",
+  "wall_time_limit_seconds": 600,
+  "held_out_selection": false,
+  "continue_criterion": {
+    "minimum_extra_fully_masked_sensitive_test_values": 3,
+    "no_more_negative_cases_with_masks": true,
+    "no_identity_coverage_regression": true
+  },
+  "evaluation": "Once compare base and final adapter on validation/test with schema sensitive-v1, threshold0.35 and regex enabled. Historical eval files regression only; no tuning from their results.",
+  "sampling": "Synthetic label renaming disabled; entity removal/shuffling disabled; original descriptions randomly included/omitted by seeded library training."
+}

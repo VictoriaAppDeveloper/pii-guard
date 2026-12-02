@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-16",
+  "classification": "posthoc exposed development regressions; not independent holdout validation",
+  "reason": "Single adapted26 lost ru/name-inflected,ru/secret,pl/secret relative olddual. Evaluate existing protectedbase22 + new adapted sensitive4.",
+  "training_report": "context-v2-training.json",
+  "composition": "dual-sensitive-v1",
+  "base_fingerprints_sha256": {
+    "config.json": "7449d789b1be1423ce23549c02cc9bd87410d0fdf525a5468dcff4f0341f2986",
+    "model.safetensors": "7d982cda9e478d98933854a976f777e75732bce6d9fa54c3ee243562b804b627",
+    "tokenizer.json": "a1c7ccb287623cccb7c03150953b6d2a09dd95122933393c9151c3a60095c97e"
+  },
+  "adapter_fingerprints_sha256": {
+    "adapter_config.json": "0592a5ec50a280f3cf8d0f2fad5bde9e8fca6549f93627bfd226a527432731ab",
+    "adapter_model.safetensors": "8b4ba611cf140751a4841b4c93adfa10b3f79bf5d7896c5de7bd883cb3a69a84"
+  },
+  "threshold": 0.35,
+  "regex_enabled": true,
+  "thread_environment": {
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2"
+  },
+  "runs": {
+    "dual": "examples/eval/dual-pass-test-v1.jsonl",
+    "local": "examples/eval/local-models-v1.jsonl",
+    "sensitive": "examples/eval/sensitive-schema-test-v1.jsonl"
+  },
+  "retention_check": "Every final originalbase+regex protected span position must remain masked. Does not promise retention of all previous adapter additions.",
+  "selection": "No weight/schema/threshold tuning. Existing composition re-evaluated with fixed new adapter after observing singlepass regressions. New independent holdout required before promotion."
+}

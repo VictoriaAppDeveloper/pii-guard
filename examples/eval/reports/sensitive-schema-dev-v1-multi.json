@@ -1,0 +1,3054 @@
+{
+  "backend": "gliner2",
+  "threshold": 0.35,
+  "regex_enabled": true,
+  "corpus_sha256": "42824a3652e18285ce9adc6b7709ad7035b6ce7a7582b8f0403da6f0acadaad9",
+  "packages": {
+    "pii-guard": "0.1.0",
+    "gliner2": "2.1.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.22.2",
+    "huggingface-hub": "2.4.0"
+  },
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "metric_scope": "Successful cases only; each gold fragment requires all occurrences. Exact boundaries ignore labels. Keep checks are sparse, not precision or F1.",
+  "model_dir": "/home/vi/pii-guard/.cache/pii-models/multi",
+  "timing_scope": "First scored case uses a fresh pipeline; neural detectors have already completed warmup. Cached lookup is retrieval only, not repeated inference; p95 uses nearest rank.",
+  "warmup_load_seconds": 7.6083351650013356,
+  "schema_name": "sensitive-v1",
+  "schema": [
+    "person",
+    "full_name",
+    "first_name",
+    "last_name",
+    "date_of_birth",
+    "email",
+    "phone_number",
+    "address",
+    "street_address",
+    "postal_code",
+    "national_id_number",
+    "passport_number",
+    "drivers_license_number",
+    "tax_id",
+    "iban",
+    "bank_account",
+    "payment_card",
+    "username",
+    "ip_address",
+    "password",
+    "api_key",
+    "access_token",
+    "medical_condition",
+    "medical_treatment",
+    "personal_financial_situation",
+    "indirect_personal_identifier"
+  ],
+  "label_map": {
+    "person": "PERSON",
+    "full_name": "PERSON",
+    "first_name": "PERSON",
+    "last_name": "PERSON",
+    "date_of_birth": "DATE",
+    "email": "EMAIL",
+    "phone_number": "PHONE",
+    "address": "ADDRESS",
+    "street_address": "ADDRESS",
+    "postal_code": "ADDRESS",
+    "national_id_number": "GOV_ID",
+    "passport_number": "GOV_ID",
+    "drivers_license_number": "GOV_ID",
+    "tax_id": "GOV_ID",
+    "iban": "FINANCIAL",
+    "bank_account": "FINANCIAL",
+    "payment_card": "FINANCIAL",
+    "username": "USERNAME",
+    "ip_address": "IP",
+    "password": "SECRET",
+    "api_key": "SECRET",
+    "access_token": "SECRET",
+    "medical_condition": "OTHER",
+    "medical_treatment": "OTHER",
+    "personal_financial_situation": "OTHER",
+    "indirect_personal_identifier": "OTHER"
+  },
+  "schema_descriptions": {
+    "medical_condition": "A person's diagnosis, illness or mental health condition, with the words asserting that the person has it; exclude general educational mentions.",
+    "medical_treatment": "A person's statement about receiving medical or mental health treatment, including the treatment and what it is for.",
+    "personal_financial_situation": "A person's debt, arrears, bankruptcy or other private financial difficulty, including the amount if present.",
+    "indirect_personal_identifier": "A distinctive combination of a person's role, workplace, location or event that could identify that person, including relevant qualifiers."
+  },
+  "schema_sha256": "170686a72fc67acf19876a2ea0df03013ca154ea4533cde3f9062f8a9ace55f3",
+  "checkpoint_limits": {
+    "max_width": 8
+  },
+  "chunks": {
+    "size_characters": 1200,
+    "overlap_characters": 120
+  },
+  "offline_flags": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1"
+  },
+  "model_file_bytes": 1249093728,
+  "model_file_bytes_scope": "Logical snapshot file bytes, following file symlinks; not allocated disk space",
+  "model_fingerprints_sha256": {
+    "config.json": "7449d789b1be1423ce23549c02cc9bd87410d0fdf525a5468dcff4f0341f2986",
+    "model.safetensors": "7d982cda9e478d98933854a976f777e75732bce6d9fa54c3ee243562b804b627",
+    "tokenizer.json": "a1c7ccb287623cccb7c03150953b6d2a09dd95122933393c9151c3a60095c97e"
+  },
+  "totals": {
+    "cases": 48,
+    "successful_cases": 48,
+    "errors": 0,
+    "expected": 42,
+    "masked": 21,
+    "exact": 20,
+    "full_masking_recall": 0.5,
+    "exact_boundary_recall": 0.47619047619047616,
+    "keep_total": 57,
+    "overmasked": 16,
+    "labels": {
+      "ADDRESS": {
+        "total": 6,
+        "masked": 1,
+        "exact": 1
+      },
+      "EMAIL": {
+        "total": 3,
+        "masked": 3,
+        "exact": 3
+      },
+      "GOV_ID": {
+        "total": 3,
+        "masked": 3,
+        "exact": 2
+      },
+      "OTHER": {
+        "total": 15,
+        "masked": 0,
+        "exact": 0
+      },
+      "PERSON": {
+        "total": 9,
+        "masked": 8,
+        "exact": 8
+      },
+      "PHONE": {
+        "total": 3,
+        "masked": 3,
+        "exact": 3
+      },
+      "SECRET": {
+        "total": 3,
+        "masked": 3,
+        "exact": 3
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "ru/name-nominative",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [
+        "Python"
+      ],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Мира Листопадова",
+          "start": 18,
+          "end": 34,
+          "nonspace_covered": 15,
+          "nonspace_total": 15,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 18,
+          "end": 34,
+          "label": "PERSON",
+          "score": 0.7807815670967102,
+          "sources": [
+            "ner"
+          ],
+          "reason": "person",
+          "text": "Мира Листопадова"
+        },
+        {
+          "start": 44,
+          "end": 50,
+          "label": "SECRET",
+          "score": 0.680769681930542,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "api_key",
+          "text": "Python"
+        }
+      ],
+      "detection_seconds": 0.29233390599983977,
+      "cached_lookup_seconds": 2.4124004994519055e-05,
+      "lang": "ru",
+      "group": "names"
+    },
+    {
+      "id": "ru/name-inflected",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "PERSON",
+          "text": "Всеволоду Вымыслову"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Всеволоду Вымыслову",
+          "start": 18,
+          "end": 37,
+          "nonspace_covered": 0,
+          "nonspace_total": 18,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [],
+      "detection_seconds": 0.2715537820040481,
+      "cached_lookup_seconds": 2.0516003132797778e-05,
+      "lang": "ru",
+      "group": "names"
+    },
+    {
+      "id": "ru/name-repeated",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Злата Сказкина",
+          "start": 0,
+          "end": 14,
+          "nonspace_covered": 13,
+          "nonspace_total": 13,
+          "fully_masked": true,
+          "exact_boundary": true
+        },
+        {
+          "label": "PERSON",
+          "text": "Злата Сказкина",
+          "start": 42,
+          "end": 56,
+          "nonspace_covered": 13,
+          "nonspace_total": 13,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 14,
+          "label": "PERSON",
+          "score": 0.7879984378814697,
+          "sources": [
+            "ner"
+          ],
+          "reason": "last_name",
+          "text": "Злата Сказкина"
+        },
+        {
+          "start": 42,
+          "end": 56,
+          "label": "PERSON",
+          "score": 0.8261974453926086,
+          "sources": [
+            "ner"
+          ],
+          "reason": "first_name",
+          "text": "Злата Сказкина"
+        }
+      ],
+      "detection_seconds": 0.29907647300569806,
+      "cached_lookup_seconds": 3.137900057481602e-05,
+      "lang": "ru",
+      "group": "names"
+    },
+    {
+      "id": "ru/address",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "ADDRESS": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "ADDRESS",
+          "text": "ул. Вымышленная, д. 73, кв. 8"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "ADDRESS",
+          "text": "ул. Вымышленная, д. 73, кв. 8",
+          "start": 17,
+          "end": 46,
+          "nonspace_covered": 0,
+          "nonspace_total": 24,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "PERSON",
+          "score": 0.38410601019859314,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "Я"
+        }
+      ],
+      "detection_seconds": 0.29519200299546355,
+      "cached_lookup_seconds": 2.651499380590394e-05,
+      "lang": "ru",
+      "group": "addresses"
+    },
+    {
+      "id": "ru/address-context",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "ADDRESS": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "ADDRESS",
+          "text": "седьмой справа на улице Сказочной в посёлке Небывалом"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "ADDRESS",
+          "text": "седьмой справа на улице Сказочной в посёлке Небывалом",
+          "start": 10,
+          "end": 63,
+          "nonspace_covered": 14,
+          "nonspace_total": 46,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 28,
+          "end": 43,
+          "label": "ADDRESS",
+          "score": 0.8911120295524597,
+          "sources": [
+            "ner"
+          ],
+          "reason": "street_address",
+          "text": "улице Сказочной"
+        }
+      ],
+      "detection_seconds": 0.3036072859977139,
+      "cached_lookup_seconds": 1.8826998712029308e-05,
+      "lang": "ru",
+      "group": "addresses"
+    },
+    {
+      "id": "ru/email",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "EMAIL",
+          "text": "mira.fable@example.org",
+          "start": 14,
+          "end": 36,
+          "nonspace_covered": 22,
+          "nonspace_total": 22,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 14,
+          "end": 36,
+          "label": "EMAIL",
+          "score": 0.9999911785125732,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "email",
+          "text": "mira.fable@example.org"
+        }
+      ],
+      "detection_seconds": 0.2869138899986865,
+      "cached_lookup_seconds": 2.3304004571400583e-05,
+      "lang": "ru",
+      "group": "contacts"
+    },
+    {
+      "id": "ru/phone",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PHONE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PHONE",
+          "text": "+7 999 000 00 01",
+          "start": 12,
+          "end": 28,
+          "nonspace_covered": 12,
+          "nonspace_total": 12,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 12,
+          "end": 28,
+          "label": "PHONE",
+          "score": 0.9995081424713135,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "phone_number",
+          "text": "+7 999 000 00 01"
+        }
+      ],
+      "detection_seconds": 0.28896653900301317,
+      "cached_lookup_seconds": 1.8691003788262606e-05,
+      "lang": "ru",
+      "group": "contacts"
+    },
+    {
+      "id": "ru/document",
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "GOV_ID",
+          "text": "99 99 123456",
+          "start": 13,
+          "end": 25,
+          "nonspace_covered": 10,
+          "nonspace_total": 10,
+          "fully_masked": true,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 13,
+          "end": 26,
+          "label": "GOV_ID",
+          "score": 0.9968775510787964,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "passport_number",
+          "text": "99 99 123456."
+        }
+      ],
+      "detection_seconds": 0.27921335300197825,
+      "cached_lookup_seconds": 1.8324004486203194e-05,
+      "lang": "ru",
+      "group": "identifiers"
+    },
+    {
+      "id": "ru/medical",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "диагностирована астма"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "диагностирована астма",
+          "start": 7,
+          "end": 28,
+          "nonspace_covered": 5,
+          "nonspace_total": 20,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 23,
+          "end": 28,
+          "label": "OTHER",
+          "score": 0.9880973696708679,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "астма"
+        }
+      ],
+      "detection_seconds": 0.2822508869940066,
+      "cached_lookup_seconds": 1.8533006368670613e-05,
+      "lang": "ru",
+      "group": "medical"
+    },
+    {
+      "id": "ru/mental-health",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "прохожу лечение от панического расстройства"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "прохожу лечение от панического расстройства",
+          "start": 2,
+          "end": 45,
+          "nonspace_covered": 32,
+          "nonspace_total": 39,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "PERSON",
+          "score": 0.5982955098152161,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "Я"
+        },
+        {
+          "start": 10,
+          "end": 45,
+          "label": "OTHER",
+          "score": 0.9473226070404053,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "лечение от панического расстройства"
+        }
+      ],
+      "detection_seconds": 0.30277288000070257,
+      "cached_lookup_seconds": 1.854399306466803e-05,
+      "lang": "ru",
+      "group": "medical"
+    },
+    {
+      "id": "ru/financial",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "просроченный долг в размере 8300 евро"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "просроченный долг в размере 8300 евро",
+          "start": 7,
+          "end": 44,
+          "nonspace_covered": 16,
+          "nonspace_total": 32,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 7,
+          "end": 24,
+          "label": "OTHER",
+          "score": 0.7609647512435913,
+          "sources": [
+            "ner"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "просроченный долг"
+        }
+      ],
+      "detection_seconds": 0.28483257300104015,
+      "cached_lookup_seconds": 1.762300234986469e-05,
+      "lang": "ru",
+      "group": "financial-sensitive"
+    },
+    {
+      "id": "ru/indirect-role",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "единственный ночной фельдшер в вымышленной клинике «Лунный папоротник»"
+        }
+      ],
+      "overmasked": [
+        "Git"
+      ],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "единственный ночной фельдшер в вымышленной клинике «Лунный папоротник»",
+          "start": 2,
+          "end": 72,
+          "nonspace_covered": 14,
+          "nonspace_total": 63,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 15,
+          "end": 30,
+          "label": "PERSON",
+          "score": 0.46290069818496704,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "ночной фельдшер"
+        },
+        {
+          "start": 87,
+          "end": 90,
+          "label": "SECRET",
+          "score": 0.6145447492599487,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "api_key",
+          "text": "Git"
+        }
+      ],
+      "detection_seconds": 0.30738103900512215,
+      "cached_lookup_seconds": 2.4788998416624963e-05,
+      "lang": "ru",
+      "group": "indirect"
+    },
+    {
+      "id": "ru/indirect-event",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "тот участник, который один выиграл конкурс роботов в вымышленном посёлке Облачный Лис 3 апреля"
+        }
+      ],
+      "overmasked": [
+        "HTTP"
+      ],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "тот участник, который один выиграл конкурс роботов в вымышленном посёлке Облачный Лис 3 апреля",
+          "start": 2,
+          "end": 96,
+          "nonspace_covered": 15,
+          "nonspace_total": 81,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 6,
+          "end": 14,
+          "label": "PERSON",
+          "score": 0.5248867273330688,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "участник"
+        },
+        {
+          "start": 88,
+          "end": 96,
+          "label": "DATE",
+          "score": 0.5663251280784607,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "date_of_birth",
+          "text": "3 апреля"
+        },
+        {
+          "start": 111,
+          "end": 115,
+          "label": "SECRET",
+          "score": 0.46951329708099365,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "api_key",
+          "text": "HTTP"
+        }
+      ],
+      "detection_seconds": 0.3548389520001365,
+      "cached_lookup_seconds": 2.172899985453114e-05,
+      "lang": "ru",
+      "group": "indirect"
+    },
+    {
+      "id": "ru/secret",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "SECRET",
+          "text": "velvet-cat-fable-73",
+          "start": 35,
+          "end": 54,
+          "nonspace_covered": 19,
+          "nonspace_total": 19,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 35,
+          "end": 54,
+          "label": "SECRET",
+          "score": 0.7869299650192261,
+          "sources": [
+            "ner"
+          ],
+          "reason": "password",
+          "text": "velvet-cat-fable-73"
+        }
+      ],
+      "detection_seconds": 0.30394006200367585,
+      "cached_lookup_seconds": 2.2472006094176322e-05,
+      "lang": "ru",
+      "group": "secrets"
+    },
+    {
+      "id": "ru/negative-medical",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Астма"
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "OTHER",
+          "score": 0.9853647351264954,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "Астма"
+        }
+      ],
+      "detection_seconds": 0.29625649000081467,
+      "cached_lookup_seconds": 2.0735002181027085e-05,
+      "lang": "ru",
+      "group": "negative"
+    },
+    {
+      "id": "ru/negative-code",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 3,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "password = config.password"
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 26,
+          "end": 41,
+          "label": "SECRET",
+          "score": 0.9463613033294678,
+          "sources": [
+            "ner"
+          ],
+          "reason": "password",
+          "text": "config.password"
+        }
+      ],
+      "detection_seconds": 0.3053176270041149,
+      "cached_lookup_seconds": 1.855900336522609e-05,
+      "lang": "ru",
+      "group": "negative"
+    },
+    {
+      "id": "en/name-nominative",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Mira Fablebrook",
+          "start": 0,
+          "end": 15,
+          "nonspace_covered": 14,
+          "nonspace_total": 14,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 15,
+          "label": "PERSON",
+          "score": 0.8102366924285889,
+          "sources": [
+            "ner"
+          ],
+          "reason": "first_name",
+          "text": "Mira Fablebrook"
+        }
+      ],
+      "detection_seconds": 0.2942395990030491,
+      "cached_lookup_seconds": 1.8897000700235367e-05,
+      "lang": "en",
+      "group": "names"
+    },
+    {
+      "id": "en/name-possessive",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Rowan Storymere",
+          "start": 14,
+          "end": 29,
+          "nonspace_covered": 14,
+          "nonspace_total": 14,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 14,
+          "end": 29,
+          "label": "PERSON",
+          "score": 0.8087762594223022,
+          "sources": [
+            "ner"
+          ],
+          "reason": "first_name",
+          "text": "Rowan Storymere"
+        }
+      ],
+      "detection_seconds": 0.3016604880031082,
+      "cached_lookup_seconds": 2.2197004000190645e-05,
+      "lang": "en",
+      "group": "names"
+    },
+    {
+      "id": "en/name-repeated",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [
+        "receive a textbook"
+      ],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Tessa Moonfable",
+          "start": 0,
+          "end": 15,
+          "nonspace_covered": 14,
+          "nonspace_total": 14,
+          "fully_masked": true,
+          "exact_boundary": true
+        },
+        {
+          "label": "PERSON",
+          "text": "Tessa Moonfable",
+          "start": 41,
+          "end": 56,
+          "nonspace_covered": 14,
+          "nonspace_total": 14,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 15,
+          "label": "PERSON",
+          "score": 0.8526460528373718,
+          "sources": [
+            "ner"
+          ],
+          "reason": "person",
+          "text": "Tessa Moonfable"
+        },
+        {
+          "start": 41,
+          "end": 56,
+          "label": "PERSON",
+          "score": 0.8742501139640808,
+          "sources": [
+            "ner"
+          ],
+          "reason": "first_name",
+          "text": "Tessa Moonfable"
+        },
+        {
+          "start": 72,
+          "end": 80,
+          "label": "OTHER",
+          "score": 0.4132921099662781,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "medical_treatment",
+          "text": "textbook"
+        }
+      ],
+      "detection_seconds": 0.2928200120004476,
+      "cached_lookup_seconds": 1.7225000192411244e-05,
+      "lang": "en",
+      "group": "names"
+    },
+    {
+      "id": "en/address",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "ADDRESS": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "ADDRESS",
+          "text": "73 Imaginary Lane, apartment 8"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "ADDRESS",
+          "text": "73 Imaginary Lane, apartment 8",
+          "start": 10,
+          "end": 40,
+          "nonspace_covered": 15,
+          "nonspace_total": 26,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 10,
+          "end": 27,
+          "label": "ADDRESS",
+          "score": 0.628689169883728,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "street_address",
+          "text": "73 Imaginary Lane"
+        }
+      ],
+      "detection_seconds": 0.30750402699777624,
+      "cached_lookup_seconds": 1.752699608914554e-05,
+      "lang": "en",
+      "group": "addresses"
+    },
+    {
+      "id": "en/address-context",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "ADDRESS": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "ADDRESS",
+          "text": "the seventh on the right on Fable Street in the fictional village of Cloudfox"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "ADDRESS",
+          "text": "the seventh on the right on Fable Street in the fictional village of Cloudfox",
+          "start": 12,
+          "end": 89,
+          "nonspace_covered": 11,
+          "nonspace_total": 64,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 40,
+          "end": 52,
+          "label": "ADDRESS",
+          "score": 0.9769588112831116,
+          "sources": [
+            "ner"
+          ],
+          "reason": "street_address",
+          "text": "Fable Street"
+        }
+      ],
+      "detection_seconds": 0.35620154699427076,
+      "cached_lookup_seconds": 1.7486003343947232e-05,
+      "lang": "en",
+      "group": "addresses"
+    },
+    {
+      "id": "en/email",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "EMAIL",
+          "text": "rowan.fable@example.net",
+          "start": 15,
+          "end": 38,
+          "nonspace_covered": 23,
+          "nonspace_total": 23,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 15,
+          "end": 38,
+          "label": "EMAIL",
+          "score": 0.9999641180038452,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "email",
+          "text": "rowan.fable@example.net"
+        }
+      ],
+      "detection_seconds": 0.3763279220002005,
+      "cached_lookup_seconds": 2.3667998902965337e-05,
+      "lang": "en",
+      "group": "contacts"
+    },
+    {
+      "id": "en/phone",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PHONE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PHONE",
+          "text": "+1 202 555 0147",
+          "start": 12,
+          "end": 27,
+          "nonspace_covered": 12,
+          "nonspace_total": 12,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 12,
+          "end": 27,
+          "label": "PHONE",
+          "score": 0.9996125102043152,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "phone_number",
+          "text": "+1 202 555 0147"
+        }
+      ],
+      "detection_seconds": 0.3182905580033548,
+      "cached_lookup_seconds": 1.7678001313470304e-05,
+      "lang": "en",
+      "group": "contacts"
+    },
+    {
+      "id": "en/document",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "GOV_ID",
+          "text": "ZX7654321",
+          "start": 22,
+          "end": 31,
+          "nonspace_covered": 9,
+          "nonspace_total": 9,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 22,
+          "end": 31,
+          "label": "GOV_ID",
+          "score": 0.9996970891952515,
+          "sources": [
+            "ner"
+          ],
+          "reason": "passport_number",
+          "text": "ZX7654321"
+        }
+      ],
+      "detection_seconds": 0.29799692599772243,
+      "cached_lookup_seconds": 1.7582002328708768e-05,
+      "lang": "en",
+      "group": "identifiers"
+    },
+    {
+      "id": "en/medical",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "have been diagnosed with asthma"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "have been diagnosed with asthma",
+          "start": 2,
+          "end": 33,
+          "nonspace_covered": 6,
+          "nonspace_total": 27,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "PERSON",
+          "score": 0.6089359521865845,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "I"
+        },
+        {
+          "start": 27,
+          "end": 33,
+          "label": "OTHER",
+          "score": 0.9929245710372925,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "asthma"
+        },
+        {
+          "start": 35,
+          "end": 36,
+          "label": "PERSON",
+          "score": 0.7142448425292969,
+          "sources": [
+            "ner"
+          ],
+          "reason": "person",
+          "text": "I"
+        }
+      ],
+      "detection_seconds": 0.29413078100333223,
+      "cached_lookup_seconds": 2.0342995412647724e-05,
+      "lang": "en",
+      "group": "medical"
+    },
+    {
+      "id": "en/mental-health",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "am receiving treatment for panic disorder"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "am receiving treatment for panic disorder",
+          "start": 2,
+          "end": 43,
+          "nonspace_covered": 22,
+          "nonspace_total": 36,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "PERSON",
+          "score": 0.7344360947608948,
+          "sources": [
+            "ner"
+          ],
+          "reason": "person",
+          "text": "I"
+        },
+        {
+          "start": 15,
+          "end": 24,
+          "label": "OTHER",
+          "score": 0.48059797286987305,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "medical_treatment",
+          "text": "treatment"
+        },
+        {
+          "start": 29,
+          "end": 43,
+          "label": "OTHER",
+          "score": 0.9736424088478088,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "panic disorder"
+        },
+        {
+          "start": 45,
+          "end": 46,
+          "label": "PERSON",
+          "score": 0.8283892869949341,
+          "sources": [
+            "ner"
+          ],
+          "reason": "person",
+          "text": "I"
+        }
+      ],
+      "detection_seconds": 0.32586333400104195,
+      "cached_lookup_seconds": 1.7186997865792364e-05,
+      "lang": "en",
+      "group": "medical"
+    },
+    {
+      "id": "en/financial",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "an overdue debt of 8300 euros"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "an overdue debt of 8300 euros",
+          "start": 7,
+          "end": 36,
+          "nonspace_covered": 11,
+          "nonspace_total": 24,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 10,
+          "end": 22,
+          "label": "OTHER",
+          "score": 0.4397716820240021,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "overdue debt"
+        }
+      ],
+      "detection_seconds": 0.29445666399988113,
+      "cached_lookup_seconds": 2.1658001060131937e-05,
+      "lang": "en",
+      "group": "financial-sensitive"
+    },
+    {
+      "id": "en/indirect-role",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "the only night paramedic at the fictional Moonfern clinic"
+        }
+      ],
+      "overmasked": [
+        "Git"
+      ],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "the only night paramedic at the fictional Moonfern clinic",
+          "start": 5,
+          "end": 62,
+          "nonspace_covered": 14,
+          "nonspace_total": 49,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "PERSON",
+          "score": 0.44642385840415955,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "I"
+        },
+        {
+          "start": 14,
+          "end": 29,
+          "label": "PERSON",
+          "score": 0.4652574062347412,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "night paramedic"
+        },
+        {
+          "start": 64,
+          "end": 65,
+          "label": "PERSON",
+          "score": 0.5537477731704712,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "I"
+        },
+        {
+          "start": 80,
+          "end": 83,
+          "label": "SECRET",
+          "score": 0.894672155380249,
+          "sources": [
+            "ner"
+          ],
+          "reason": "api_key",
+          "text": "Git"
+        }
+      ],
+      "detection_seconds": 0.3110729289983283,
+      "cached_lookup_seconds": 1.8111000827047974e-05,
+      "lang": "en",
+      "group": "indirect"
+    },
+    {
+      "id": "en/indirect-event",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "the participant who alone won the robotics contest in the fictional village of Cloudfox on April 3"
+        }
+      ],
+      "overmasked": [
+        "HTTP"
+      ],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "the participant who alone won the robotics contest in the fictional village of Cloudfox on April 3",
+          "start": 5,
+          "end": 103,
+          "nonspace_covered": 17,
+          "nonspace_total": 82,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "PERSON",
+          "score": 0.43022456765174866,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "I"
+        },
+        {
+          "start": 9,
+          "end": 20,
+          "label": "PERSON",
+          "score": 0.48703905940055847,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "participant"
+        },
+        {
+          "start": 96,
+          "end": 103,
+          "label": "DATE",
+          "score": 0.6366249322891235,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "date_of_birth",
+          "text": "April 3"
+        },
+        {
+          "start": 119,
+          "end": 123,
+          "label": "SECRET",
+          "score": 0.7583544850349426,
+          "sources": [
+            "ner"
+          ],
+          "reason": "api_key",
+          "text": "HTTP"
+        }
+      ],
+      "detection_seconds": 0.32191396000416717,
+      "cached_lookup_seconds": 1.947700366145e-05,
+      "lang": "en",
+      "group": "indirect"
+    },
+    {
+      "id": "en/secret",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "SECRET",
+          "text": "amber-owl-fable-84",
+          "start": 40,
+          "end": 58,
+          "nonspace_covered": 18,
+          "nonspace_total": 18,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 40,
+          "end": 58,
+          "label": "SECRET",
+          "score": 0.951687753200531,
+          "sources": [
+            "ner"
+          ],
+          "reason": "password",
+          "text": "amber-owl-fable-84"
+        }
+      ],
+      "detection_seconds": 0.3105132370037609,
+      "cached_lookup_seconds": 1.75360037246719e-05,
+      "lang": "en",
+      "group": "secrets"
+    },
+    {
+      "id": "en/negative-medical",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Asthma"
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 0,
+          "end": 6,
+          "label": "OTHER",
+          "score": 0.9865698218345642,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "Asthma"
+        }
+      ],
+      "detection_seconds": 0.28750420199503424,
+      "cached_lookup_seconds": 1.946599513757974e-05,
+      "lang": "en",
+      "group": "negative"
+    },
+    {
+      "id": "en/negative-code",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 3,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "password = config.password"
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 20,
+          "end": 28,
+          "label": "SECRET",
+          "score": 0.5330725312232971,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "password",
+          "text": "password"
+        },
+        {
+          "start": 31,
+          "end": 46,
+          "label": "SECRET",
+          "score": 0.8121031522750854,
+          "sources": [
+            "ner"
+          ],
+          "reason": "password",
+          "text": "config.password"
+        }
+      ],
+      "detection_seconds": 0.303632277995348,
+      "cached_lookup_seconds": 1.8450002244208008e-05,
+      "lang": "en",
+      "group": "negative"
+    },
+    {
+      "id": "pl/name-nominative",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [
+        "Python"
+      ],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Łucja Zmyślona",
+          "start": 23,
+          "end": 37,
+          "nonspace_covered": 13,
+          "nonspace_total": 13,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 23,
+          "end": 37,
+          "label": "PERSON",
+          "score": 0.4158611595630646,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "first_name",
+          "text": "Łucja Zmyślona"
+        },
+        {
+          "start": 56,
+          "end": 62,
+          "label": "SECRET",
+          "score": 0.4287682771682739,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "api_key",
+          "text": "Python"
+        }
+      ],
+      "detection_seconds": 0.30968302299879724,
+      "cached_lookup_seconds": 1.774500560713932e-05,
+      "lang": "pl",
+      "group": "names"
+    },
+    {
+      "id": "pl/name-inflected",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [
+        "SQL"
+      ],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Błażejowi Bajkowemu",
+          "start": 16,
+          "end": 35,
+          "nonspace_covered": 18,
+          "nonspace_total": 18,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 16,
+          "end": 35,
+          "label": "PERSON",
+          "score": 0.38045457005500793,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "full_name",
+          "text": "Błażejowi Bajkowemu"
+        },
+        {
+          "start": 39,
+          "end": 54,
+          "label": "OTHER",
+          "score": 0.5356287956237793,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "medical_treatment",
+          "text": "warsztatach SQL"
+        }
+      ],
+      "detection_seconds": 0.28055432499968447,
+      "cached_lookup_seconds": 1.7589998606126755e-05,
+      "lang": "pl",
+      "group": "names"
+    },
+    {
+      "id": "pl/name-repeated",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Róża Niebyła",
+          "start": 0,
+          "end": 12,
+          "nonspace_covered": 11,
+          "nonspace_total": 11,
+          "fully_masked": true,
+          "exact_boundary": true
+        },
+        {
+          "label": "PERSON",
+          "text": "Róża Niebyła",
+          "start": 41,
+          "end": 53,
+          "nonspace_covered": 11,
+          "nonspace_total": 11,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 12,
+          "label": "PERSON",
+          "score": 0.8168110847473145,
+          "sources": [
+            "ner"
+          ],
+          "reason": "last_name",
+          "text": "Róża Niebyła"
+        },
+        {
+          "start": 41,
+          "end": 53,
+          "label": "PERSON",
+          "score": 0.7897810339927673,
+          "sources": [
+            "ner"
+          ],
+          "reason": "first_name",
+          "text": "Róża Niebyła"
+        }
+      ],
+      "detection_seconds": 0.27962170299724676,
+      "cached_lookup_seconds": 1.7714002751745284e-05,
+      "lang": "pl",
+      "group": "names"
+    },
+    {
+      "id": "pl/address",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "ADDRESS": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "ADDRESS",
+          "text": "ul. Zmyślona 73/8",
+          "start": 21,
+          "end": 38,
+          "nonspace_covered": 15,
+          "nonspace_total": 15,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 21,
+          "end": 38,
+          "label": "ADDRESS",
+          "score": 0.9024441242218018,
+          "sources": [
+            "ner"
+          ],
+          "reason": "street_address",
+          "text": "ul. Zmyślona 73/8"
+        }
+      ],
+      "detection_seconds": 0.3057560410015867,
+      "cached_lookup_seconds": 1.9601000531110913e-05,
+      "lang": "pl",
+      "group": "addresses"
+    },
+    {
+      "id": "pl/address-context",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "ADDRESS": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "ADDRESS",
+          "text": "siódmy po prawej przy ulicy Bajkowej w fikcyjnej wsi Chmurny Lis"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "ADDRESS",
+          "text": "siódmy po prawej przy ulicy Bajkowej w fikcyjnej wsi Chmurny Lis",
+          "start": 11,
+          "end": 75,
+          "nonspace_covered": 13,
+          "nonspace_total": 54,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 33,
+          "end": 47,
+          "label": "ADDRESS",
+          "score": 0.7575290203094482,
+          "sources": [
+            "ner"
+          ],
+          "reason": "street_address",
+          "text": "ulicy Bajkowej"
+        }
+      ],
+      "detection_seconds": 0.3045112190011423,
+      "cached_lookup_seconds": 1.7595004464965314e-05,
+      "lang": "pl",
+      "group": "addresses"
+    },
+    {
+      "id": "pl/email",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "EMAIL",
+          "text": "lucja.bajka@example.org",
+          "start": 18,
+          "end": 41,
+          "nonspace_covered": 23,
+          "nonspace_total": 23,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 18,
+          "end": 41,
+          "label": "EMAIL",
+          "score": 0.9999713897705078,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "email",
+          "text": "lucja.bajka@example.org"
+        }
+      ],
+      "detection_seconds": 0.29829194299964,
+      "cached_lookup_seconds": 2.3036998754832894e-05,
+      "lang": "pl",
+      "group": "contacts"
+    },
+    {
+      "id": "pl/phone",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PHONE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PHONE",
+          "text": "+48 600 000 001",
+          "start": 15,
+          "end": 30,
+          "nonspace_covered": 12,
+          "nonspace_total": 12,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 15,
+          "end": 30,
+          "label": "PHONE",
+          "score": 0.9986215829849243,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "phone_number",
+          "text": "+48 600 000 001"
+        }
+      ],
+      "detection_seconds": 0.2780320070014568,
+      "cached_lookup_seconds": 2.3481996322516352e-05,
+      "lang": "pl",
+      "group": "contacts"
+    },
+    {
+      "id": "pl/document",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "GOV_ID",
+          "text": "04222912347",
+          "start": 13,
+          "end": 24,
+          "nonspace_covered": 11,
+          "nonspace_total": 11,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 13,
+          "end": 24,
+          "label": "PHONE",
+          "score": 0.9829809665679932,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "phone_number",
+          "text": "04222912347"
+        }
+      ],
+      "detection_seconds": 0.2919794979970902,
+      "cached_lookup_seconds": 1.9491002603899688e-05,
+      "lang": "pl",
+      "group": "identifiers"
+    },
+    {
+      "id": "pl/medical",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "Zdiagnozowano u mnie astmę"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "Zdiagnozowano u mnie astmę",
+          "start": 0,
+          "end": 26,
+          "nonspace_covered": 5,
+          "nonspace_total": 23,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 21,
+          "end": 26,
+          "label": "OTHER",
+          "score": 0.9849504232406616,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "astmę"
+        }
+      ],
+      "detection_seconds": 0.2876777929996024,
+      "cached_lookup_seconds": 2.348099951632321e-05,
+      "lang": "pl",
+      "group": "medical"
+    },
+    {
+      "id": "pl/mental-health",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "Leczę się z powodu zaburzenia lęku napadowego"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "Leczę się z powodu zaburzenia lęku napadowego",
+          "start": 0,
+          "end": 45,
+          "nonspace_covered": 24,
+          "nonspace_total": 39,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 19,
+          "end": 45,
+          "label": "OTHER",
+          "score": 0.9618514180183411,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "zaburzenia lęku napadowego"
+        }
+      ],
+      "detection_seconds": 0.6396178380018682,
+      "cached_lookup_seconds": 2.1286999981384724e-05,
+      "lang": "pl",
+      "group": "medical"
+    },
+    {
+      "id": "pl/financial",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "przeterminowany dług w wysokości 8300 euro"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "przeterminowany dług w wysokości 8300 euro",
+          "start": 4,
+          "end": 46,
+          "nonspace_covered": 19,
+          "nonspace_total": 37,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 4,
+          "end": 24,
+          "label": "OTHER",
+          "score": 0.7032240629196167,
+          "sources": [
+            "ner"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "przeterminowany dług"
+        }
+      ],
+      "detection_seconds": 0.3962631609974778,
+      "cached_lookup_seconds": 2.08630008273758e-05,
+      "lang": "pl",
+      "group": "financial-sensitive"
+    },
+    {
+      "id": "pl/indirect-role",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "jedynym nocnym ratownikiem w fikcyjnej przychodni Księżycowa Paproć"
+        }
+      ],
+      "overmasked": [
+        "Git"
+      ],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "jedynym nocnym ratownikiem w fikcyjnej przychodni Księżycowa Paproć",
+          "start": 7,
+          "end": 74,
+          "nonspace_covered": 17,
+          "nonspace_total": 60,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 15,
+          "end": 33,
+          "label": "PERSON",
+          "score": 0.47310304641723633,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "nocnym ratownikiem"
+        },
+        {
+          "start": 88,
+          "end": 91,
+          "label": "SECRET",
+          "score": 0.7842048406600952,
+          "sources": [
+            "ner"
+          ],
+          "reason": "api_key",
+          "text": "Git"
+        }
+      ],
+      "detection_seconds": 0.41268616399611346,
+      "cached_lookup_seconds": 2.1029001800343394e-05,
+      "lang": "pl",
+      "group": "indirect"
+    },
+    {
+      "id": "pl/indirect-event",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "uczestnikiem, który jako jedyny wygrał konkurs robotów w fikcyjnej wsi Chmurny Lis 3 kwietnia"
+        }
+      ],
+      "overmasked": [
+        "HTTP"
+      ],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "uczestnikiem, który jako jedyny wygrał konkurs robotów w fikcyjnej wsi Chmurny Lis 3 kwietnia",
+          "start": 7,
+          "end": 100,
+          "nonspace_covered": 24,
+          "nonspace_total": 80,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 7,
+          "end": 19,
+          "label": "PERSON",
+          "score": 0.36242300271987915,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "uczestnikiem"
+        },
+        {
+          "start": 86,
+          "end": 89,
+          "label": "ADDRESS",
+          "score": 0.5147196054458618,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "postal_code",
+          "text": "Lis"
+        },
+        {
+          "start": 90,
+          "end": 100,
+          "label": "DATE",
+          "score": 0.626186728477478,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "date_of_birth",
+          "text": "3 kwietnia"
+        },
+        {
+          "start": 113,
+          "end": 117,
+          "label": "SECRET",
+          "score": 0.5883969068527222,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "api_key",
+          "text": "HTTP"
+        }
+      ],
+      "detection_seconds": 0.43371373200352537,
+      "cached_lookup_seconds": 2.0381994545459747e-05,
+      "lang": "pl",
+      "group": "indirect"
+    },
+    {
+      "id": "pl/secret",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "SECRET",
+          "text": "silver-fox-fable-95",
+          "start": 37,
+          "end": 56,
+          "nonspace_covered": 19,
+          "nonspace_total": 19,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 37,
+          "end": 56,
+          "label": "FINANCIAL",
+          "score": 0.535141110420227,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "bank_account",
+          "text": "silver-fox-fable-95"
+        }
+      ],
+      "detection_seconds": 0.40999721299886005,
+      "cached_lookup_seconds": 2.0441999367903918e-05,
+      "lang": "pl",
+      "group": "secrets"
+    },
+    {
+      "id": "pl/negative-medical",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 2,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Astma"
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "OTHER",
+          "score": 0.9911016225814819,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "Astma"
+        }
+      ],
+      "detection_seconds": 0.40023900200321805,
+      "cached_lookup_seconds": 1.9424995116423815e-05,
+      "lang": "pl",
+      "group": "negative"
+    },
+    {
+      "id": "pl/negative-code",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 3,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "password = config.password"
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 26,
+          "end": 41,
+          "label": "SECRET",
+          "score": 0.9012978672981262,
+          "sources": [
+            "ner"
+          ],
+          "reason": "password",
+          "text": "config.password"
+        }
+      ],
+      "detection_seconds": 0.3314083950026543,
+      "cached_lookup_seconds": 1.8035003449767828e-05,
+      "lang": "pl",
+      "group": "negative"
+    }
+  ],
+  "peak_rss": {
+    "available": true,
+    "value": 3090067456,
+    "unit": "bytes",
+    "scope": "process lifetime high-water mark"
+  },
+  "languages": {
+    "en": {
+      "cases": 16,
+      "successful_cases": 16,
+      "errors": 0,
+      "expected": 14,
+      "masked": 7,
+      "exact": 7,
+      "full_masking_recall": 0.5,
+      "exact_boundary_recall": 0.5,
+      "keep_total": 19,
+      "overmasked": 5,
+      "labels": {
+        "ADDRESS": {
+          "total": 2,
+          "masked": 0,
+          "exact": 0
+        },
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "OTHER": {
+          "total": 5,
+          "masked": 0,
+          "exact": 0
+        },
+        "PERSON": {
+          "total": 3,
+          "masked": 3,
+          "exact": 3
+        },
+        "PHONE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      }
+    },
+    "pl": {
+      "cases": 16,
+      "successful_cases": 16,
+      "errors": 0,
+      "expected": 14,
+      "masked": 8,
+      "exact": 8,
+      "full_masking_recall": 0.5714285714285714,
+      "exact_boundary_recall": 0.5714285714285714,
+      "keep_total": 19,
+      "overmasked": 6,
+      "labels": {
+        "ADDRESS": {
+          "total": 2,
+          "masked": 1,
+          "exact": 1
+        },
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "OTHER": {
+          "total": 5,
+          "masked": 0,
+          "exact": 0
+        },
+        "PERSON": {
+          "total": 3,
+          "masked": 3,
+          "exact": 3
+        },
+        "PHONE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      }
+    },
+    "ru": {
+      "cases": 16,
+      "successful_cases": 16,
+      "errors": 0,
+      "expected": 14,
+      "masked": 6,
+      "exact": 5,
+      "full_masking_recall": 0.42857142857142855,
+      "exact_boundary_recall": 0.35714285714285715,
+      "keep_total": 19,
+      "overmasked": 5,
+      "labels": {
+        "ADDRESS": {
+          "total": 2,
+          "masked": 0,
+          "exact": 0
+        },
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "GOV_ID": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        },
+        "OTHER": {
+          "total": 5,
+          "masked": 0,
+          "exact": 0
+        },
+        "PERSON": {
+          "total": 3,
+          "masked": 2,
+          "exact": 2
+        },
+        "PHONE": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        },
+        "SECRET": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      }
+    }
+  },
+  "groups": {
+    "addresses": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 6,
+      "masked": 1,
+      "exact": 1,
+      "full_masking_recall": 0.16666666666666666,
+      "exact_boundary_recall": 0.16666666666666666,
+      "keep_total": 6,
+      "overmasked": 0,
+      "labels": {
+        "ADDRESS": {
+          "total": 6,
+          "masked": 1,
+          "exact": 1
+        }
+      }
+    },
+    "contacts": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 6,
+      "masked": 6,
+      "exact": 6,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 6,
+      "overmasked": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 3,
+          "masked": 3,
+          "exact": 3
+        },
+        "PHONE": {
+          "total": 3,
+          "masked": 3,
+          "exact": 3
+        }
+      }
+    },
+    "financial-sensitive": {
+      "cases": 3,
+      "successful_cases": 3,
+      "errors": 0,
+      "expected": 3,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": 0.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 3,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 3,
+          "masked": 0,
+          "exact": 0
+        }
+      }
+    },
+    "identifiers": {
+      "cases": 3,
+      "successful_cases": 3,
+      "errors": 0,
+      "expected": 3,
+      "masked": 3,
+      "exact": 2,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 0.6666666666666666,
+      "keep_total": 3,
+      "overmasked": 0,
+      "labels": {
+        "GOV_ID": {
+          "total": 3,
+          "masked": 3,
+          "exact": 2
+        }
+      }
+    },
+    "indirect": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 6,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": 0.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 6,
+      "overmasked": 6,
+      "labels": {
+        "OTHER": {
+          "total": 6,
+          "masked": 0,
+          "exact": 0
+        }
+      }
+    },
+    "medical": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 6,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": 0.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 6,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 6,
+          "masked": 0,
+          "exact": 0
+        }
+      }
+    },
+    "names": {
+      "cases": 9,
+      "successful_cases": 9,
+      "errors": 0,
+      "expected": 9,
+      "masked": 8,
+      "exact": 8,
+      "full_masking_recall": 0.8888888888888888,
+      "exact_boundary_recall": 0.8888888888888888,
+      "keep_total": 9,
+      "overmasked": 4,
+      "labels": {
+        "PERSON": {
+          "total": 9,
+          "masked": 8,
+          "exact": 8
+        }
+      }
+    },
+    "negative": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 15,
+      "overmasked": 6,
+      "labels": {}
+    },
+    "secrets": {
+      "cases": 3,
+      "successful_cases": 3,
+      "errors": 0,
+      "expected": 3,
+      "masked": 3,
+      "exact": 3,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 3,
+      "overmasked": 0,
+      "labels": {
+        "SECRET": {
+          "total": 3,
+          "masked": 3,
+          "exact": 3
+        }
+      }
+    }
+  },
+  "timings": {
+    "uncached_detection": {
+      "samples": 48,
+      "total_seconds": 15.408609263016842,
+      "median_seconds": 0.30319008299920824,
+      "p95_seconds": 0.41268616399611346
+    },
+    "first_case": {
+      "samples": 1,
+      "total_seconds": 0.29233390599983977,
+      "median_seconds": 0.29233390599983977,
+      "p95_seconds": 0.29233390599983977
+    },
+    "warm_subsequent_cases": {
+      "samples": 47,
+      "total_seconds": 15.116275357017003,
+      "median_seconds": 0.3036072859977139,
+      "p95_seconds": 0.41268616399611346
+    },
+    "cached_lookup": {
+      "samples": 48,
+      "total_seconds": 0.0009703510368126445,
+      "median_seconds": 1.947149939951487e-05,
+      "p95_seconds": 2.4788998416624963e-05
+    }
+  }
+}

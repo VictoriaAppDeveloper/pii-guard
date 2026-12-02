@@ -20,10 +20,11 @@ log = logging.getLogger("pii_guard.pipeline")
 
 @dataclass(slots=True)
 class Analysis:
-    """Findings that need masking or review; `degraded` lists detectors that were skipped."""
+    """Findings, skipped detectors and whether this call reused a cached result."""
 
     findings: list[Finding]
     degraded: list[str] = field(default_factory=list)
+    cache_hit: bool = False
 
     @property
     def review(self) -> list[Finding]:
@@ -54,7 +55,7 @@ class Pipeline:
         key = hashlib.sha256(text.encode()).hexdigest()
         cached = self._cache.get(key)
         if cached is not None:
-            return cached
+            return Analysis(cached.findings, cached.degraded, cache_hit=True)
         spans, degraded = self._detect(text)
         spans = [s for s in spans if not self._lists.is_allowed(text[s.start : s.end])]
         findings = merge(spans, text)
@@ -81,7 +82,7 @@ class Pipeline:
                     spans.extend(detector.detect(text))
             except DetectorError as exc:
                 if detector.name == "llm" and not self._settings.llm_required:
-                    log.warning("detector skipped", extra={"detector": detector.name, "error": str(exc)})
+                    log.warning("detector skipped", extra={"detector": detector.name, "error": type(exc).__name__})
                     degraded.append(detector.name)
                     continue
                 raise
@@ -116,6 +117,7 @@ def build_detectors(settings: Settings) -> list[Detector]:
                 keep_alive=settings.ollama_keep_alive,
                 redact=settings.llm_redact,
                 structured=settings.llm_structured,
+                sensitive=settings.llm_sensitive,
             )
         )
     return detectors

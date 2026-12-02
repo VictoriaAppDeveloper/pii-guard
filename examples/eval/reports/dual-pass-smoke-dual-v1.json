@@ -1,0 +1,684 @@
+{
+  "backend": "gliner2",
+  "composition": "dual-sensitive-v1",
+  "adapter_dir": "/home/vi/pii-guard/.cache/pilot-v1-corrected-run/final",
+  "adapter_fingerprints_sha256": {
+    "adapter_config.json": "f68c55bc1e27737df1b589c889a80dac79760bf79271a72d8940bb454acdeb9a",
+    "adapter_model.safetensors": "6bea039e538895c6369e0240c96ae241b21834f92331afe6ccc4218102c8cd6d"
+  },
+  "threshold": 0.35,
+  "regex_enabled": true,
+  "corpus_sha256": "49d16313361ce394d45de1c11b9aa2781b7083c11379ae95e326db1b894ac186",
+  "packages": {
+    "pii-guard": "0.1.0",
+    "gliner2": "2.1.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.22.2",
+    "huggingface-hub": "2.4.0"
+  },
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "metric_scope": "Successful cases only; each gold fragment requires all occurrences. Exact boundaries ignore labels. Keep checks are sparse, not precision or F1.",
+  "model_dir": "/home/vi/pii-guard/.cache/pii-models/multi",
+  "timing_scope": "First scored case uses a fresh pipeline; neural detectors have already completed warmup. Cached lookup is retrieval only, not repeated inference; p95 uses nearest rank.",
+  "warmup_load_seconds": 9.419963881999138,
+  "shared_model": true,
+  "base_model_allocations": 1,
+  "adapter_attachments": 1,
+  "state_serialization": "one lock covers load, disable/base, restore, adapted inference and baseline freeze",
+  "baseline_frozen_before_overlay": true,
+  "baseline_regex_enabled": true,
+  "stages": {
+    "base": {
+      "schema_name": "production",
+      "schema": [
+        "person",
+        "full_name",
+        "first_name",
+        "last_name",
+        "date_of_birth",
+        "email",
+        "phone_number",
+        "address",
+        "street_address",
+        "postal_code",
+        "national_id_number",
+        "passport_number",
+        "drivers_license_number",
+        "tax_id",
+        "iban",
+        "bank_account",
+        "payment_card",
+        "username",
+        "ip_address",
+        "password",
+        "api_key",
+        "access_token"
+      ],
+      "label_map": {
+        "person": "PERSON",
+        "full_name": "PERSON",
+        "first_name": "PERSON",
+        "last_name": "PERSON",
+        "date_of_birth": "DATE",
+        "email": "EMAIL",
+        "phone_number": "PHONE",
+        "address": "ADDRESS",
+        "street_address": "ADDRESS",
+        "postal_code": "ADDRESS",
+        "national_id_number": "GOV_ID",
+        "passport_number": "GOV_ID",
+        "drivers_license_number": "GOV_ID",
+        "tax_id": "GOV_ID",
+        "iban": "FINANCIAL",
+        "bank_account": "FINANCIAL",
+        "payment_card": "FINANCIAL",
+        "username": "USERNAME",
+        "ip_address": "IP",
+        "password": "SECRET",
+        "api_key": "SECRET",
+        "access_token": "SECRET"
+      },
+      "schema_descriptions": {},
+      "schema_sha256": "960bc2dea5e81fac1878ab929ecc9543dec5ed667492ef5af13601fbf35bfe36",
+      "adapter_enabled": false
+    },
+    "sensitive": {
+      "schema_name": "sensitive-only-v1",
+      "schema": [
+        "medical_condition",
+        "medical_treatment",
+        "personal_financial_situation",
+        "indirect_personal_identifier"
+      ],
+      "label_map": {
+        "medical_condition": "OTHER",
+        "medical_treatment": "OTHER",
+        "personal_financial_situation": "OTHER",
+        "indirect_personal_identifier": "OTHER"
+      },
+      "schema_descriptions": {
+        "medical_condition": "A person's diagnosis, illness or mental health condition, with the words asserting that the person has it; exclude general educational mentions.",
+        "medical_treatment": "A person's statement about receiving medical or mental health treatment, including the treatment and what it is for.",
+        "personal_financial_situation": "A person's debt, arrears, bankruptcy or other private financial difficulty, including the amount if present.",
+        "indirect_personal_identifier": "A distinctive combination of a person's role, workplace, location or event that could identify that person, including relevant qualifiers."
+      },
+      "schema_sha256": "8ac91bd674b29fc8117e4a41073bb22aed9b9928e05f0886bbf52d2f4d4d70dc",
+      "adapter_enabled": true
+    }
+  },
+  "checkpoint_limits": {
+    "max_width": 8
+  },
+  "chunks": {
+    "size_characters": 1200,
+    "overlap_characters": 120
+  },
+  "offline_flags": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1"
+  },
+  "model_file_bytes": 1249093728,
+  "model_file_bytes_scope": "Logical snapshot file bytes, following file symlinks; not allocated disk space",
+  "model_fingerprints_sha256": {
+    "config.json": "7449d789b1be1423ce23549c02cc9bd87410d0fdf525a5468dcff4f0341f2986",
+    "model.safetensors": "7d982cda9e478d98933854a976f777e75732bce6d9fa54c3ee243562b804b627",
+    "tokenizer.json": "a1c7ccb287623cccb7c03150953b6d2a09dd95122933393c9151c3a60095c97e"
+  },
+  "totals": {
+    "cases": 4,
+    "successful_cases": 4,
+    "errors": 0,
+    "expected": 4,
+    "masked": 4,
+    "exact": 2,
+    "full_masking_recall": 1.0,
+    "exact_boundary_recall": 0.5,
+    "keep_total": 4,
+    "overmasked": 1,
+    "labels": {
+      "OTHER": {
+        "total": 1,
+        "masked": 1,
+        "exact": 0
+      },
+      "PERSON": {
+        "total": 3,
+        "masked": 3,
+        "exact": 2
+      }
+    }
+  },
+  "cases": [
+    {
+      "composition_trace": {
+        "input_sha256": "30a1f9c0c0ded190ca1c1ec1208dc1e32b9faa7d928f2ff4e5434943f948b3cf",
+        "stage_seconds": {
+          "base": 0.1978366610055673,
+          "baseline_freeze": 0.0005200099985813722,
+          "sensitive": 0.2625073870003689
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 0,
+            "end": 14,
+            "label": "PERSON",
+            "score": 0.8361403942108154,
+            "sources": [
+              "ner"
+            ],
+            "reason": "full_name",
+            "text": "Злата Сказкина"
+          },
+          {
+            "start": 42,
+            "end": 56,
+            "label": "PERSON",
+            "score": 0.9145078063011169,
+            "sources": [
+              "ner"
+            ],
+            "reason": "first_name",
+            "text": "Злата Сказкина"
+          }
+        ]
+      },
+      "id": "ru/name-repeated",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Злата Сказкина",
+          "start": 0,
+          "end": 14,
+          "nonspace_covered": 13,
+          "nonspace_total": 13,
+          "fully_masked": true,
+          "exact_boundary": true
+        },
+        {
+          "label": "PERSON",
+          "text": "Злата Сказкина",
+          "start": 42,
+          "end": 56,
+          "nonspace_covered": 13,
+          "nonspace_total": 13,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 14,
+          "label": "PERSON",
+          "score": 0.8361403942108154,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Злата Сказкина"
+        },
+        {
+          "start": 42,
+          "end": 56,
+          "label": "PERSON",
+          "score": 0.9145078063011169,
+          "sources": [
+            "ner"
+          ],
+          "reason": "first_name",
+          "text": "Злата Сказкина"
+        }
+      ],
+      "detection_seconds": 0.46128882299672114,
+      "cached_lookup_seconds": 1.2398006219882518e-05,
+      "lang": "ru",
+      "group": "names"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "83cd7f791982dac189ae868fc145e587c07e1a307a1124dd350d088c671bb0f8",
+        "stage_seconds": {
+          "base": 0.18600936199800344,
+          "baseline_freeze": 0.00031997100450098515,
+          "sensitive": 0.3418233010015683
+        },
+        "baseline_protected_findings": []
+      },
+      "id": "ru/medical",
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "диагностирована астма",
+          "start": 7,
+          "end": 28,
+          "nonspace_covered": 20,
+          "nonspace_total": 20,
+          "fully_masked": true,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 28,
+          "label": "OTHER",
+          "score": 0.6767414808273315,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "medical_condition",
+          "text": "У меня диагностирована астма"
+        }
+      ],
+      "detection_seconds": 0.5286138500014204,
+      "cached_lookup_seconds": 1.1018004443030804e-05,
+      "lang": "ru",
+      "group": "medical"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "f92c3a9cb0bfdd98c1dd643e122ad2a8f761447d0946452a12e9057cf6c4d861",
+        "stage_seconds": {
+          "base": 0.23323920099937823,
+          "baseline_freeze": 0.0005129069977556355,
+          "sensitive": 0.2998357719989144
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 0,
+            "end": 15,
+            "label": "PERSON",
+            "score": 0.9022196531295776,
+            "sources": [
+              "ner"
+            ],
+            "reason": "first_name",
+            "text": "Tessa Moonfable"
+          },
+          {
+            "start": 41,
+            "end": 56,
+            "label": "PERSON",
+            "score": 0.9169949293136597,
+            "sources": [
+              "ner"
+            ],
+            "reason": "first_name",
+            "text": "Tessa Moonfable"
+          }
+        ]
+      },
+      "id": "en/name-repeated",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Tessa Moonfable",
+          "start": 0,
+          "end": 15,
+          "nonspace_covered": 14,
+          "nonspace_total": 14,
+          "fully_masked": true,
+          "exact_boundary": true
+        },
+        {
+          "label": "PERSON",
+          "text": "Tessa Moonfable",
+          "start": 41,
+          "end": 56,
+          "nonspace_covered": 14,
+          "nonspace_total": 14,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 15,
+          "label": "PERSON",
+          "score": 0.9022196531295776,
+          "sources": [
+            "ner"
+          ],
+          "reason": "first_name",
+          "text": "Tessa Moonfable"
+        },
+        {
+          "start": 41,
+          "end": 56,
+          "label": "PERSON",
+          "score": 0.9169949293136597,
+          "sources": [
+            "ner"
+          ],
+          "reason": "first_name",
+          "text": "Tessa Moonfable"
+        }
+      ],
+      "detection_seconds": 0.5339604059990961,
+      "cached_lookup_seconds": 1.150900061475113e-05,
+      "lang": "en",
+      "group": "names"
+    },
+    {
+      "composition_trace": {
+        "input_sha256": "9e1f4fa5a08e48dd0230da04d44dae95c7937f44e7488474b5a5746440599a90",
+        "stage_seconds": {
+          "base": 0.21771640700171702,
+          "baseline_freeze": 0.0006838679983047768,
+          "sensitive": 0.27664602299773833
+        },
+        "baseline_protected_findings": [
+          {
+            "start": 0,
+            "end": 4,
+            "label": "PERSON",
+            "score": 0.7899463772773743,
+            "sources": [
+              "ner"
+            ],
+            "reason": "first_name",
+            "text": "Róża"
+          },
+          {
+            "start": 5,
+            "end": 12,
+            "label": "PERSON",
+            "score": 0.7624036073684692,
+            "sources": [
+              "ner"
+            ],
+            "reason": "last_name",
+            "text": "Niebyła"
+          },
+          {
+            "start": 41,
+            "end": 45,
+            "label": "PERSON",
+            "score": 0.8191709518432617,
+            "sources": [
+              "ner"
+            ],
+            "reason": "first_name",
+            "text": "Róża"
+          },
+          {
+            "start": 46,
+            "end": 53,
+            "label": "PERSON",
+            "score": 0.7521491646766663,
+            "sources": [
+              "ner"
+            ],
+            "reason": "first_name",
+            "text": "Niebyła"
+          }
+        ]
+      },
+      "id": "pl/name-repeated",
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      },
+      "leaks": [],
+      "overmasked": [
+        "otrzyma podręcznik"
+      ],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Róża Niebyła",
+          "start": 0,
+          "end": 12,
+          "nonspace_covered": 11,
+          "nonspace_total": 11,
+          "fully_masked": true,
+          "exact_boundary": true
+        },
+        {
+          "label": "PERSON",
+          "text": "Róża Niebyła",
+          "start": 41,
+          "end": 53,
+          "nonspace_covered": 11,
+          "nonspace_total": 11,
+          "fully_masked": true,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 12,
+          "label": "PERSON",
+          "score": 0.7899463772773743,
+          "sources": [
+            "ner"
+          ],
+          "reason": "first_name",
+          "text": "Róża Niebyła"
+        },
+        {
+          "start": 35,
+          "end": 72,
+          "label": "PERSON",
+          "score": 0.8191709518432617,
+          "sources": [
+            "ner"
+          ],
+          "reason": "first_name",
+          "text": "Jutro Róża Niebyła otrzyma podręcznik"
+        }
+      ],
+      "detection_seconds": 0.4956786260008812,
+      "cached_lookup_seconds": 1.258600241271779e-05,
+      "lang": "pl",
+      "group": "names"
+    }
+  ],
+  "peak_rss": {
+    "available": true,
+    "value": 3102920704,
+    "unit": "bytes",
+    "scope": "process lifetime high-water mark"
+  },
+  "languages": {
+    "en": {
+      "cases": 1,
+      "successful_cases": 1,
+      "errors": 0,
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 1,
+      "overmasked": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      }
+    },
+    "pl": {
+      "cases": 1,
+      "successful_cases": 1,
+      "errors": 0,
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 1,
+      "overmasked": 1,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      }
+    },
+    "ru": {
+      "cases": 2,
+      "successful_cases": 2,
+      "errors": 0,
+      "expected": 2,
+      "masked": 2,
+      "exact": 1,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 0.5,
+      "keep_total": 2,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        },
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      }
+    }
+  },
+  "groups": {
+    "medical": {
+      "cases": 1,
+      "successful_cases": 1,
+      "errors": 0,
+      "expected": 1,
+      "masked": 1,
+      "exact": 0,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 1,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 1,
+          "exact": 0
+        }
+      }
+    },
+    "names": {
+      "cases": 3,
+      "successful_cases": 3,
+      "errors": 0,
+      "expected": 3,
+      "masked": 3,
+      "exact": 2,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 0.6666666666666666,
+      "keep_total": 3,
+      "overmasked": 1,
+      "labels": {
+        "PERSON": {
+          "total": 3,
+          "masked": 3,
+          "exact": 2
+        }
+      }
+    }
+  },
+  "timings": {
+    "uncached_detection": {
+      "samples": 4,
+      "total_seconds": 2.019541704998119,
+      "median_seconds": 0.5121462380011508,
+      "p95_seconds": 0.5339604059990961
+    },
+    "first_case": {
+      "samples": 1,
+      "total_seconds": 0.46128882299672114,
+      "median_seconds": 0.46128882299672114,
+      "p95_seconds": 0.46128882299672114
+    },
+    "warm_subsequent_cases": {
+      "samples": 3,
+      "total_seconds": 1.5582528820013977,
+      "median_seconds": 0.5286138500014204,
+      "p95_seconds": 0.5339604059990961
+    },
+    "cached_lookup": {
+      "samples": 4,
+      "total_seconds": 4.751101369038224e-05,
+      "median_seconds": 1.1953503417316824e-05,
+      "p95_seconds": 1.258600241271779e-05
+    },
+    "stages": {
+      "base": {
+        "samples": 4,
+        "total_seconds": 0.834801631004666,
+        "median_seconds": 0.20777653400364215,
+        "p95_seconds": 0.23323920099937823
+      },
+      "baseline_freeze": {
+        "samples": 4,
+        "total_seconds": 0.0020367559991427697,
+        "median_seconds": 0.0005164584981685039,
+        "p95_seconds": 0.0006838679983047768
+      },
+      "sensitive": {
+        "samples": 4,
+        "total_seconds": 1.18081248299859,
+        "median_seconds": 0.2882408974983264,
+        "p95_seconds": 0.3418233010015683
+      }
+    }
+  }
+}

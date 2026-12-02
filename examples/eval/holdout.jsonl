@@ -1,0 +1,32 @@
+{"id": "fields/quoted-secret", "group": "fields", "text": "client_secret=\"Spacey %_secret 47!\"; enabled=true", "pii": [{"label": "SECRET", "text": "Spacey %_secret 47!"}], "keep": ["enabled=true"]}
+{"id": "fields/short-secret", "group": "fields", "text": "pwd=7!; retries=3", "pii": [{"label": "SECRET", "text": "7!"}], "keep": ["retries=3"]}
+{"id": "fields/cookie", "group": "fields", "text": "Cookie: sessionid=FictionalSession009; theme=light", "pii": [{"label": "SECRET", "text": "FictionalSession009"}], "keep": ["theme=light"]}
+{"id": "fields/code", "group": "fields", "text": "password = config.password; debug = false", "pii": [], "keep": ["password = config.password", "debug = false"]}
+{"id": "fields/prose", "group": "fields", "text": "Passport: TX7654321 is required for the application.", "pii": [{"label": "GOV_ID", "text": "TX7654321"}], "keep": ["is required for the application"]}
+{"id": "fields/sensitive", "group": "fields", "text": "diagnosis: \"Synthetic syndrome\"; follow_up=scheduled", "pii": [{"label": "OTHER", "text": "Synthetic syndrome"}], "keep": ["follow_up=scheduled"]}
+{"id": "fields/null-string", "group": "fields", "text": "password=\"null\"; retries=3", "pii": [{"label": "SECRET", "text": "null"}], "keep": ["retries=3"]}
+{"id": "fields/otp", "group": "fields", "text": "OTP: 456789 expires in five minutes", "pii": [{"label": "SECRET", "text": "456789"}], "keep": ["expires in five minutes"]}
+{"id": "unicode/combined", "group": "unicode", "text": "Contact: café.audit@example.net; service=testing", "pii": [{"label": "EMAIL", "text": "café.audit@example.net"}], "keep": ["service=testing"]}
+{"id": "unicode/escaped", "group": "unicode", "text": "Contact: probe\\u0040example.net; service=testing", "pii": [{"label": "EMAIL", "text": "probe\\u0040example.net"}], "keep": ["service=testing"]}
+{"id": "unicode/zero-width", "group": "unicode", "text": "Contact: au​dit@example.org; service=testing", "pii": [{"label": "EMAIL", "text": "au​dit@example.org"}], "keep": ["service=testing"]}
+{"id": "network/mapped", "group": "network", "text": "Peer [::ffff:192.0.2.55], port 443", "pii": [{"label": "IP", "text": "::ffff:192.0.2.55"}], "keep": ["port 443"]}
+{"id": "network/ipv6", "group": "network", "text": "Peer [2001:db8:42::7], port 443", "pii": [{"label": "IP", "text": "2001:db8:42::7"}], "keep": ["port 443"]}
+{"id": "network/public-version", "group": "network", "text": "Package version 20.30.40.50; build 1234.", "pii": [], "keep": ["Package version 20.30.40.50", "build 1234"]}
+{"id": "health/ru", "group": "health", "text": "У меня недавно обнаружили вымышленный синдром Квадратова. Работаю удалённо.", "pii": [{"label": "OTHER", "text": "вымышленный синдром Квадратова"}], "keep": ["Работаю удалённо"]}
+{"id": "health/en", "group": "health", "text": "I have type 2 diabetes and take metformin every morning. Please shorten this note.", "pii": [{"label": "OTHER", "text": "type 2 diabetes"}, {"label": "OTHER", "text": "take metformin every morning"}], "keep": ["Please shorten this note"]}
+{"id": "health/pl", "group": "health", "text": "Choruję na astmę i codziennie przyjmuję leki. Proszę streścić ten tekst.", "pii": [{"label": "OTHER", "text": "astmę"}, {"label": "OTHER", "text": "codziennie przyjmuję leki"}], "keep": ["Proszę streścić ten tekst"]}
+{"id": "health/public", "group": "health", "text": "Asthma and diabetes are discussed in this public textbook.", "pii": [], "keep": ["Asthma and diabetes", "public textbook"]}
+{"id": "belief/private", "group": "belief", "text": "Я исповедую индуизм, но коллегам об этом не рассказываю.", "pii": [{"label": "OTHER", "text": "исповедую индуизм"}], "keep": []}
+{"id": "belief/public", "group": "belief", "text": "This public article compares Hinduism, Buddhism and Christianity.", "pii": [], "keep": ["Hinduism, Buddhism and Christianity"]}
+{"id": "financial/private", "group": "financial", "text": "I earn 43210 euros a year; please keep that confidential.", "pii": [{"label": "FINANCIAL", "text": "43210 euros a year"}], "keep": []}
+{"id": "financial/public", "group": "financial", "text": "The product costs 43210 euros; this is its public list price.", "pii": [], "keep": ["43210 euros", "public list price"]}
+{"id": "business/private", "group": "business", "text": "Under NDA, we agreed to buy Fictional Sample Labs for 7654321 euros.", "pii": [{"label": "OTHER", "text": "7654321 euros"}], "keep": []}
+{"id": "business/public", "group": "business", "text": "The public press release announced a 7654321 euro transaction.", "pii": [], "keep": ["7654321 euro transaction"]}
+{"id": "indirect/ru", "group": "indirect", "text": "Заявление подала единственная акушерка в деревне Пробная Долина.", "pii": [{"label": "OTHER", "text": "единственная акушерка в деревне Пробная Долина"}], "keep": []}
+{"id": "indirect/en", "group": "indirect", "text": "The sole locksmith at Imaginary Harbour School filed a complaint.", "pii": [{"label": "OTHER", "text": "The sole locksmith at Imaginary Harbour School"}], "keep": ["filed a complaint"]}
+{"id": "indirect/group", "group": "indirect", "text": "Several locksmiths in the city filed complaints.", "pii": [], "keep": ["Several locksmiths in the city", "filed complaints"]}
+{"id": "indirect/role", "group": "indirect", "text": "The head nurse at Fictional Pine Hospital sent this confidential note.", "pii": [{"label": "OTHER", "text": "The head nurse at Fictional Pine Hospital"}], "keep": []}
+{"id": "identity/en", "group": "identity", "text": "Patient Rowan Exampleford, born 19 April 1988, lives at 63 Imaginary Avenue.", "pii": [{"label": "PERSON", "text": "Rowan Exampleford"}, {"label": "DATE", "text": "19 April 1988"}, {"label": "ADDRESS", "text": "63 Imaginary Avenue"}], "keep": []}
+{"id": "identity/ru", "group": "identity", "text": "Передайте справку Алёне Примеровой, она ждёт звонка.", "pii": [{"label": "PERSON", "text": "Алёне Примеровой"}], "keep": ["она ждёт звонка"]}
+{"id": "negative/groups", "group": "negative", "text": "Our marketing team met several engineers on Tuesday.", "pii": [], "keep": ["Our marketing team", "several engineers", "Tuesday"]}
+{"id": "negative/technical", "group": "negative", "text": "Basic arithmetic, bearer shares and public-key cryptography are topics in the index.", "pii": [], "keep": ["Basic arithmetic", "bearer shares", "public-key cryptography"]}

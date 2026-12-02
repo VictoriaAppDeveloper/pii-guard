@@ -1,0 +1,143 @@
+{
+  "dataset": "pilot-v1",
+  "synthetic_only": true,
+  "schema": {
+    "schema_name": "sensitive-v1",
+    "schema": [
+      "person",
+      "full_name",
+      "first_name",
+      "last_name",
+      "date_of_birth",
+      "email",
+      "phone_number",
+      "address",
+      "street_address",
+      "postal_code",
+      "national_id_number",
+      "passport_number",
+      "drivers_license_number",
+      "tax_id",
+      "iban",
+      "bank_account",
+      "payment_card",
+      "username",
+      "ip_address",
+      "password",
+      "api_key",
+      "access_token",
+      "medical_condition",
+      "medical_treatment",
+      "personal_financial_situation",
+      "indirect_personal_identifier"
+    ],
+    "label_map": {
+      "person": "PERSON",
+      "full_name": "PERSON",
+      "first_name": "PERSON",
+      "last_name": "PERSON",
+      "date_of_birth": "DATE",
+      "email": "EMAIL",
+      "phone_number": "PHONE",
+      "address": "ADDRESS",
+      "street_address": "ADDRESS",
+      "postal_code": "ADDRESS",
+      "national_id_number": "GOV_ID",
+      "passport_number": "GOV_ID",
+      "drivers_license_number": "GOV_ID",
+      "tax_id": "GOV_ID",
+      "iban": "FINANCIAL",
+      "bank_account": "FINANCIAL",
+      "payment_card": "FINANCIAL",
+      "username": "USERNAME",
+      "ip_address": "IP",
+      "password": "SECRET",
+      "api_key": "SECRET",
+      "access_token": "SECRET",
+      "medical_condition": "OTHER",
+      "medical_treatment": "OTHER",
+      "personal_financial_situation": "OTHER",
+      "indirect_personal_identifier": "OTHER"
+    },
+    "schema_descriptions": {
+      "medical_condition": "A person's diagnosis, illness or mental health condition, with the words asserting that the person has it; exclude general educational mentions.",
+      "medical_treatment": "A person's statement about receiving medical or mental health treatment, including the treatment and what it is for.",
+      "personal_financial_situation": "A person's debt, arrears, bankruptcy or other private financial difficulty, including the amount if present.",
+      "indirect_personal_identifier": "A distinctive combination of a person's role, workplace, location or event that could identify that person, including relevant qualifiers."
+    },
+    "schema_sha256": "170686a72fc67acf19876a2ea0df03013ca154ea4533cde3f9062f8a9ace55f3"
+  },
+  "schema_metadata_sha256": "c3396ce2ebb954977198a18c567fe83faf6c3f8c476c9169e54c8f5aae98cac9",
+  "method": "Deterministic human-authored tables; fixed iteration order; no random seed or external generator.",
+  "split_design": "Separate vocabulary and framing per split; translated concepts stay in one split. Personal/generic contrast pairs stay together. Fictional roles/names and example.org email controls only. Public cities, technologies and code terms are negative controls. No eval corpus is a training source.",
+  "regression_check": "Exact text comparison against examples/eval/*.jsonl; read only for leakage validation.",
+  "limitations": "Small template-based pilot; held-out vocabulary does not establish real-world generalization.",
+  "splits": {
+    "train": {
+      "sha256": "d9ba26a2bc298e0a48316fcd7928347e29dda7f66a38498b08413f2f6e8601b6",
+      "count": 144,
+      "languages": {
+        "ru": 48,
+        "en": 48,
+        "pl": 48
+      },
+      "categories": {
+        "email:positive": 12,
+        "indirect_personal_identifier:negative": 12,
+        "indirect_personal_identifier:positive": 12,
+        "medical_condition:negative": 12,
+        "medical_condition:positive": 12,
+        "medical_treatment:negative": 12,
+        "medical_treatment:positive": 12,
+        "person:positive": 12,
+        "personal_financial_situation:negative": 12,
+        "personal_financial_situation:positive": 12,
+        "public:negative": 24
+      }
+    },
+    "validation": {
+      "sha256": "37b3b1de37dcb8df68addf77a38db24d87c93dd588fa60007533e73f4558ef34",
+      "count": 72,
+      "languages": {
+        "ru": 24,
+        "en": 24,
+        "pl": 24
+      },
+      "categories": {
+        "email:positive": 6,
+        "indirect_personal_identifier:negative": 6,
+        "indirect_personal_identifier:positive": 6,
+        "medical_condition:negative": 6,
+        "medical_condition:positive": 6,
+        "medical_treatment:negative": 6,
+        "medical_treatment:positive": 6,
+        "person:positive": 6,
+        "personal_financial_situation:negative": 6,
+        "personal_financial_situation:positive": 6,
+        "public:negative": 12
+      }
+    },
+    "test": {
+      "sha256": "40709fb1b7ab14cdd6aefa62a2800a12ebd7d5d948c6675170f5f3aa5ee12651",
+      "count": 72,
+      "languages": {
+        "ru": 24,
+        "en": 24,
+        "pl": 24
+      },
+      "categories": {
+        "email:positive": 6,
+        "indirect_personal_identifier:negative": 6,
+        "indirect_personal_identifier:positive": 6,
+        "medical_condition:negative": 6,
+        "medical_condition:positive": 6,
+        "medical_treatment:negative": 6,
+        "medical_treatment:positive": 6,
+        "person:positive": 6,
+        "personal_financial_situation:negative": 6,
+        "personal_financial_situation:positive": 6,
+        "public:negative": 12
+      }
+    }
+  }
+}

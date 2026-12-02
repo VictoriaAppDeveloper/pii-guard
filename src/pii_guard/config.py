@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import re
 from dataclasses import dataclass
+from ipaddress import ip_address
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -16,7 +17,6 @@ DEFAULT_OLLAMA_MODEL = "gemma4:e2b"  # measured with `pii-guard eval`, see READM
 DEFAULT_NER_MODEL = "fastino/gliner2-privacy-filter-PII-multi"
 DEFAULT_LLM_TIMEOUT_S = 120.0
 DEFAULT_LLM_PARALLEL = 2
-LOOPBACK_HOSTS = {"localhost", "::1"}
 CLOUD_SUFFIXES = (":cloud", "-cloud")
 KEEP_ALIVE_RE = re.compile(r"^(-1|\d+(ms|s|m|h)?)$")
 DEFAULT_CACHE_SIZE = 2048
@@ -24,6 +24,7 @@ DEFAULT_CACHE_TTL_S = 3600.0
 DEFAULT_PROXY_CONCURRENCY = 2
 DEFAULT_ANTHROPIC_UPSTREAM = "https://api.anthropic.com"
 DEFAULT_OPENAI_UPSTREAM = "https://api.openai.com"
+DEFAULT_CHATGPT_UPSTREAM = "https://chatgpt.com/backend-api/codex"
 DEFAULT_UPSTREAM_TIMEOUT_S = 600.0
 
 
@@ -86,6 +87,7 @@ class Settings:
     ollama_keep_alive: str = ""
     llm_redact: bool = False
     llm_structured: bool = True
+    llm_sensitive: bool = True
     allow_remote_llm: bool = False
     allowlist_path: Path | None = None
     denylist_path: Path | None = None
@@ -93,9 +95,11 @@ class Settings:
     cache_ttl_s: float = DEFAULT_CACHE_TTL_S
     proxy_block_on_review: bool = False
     proxy_allow_binary: bool = False
+    proxy_hint: bool = False
     proxy_concurrency: int = DEFAULT_PROXY_CONCURRENCY
     anthropic_upstream: str = DEFAULT_ANTHROPIC_UPSTREAM
     openai_upstream: str = DEFAULT_OPENAI_UPSTREAM
+    chatgpt_upstream: str = DEFAULT_CHATGPT_UPSTREAM
     upstream_timeout_s: float = DEFAULT_UPSTREAM_TIMEOUT_S
 
     @property
@@ -106,7 +110,10 @@ class Settings:
         to be checked too, not only the URL.
         """
         host = urlsplit(self.ollama_url).hostname or ""
-        local = host in LOOPBACK_HOSTS or host.startswith("127.")
+        try:
+            local = ip_address(host).is_loopback
+        except ValueError:
+            local = host.lower() == "localhost"
         name = self.ollama_model.lower()
         return not local or name.endswith(CLOUD_SUFFIXES) or name.startswith("cloud/")
 
@@ -131,6 +138,7 @@ class Settings:
             ollama_keep_alive=_keep_alive(),
             llm_redact=_bool("LLM_REDACT", False),
             llm_structured=_bool("LLM_STRUCTURED", True),
+            llm_sensitive=_bool("LLM_SENSITIVE", True),
             allow_remote_llm=_bool("ALLOW_REMOTE_LLM", False),
             allowlist_path=_path("ALLOWLIST"),
             denylist_path=_path("DENYLIST"),
@@ -138,8 +146,10 @@ class Settings:
             cache_ttl_s=_float("CACHE_TTL_S", DEFAULT_CACHE_TTL_S, 1.0, 86_400.0),
             proxy_block_on_review=_bool("PROXY_BLOCK_ON_REVIEW", False),
             proxy_allow_binary=_bool("PROXY_ALLOW_BINARY", False),
+            proxy_hint=_bool("PROXY_HINT", False),
             proxy_concurrency=int(_float("PROXY_CONCURRENCY", DEFAULT_PROXY_CONCURRENCY, 1, 64)),
             anthropic_upstream=_env("ANTHROPIC_UPSTREAM", DEFAULT_ANTHROPIC_UPSTREAM).rstrip("/"),
             openai_upstream=_env("OPENAI_UPSTREAM", DEFAULT_OPENAI_UPSTREAM).rstrip("/"),
+            chatgpt_upstream=_env("CHATGPT_UPSTREAM", DEFAULT_CHATGPT_UPSTREAM).rstrip("/"),
             upstream_timeout_s=_float("UPSTREAM_TIMEOUT_S", DEFAULT_UPSTREAM_TIMEOUT_S, 1.0, 3600.0),
         )

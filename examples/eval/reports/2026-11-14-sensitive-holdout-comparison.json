@@ -1,0 +1,87 @@
+{
+  "pass_off": {
+    "cases": 32,
+    "expected": 27,
+    "masked": 16,
+    "leaks": 11,
+    "keep_total": 35,
+    "overmasked": 0,
+    "errors": 0,
+    "roundtrip_failures": 0
+  },
+  "pass_on": {
+    "cases": 32,
+    "expected": 27,
+    "masked": 20,
+    "leaks": 7,
+    "keep_total": 35,
+    "overmasked": 0,
+    "errors": 0,
+    "roundtrip_failures": 0
+  },
+  "changes": [
+    {
+      "id": "health/en",
+      "group": "health",
+      "recovered": [
+        [
+          "OTHER",
+          "take metformin every morning"
+        ],
+        [
+          "OTHER",
+          "type 2 diabetes"
+        ]
+      ],
+      "regressed": [],
+      "extra_masks": [],
+      "restored": []
+    },
+    {
+      "id": "health/pl",
+      "group": "health",
+      "recovered": [
+        [
+          "OTHER",
+          "astmę"
+        ]
+      ],
+      "regressed": [],
+      "extra_masks": [],
+      "restored": []
+    },
+    {
+      "id": "financial/private",
+      "group": "financial",
+      "recovered": [
+        [
+          "FINANCIAL",
+          "43210 euros a year"
+        ]
+      ],
+      "regressed": [],
+      "extra_masks": [],
+      "restored": []
+    }
+  ],
+  "delta": {
+    "recovered": 4,
+    "regressed": 0,
+    "extra_masks": 0,
+    "restored": 0
+  },
+  "detection_seconds": {
+    "pass_off": 4.849,
+    "pass_on": 9.9699
+  },
+  "inputs": {
+    "pass_off": {
+      "path": "examples/eval/reports/2026-11-14-llm-holdout-no-sensitive.json",
+      "sha256": "a0efeacb24322864680365532b56ce5a234fe969b4d3dc807920ea32397e6ccc"
+    },
+    "pass_on": {
+      "path": "examples/eval/reports/2026-11-14-llm-holdout.json",
+      "sha256": "eb261a9f2b13348db61681c0f6367a24c0c3ba896567fdb09347014eea8a4e37"
+    }
+  }
+}

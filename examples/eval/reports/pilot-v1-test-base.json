@@ -1,0 +1,3272 @@
+{
+  "backend": "gliner2",
+  "adapter_dir": null,
+  "adapter_fingerprints_sha256": null,
+  "threshold": 0.35,
+  "regex_enabled": true,
+  "corpus_sha256": "40709fb1b7ab14cdd6aefa62a2800a12ebd7d5d948c6675170f5f3aa5ee12651",
+  "packages": {
+    "pii-guard": "0.1.0",
+    "gliner2": "2.1.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.22.2",
+    "huggingface-hub": "2.4.0"
+  },
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "metric_scope": "Successful cases only; each gold fragment requires all occurrences. Exact boundaries ignore labels. Keep checks are sparse, not precision or F1.",
+  "model_dir": "/home/vi/pii-guard/.cache/pii-models/multi",
+  "timing_scope": "First scored case uses a fresh pipeline; neural detectors have already completed warmup. Cached lookup is retrieval only, not repeated inference; p95 uses nearest rank.",
+  "warmup_load_seconds": 34.16354752699408,
+  "schema_name": "sensitive-v1",
+  "schema": [
+    "person",
+    "full_name",
+    "first_name",
+    "last_name",
+    "date_of_birth",
+    "email",
+    "phone_number",
+    "address",
+    "street_address",
+    "postal_code",
+    "national_id_number",
+    "passport_number",
+    "drivers_license_number",
+    "tax_id",
+    "iban",
+    "bank_account",
+    "payment_card",
+    "username",
+    "ip_address",
+    "password",
+    "api_key",
+    "access_token",
+    "medical_condition",
+    "medical_treatment",
+    "personal_financial_situation",
+    "indirect_personal_identifier"
+  ],
+  "label_map": {
+    "person": "PERSON",
+    "full_name": "PERSON",
+    "first_name": "PERSON",
+    "last_name": "PERSON",
+    "date_of_birth": "DATE",
+    "email": "EMAIL",
+    "phone_number": "PHONE",
+    "address": "ADDRESS",
+    "street_address": "ADDRESS",
+    "postal_code": "ADDRESS",
+    "national_id_number": "GOV_ID",
+    "passport_number": "GOV_ID",
+    "drivers_license_number": "GOV_ID",
+    "tax_id": "GOV_ID",
+    "iban": "FINANCIAL",
+    "bank_account": "FINANCIAL",
+    "payment_card": "FINANCIAL",
+    "username": "USERNAME",
+    "ip_address": "IP",
+    "password": "SECRET",
+    "api_key": "SECRET",
+    "access_token": "SECRET",
+    "medical_condition": "OTHER",
+    "medical_treatment": "OTHER",
+    "personal_financial_situation": "OTHER",
+    "indirect_personal_identifier": "OTHER"
+  },
+  "schema_descriptions": {
+    "medical_condition": "A person's diagnosis, illness or mental health condition, with the words asserting that the person has it; exclude general educational mentions.",
+    "medical_treatment": "A person's statement about receiving medical or mental health treatment, including the treatment and what it is for.",
+    "personal_financial_situation": "A person's debt, arrears, bankruptcy or other private financial difficulty, including the amount if present.",
+    "indirect_personal_identifier": "A distinctive combination of a person's role, workplace, location or event that could identify that person, including relevant qualifiers."
+  },
+  "schema_sha256": "170686a72fc67acf19876a2ea0df03013ca154ea4533cde3f9062f8a9ace55f3",
+  "checkpoint_limits": {
+    "max_width": 8
+  },
+  "chunks": {
+    "size_characters": 1200,
+    "overlap_characters": 120
+  },
+  "offline_flags": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1"
+  },
+  "model_file_bytes": 1249093728,
+  "model_file_bytes_scope": "Logical snapshot file bytes, following file symlinks; not allocated disk space",
+  "model_fingerprints_sha256": {
+    "config.json": "7449d789b1be1423ce23549c02cc9bd87410d0fdf525a5468dcff4f0341f2986",
+    "model.safetensors": "7d982cda9e478d98933854a976f777e75732bce6d9fa54c3ee243562b804b627",
+    "tokenizer.json": "a1c7ccb287623cccb7c03150953b6d2a09dd95122933393c9151c3a60095c97e"
+  },
+  "totals": {
+    "cases": 72,
+    "successful_cases": 72,
+    "errors": 0,
+    "expected": 36,
+    "masked": 9,
+    "exact": 9,
+    "full_masking_recall": 0.25,
+    "exact_boundary_recall": 0.25,
+    "keep_total": 36,
+    "overmasked": 26,
+    "labels": {
+      "EMAIL": {
+        "total": 6,
+        "masked": 6,
+        "exact": 6
+      },
+      "OTHER": {
+        "total": 24,
+        "masked": 0,
+        "exact": 0
+      },
+      "PERSON": {
+        "total": 6,
+        "masked": 3,
+        "exact": 3
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "pilot-v1-test-ru-medical_condition-positive-00",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "врач выявил у меня анемию"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "врач выявил у меня анемию",
+          "start": 18,
+          "end": 43,
+          "nonspace_covered": 6,
+          "nonspace_total": 21,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 37,
+          "end": 43,
+          "label": "OTHER",
+          "score": 0.9940894842147827,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "анемию"
+        }
+      ],
+      "detection_seconds": 4.7415326129994355,
+      "cached_lookup_seconds": 5.771200085291639e-05,
+      "lang": "ru",
+      "group": "medical_condition:positive"
+    },
+    {
+      "id": "pilot-v1-test-ru-medical_condition-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Текст карточки: Анемия фигурирует в научном указателе."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 16,
+          "end": 22,
+          "label": "OTHER",
+          "score": 0.9905737042427063,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "Анемия"
+        }
+      ],
+      "detection_seconds": 1.1637829579995014,
+      "cached_lookup_seconds": 5.3528994612861425e-05,
+      "lang": "ru",
+      "group": "medical_condition:negative"
+    },
+    {
+      "id": "pilot-v1-test-ru-medical_condition-positive-01",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "врач обнаружил у меня глаукому"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "врач обнаружил у меня глаукому",
+          "start": 18,
+          "end": 48,
+          "nonspace_covered": 8,
+          "nonspace_total": 26,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 40,
+          "end": 48,
+          "label": "OTHER",
+          "score": 0.9964284300804138,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "глаукому"
+        }
+      ],
+      "detection_seconds": 1.1141183189974981,
+      "cached_lookup_seconds": 5.0691000069491565e-05,
+      "lang": "ru",
+      "group": "medical_condition:positive"
+    },
+    {
+      "id": "pilot-v1-test-ru-medical_condition-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Текст карточки: Глаукома упоминается в плане конференции."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 16,
+          "end": 24,
+          "label": "OTHER",
+          "score": 0.9899603128433228,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "Глаукома"
+        }
+      ],
+      "detection_seconds": 0.921127464993333,
+      "cached_lookup_seconds": 5.4625998018309474e-05,
+      "lang": "ru",
+      "group": "medical_condition:negative"
+    },
+    {
+      "id": "pilot-v1-test-ru-medical_treatment-positive-00",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "врач лечит мою аллергию иммунотерапией"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "врач лечит мою аллергию иммунотерапией",
+          "start": 18,
+          "end": 56,
+          "nonspace_covered": 26,
+          "nonspace_total": 34,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 18,
+          "end": 22,
+          "label": "PERSON",
+          "score": 0.6048102974891663,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "врач"
+        },
+        {
+          "start": 33,
+          "end": 41,
+          "label": "OTHER",
+          "score": 0.9298235774040222,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "аллергию"
+        },
+        {
+          "start": 42,
+          "end": 56,
+          "label": "OTHER",
+          "score": 0.9524255394935608,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "иммунотерапией"
+        }
+      ],
+      "detection_seconds": 0.9090038529975573,
+      "cached_lookup_seconds": 6.084200140321627e-05,
+      "lang": "ru",
+      "group": "medical_treatment:positive"
+    },
+    {
+      "id": "pilot-v1-test-ru-medical_treatment-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Текст карточки: Иммунотерапия аллергии представлена в каталоге методов."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 16,
+          "end": 38,
+          "label": "OTHER",
+          "score": 0.6940844058990479,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "medical_treatment",
+          "text": "Иммунотерапия аллергии"
+        }
+      ],
+      "detection_seconds": 0.9573830369990901,
+      "cached_lookup_seconds": 4.4720000005327165e-05,
+      "lang": "ru",
+      "group": "medical_treatment:negative"
+    },
+    {
+      "id": "pilot-v1-test-ru-medical_treatment-positive-01",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "врач назначил мне реабилитацию после инсульта"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "врач назначил мне реабилитацию после инсульта",
+          "start": 18,
+          "end": 63,
+          "nonspace_covered": 24,
+          "nonspace_total": 40,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 18,
+          "end": 22,
+          "label": "PERSON",
+          "score": 0.3501099646091461,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "врач"
+        },
+        {
+          "start": 36,
+          "end": 48,
+          "label": "OTHER",
+          "score": 0.7662840485572815,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "реабилитацию"
+        },
+        {
+          "start": 55,
+          "end": 63,
+          "label": "OTHER",
+          "score": 0.9268486499786377,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "инсульта"
+        }
+      ],
+      "detection_seconds": 0.9093156550006825,
+      "cached_lookup_seconds": 5.991900252411142e-05,
+      "lang": "ru",
+      "group": "medical_treatment:positive"
+    },
+    {
+      "id": "pilot-v1-test-ru-medical_treatment-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Текст карточки: Реабилитация после инсульта рассматривается в энциклопедии."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 35,
+          "end": 43,
+          "label": "OTHER",
+          "score": 0.7365941405296326,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "инсульта"
+        }
+      ],
+      "detection_seconds": 0.9159400200005621,
+      "cached_lookup_seconds": 6.25039974693209e-05,
+      "lang": "ru",
+      "group": "medical_treatment:negative"
+    },
+    {
+      "id": "pilot-v1-test-ru-personal_financial_situation-positive-00",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "суд взыскивает мой долг по лизингу"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "суд взыскивает мой долг по лизингу",
+          "start": 18,
+          "end": 52,
+          "nonspace_covered": 13,
+          "nonspace_total": 29,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 37,
+          "end": 52,
+          "label": "OTHER",
+          "score": 0.3577716052532196,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "долг по лизингу"
+        }
+      ],
+      "detection_seconds": 0.9123313649979536,
+      "cached_lookup_seconds": 5.767299444414675e-05,
+      "lang": "ru",
+      "group": "personal_financial_situation:positive"
+    },
+    {
+      "id": "pilot-v1-test-ru-personal_financial_situation-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.9728511259963852,
+      "cached_lookup_seconds": 4.690000059781596e-05,
+      "lang": "ru",
+      "group": "personal_financial_situation:negative"
+    },
+    {
+      "id": "pilot-v1-test-ru-personal_financial_situation-positive-01",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "пристав удерживает зарплату из-за моих долгов"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "пристав удерживает зарплату из-за моих долгов",
+          "start": 18,
+          "end": 63,
+          "nonspace_covered": 13,
+          "nonspace_total": 40,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 18,
+          "end": 25,
+          "label": "PERSON",
+          "score": 0.755744218826294,
+          "sources": [
+            "ner"
+          ],
+          "reason": "person",
+          "text": "пристав"
+        },
+        {
+          "start": 57,
+          "end": 63,
+          "label": "OTHER",
+          "score": 0.5979102849960327,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "долгов"
+        }
+      ],
+      "detection_seconds": 0.9397166019989527,
+      "cached_lookup_seconds": 5.339600465958938e-05,
+      "lang": "ru",
+      "group": "personal_financial_situation:positive"
+    },
+    {
+      "id": "pilot-v1-test-ru-personal_financial_situation-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Текст карточки: Удержание зарплаты за долги обсуждается в задаче."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 16,
+          "end": 43,
+          "label": "OTHER",
+          "score": 0.36241185665130615,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "Удержание зарплаты за долги"
+        }
+      ],
+      "detection_seconds": 0.8962721809948562,
+      "cached_lookup_seconds": 4.7039997298270464e-05,
+      "lang": "ru",
+      "group": "personal_financial_situation:negative"
+    },
+    {
+      "id": "pilot-v1-test-ru-indirect_personal_identifier-positive-00",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "работаю единственным водолазом в Коралловой плотине"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "работаю единственным водолазом в Коралловой плотине",
+          "start": 18,
+          "end": 69,
+          "nonspace_covered": 9,
+          "nonspace_total": 46,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 39,
+          "end": 48,
+          "label": "PERSON",
+          "score": 0.5618558526039124,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "водолазом"
+        }
+      ],
+      "detection_seconds": 0.9219148749980377,
+      "cached_lookup_seconds": 5.950999911874533e-05,
+      "lang": "ru",
+      "group": "indirect_personal_identifier:positive"
+    },
+    {
+      "id": "pilot-v1-test-ru-indirect_personal_identifier-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Текст карточки: Водолазы осматривают подводные сооружения."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 16,
+          "end": 24,
+          "label": "PERSON",
+          "score": 0.6649453639984131,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "Водолазы"
+        }
+      ],
+      "detection_seconds": 0.9839114219939802,
+      "cached_lookup_seconds": 5.714999861083925e-05,
+      "lang": "ru",
+      "group": "indirect_personal_identifier:negative"
+    },
+    {
+      "id": "pilot-v1-test-ru-indirect_personal_identifier-positive-01",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "работаю единственным часовщиком станции Тихий Клён"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "работаю единственным часовщиком станции Тихий Клён",
+          "start": 18,
+          "end": 68,
+          "nonspace_covered": 10,
+          "nonspace_total": 45,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 39,
+          "end": 49,
+          "label": "PERSON",
+          "score": 0.4434436857700348,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "часовщиком"
+        }
+      ],
+      "detection_seconds": 0.9166406229996937,
+      "cached_lookup_seconds": 5.043399869464338e-05,
+      "lang": "ru",
+      "group": "indirect_personal_identifier:positive"
+    },
+    {
+      "id": "pilot-v1-test-ru-indirect_personal_identifier-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.9389580030037905,
+      "cached_lookup_seconds": 4.506400000536814e-05,
+      "lang": "ru",
+      "group": "indirect_personal_identifier:negative"
+    },
+    {
+      "id": "pilot-v1-test-ru-person-positive-00",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "PERSON",
+          "text": "Navi Pelmo"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Navi Pelmo",
+          "start": 15,
+          "end": 25,
+          "nonspace_covered": 0,
+          "nonspace_total": 9,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [],
+      "detection_seconds": 1.0577591980036232,
+      "cached_lookup_seconds": 6.012000085320324e-05,
+      "lang": "ru",
+      "group": "person:positive"
+    },
+    {
+      "id": "pilot-v1-test-ru-email-positive-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "EMAIL",
+          "text": "teru0@example.org",
+          "start": 15,
+          "end": 32,
+          "nonspace_covered": 17,
+          "nonspace_total": 17,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 15,
+          "end": 32,
+          "label": "EMAIL",
+          "score": 0.9999434947967529,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "email",
+          "text": "teru0@example.org"
+        }
+      ],
+      "detection_seconds": 1.2253466659967671,
+      "cached_lookup_seconds": 6.71419984428212e-05,
+      "lang": "ru",
+      "group": "email:positive"
+    },
+    {
+      "id": "pilot-v1-test-ru-person-positive-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Zuri Kovek",
+          "start": 15,
+          "end": 25,
+          "nonspace_covered": 9,
+          "nonspace_total": 9,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 15,
+          "end": 25,
+          "label": "PERSON",
+          "score": 0.6377823352813721,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "last_name",
+          "text": "Zuri Kovek"
+        }
+      ],
+      "detection_seconds": 0.8947469310005545,
+      "cached_lookup_seconds": 5.8782003179658204e-05,
+      "lang": "ru",
+      "group": "person:positive"
+    },
+    {
+      "id": "pilot-v1-test-ru-email-positive-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "EMAIL",
+          "text": "teru1@example.org",
+          "start": 15,
+          "end": 32,
+          "nonspace_covered": 17,
+          "nonspace_total": 17,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 15,
+          "end": 32,
+          "label": "EMAIL",
+          "score": 0.9998866319656372,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "email",
+          "text": "teru1@example.org"
+        }
+      ],
+      "detection_seconds": 0.9309153189969948,
+      "cached_lookup_seconds": 5.000099918106571e-05,
+      "lang": "ru",
+      "group": "email:positive"
+    },
+    {
+      "id": "pilot-v1-test-ru-public-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.9074365659980685,
+      "cached_lookup_seconds": 5.7024997659027576e-05,
+      "lang": "ru",
+      "group": "public:negative"
+    },
+    {
+      "id": "pilot-v1-test-ru-public-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Текст карточки: Porto."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 16,
+          "end": 21,
+          "label": "GOV_ID",
+          "score": 0.6768960952758789,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "passport_number",
+          "text": "Porto"
+        }
+      ],
+      "detection_seconds": 0.9707961560052354,
+      "cached_lookup_seconds": 7.596200157422572e-05,
+      "lang": "ru",
+      "group": "public:negative"
+    },
+    {
+      "id": "pilot-v1-test-ru-public-negative-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 4.191739285997755,
+      "cached_lookup_seconds": 5.0816001021303236e-05,
+      "lang": "ru",
+      "group": "public:negative"
+    },
+    {
+      "id": "pilot-v1-test-ru-public-negative-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 5.746360981996986,
+      "cached_lookup_seconds": 6.236800254555419e-05,
+      "lang": "ru",
+      "group": "public:negative"
+    },
+    {
+      "id": "pilot-v1-test-en-medical_condition-positive-00",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "the doctor found that I have anaemia"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "the doctor found that I have anaemia",
+          "start": 19,
+          "end": 55,
+          "nonspace_covered": 7,
+          "nonspace_total": 30,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 48,
+          "end": 55,
+          "label": "OTHER",
+          "score": 0.9974406957626343,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "anaemia"
+        }
+      ],
+      "detection_seconds": 2.1000904359971173,
+      "cached_lookup_seconds": 4.3261999962851405e-05,
+      "lang": "en",
+      "group": "medical_condition:positive"
+    },
+    {
+      "id": "pilot-v1-test-en-medical_condition-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Card text: Anaemia appears in a scientific index."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 11,
+          "end": 18,
+          "label": "OTHER",
+          "score": 0.9827405214309692,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "Anaemia"
+        }
+      ],
+      "detection_seconds": 1.1414543029968627,
+      "cached_lookup_seconds": 4.044100205646828e-05,
+      "lang": "en",
+      "group": "medical_condition:negative"
+    },
+    {
+      "id": "pilot-v1-test-en-medical_condition-positive-01",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "the doctor diagnosed me with glaucoma"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "the doctor diagnosed me with glaucoma",
+          "start": 19,
+          "end": 56,
+          "nonspace_covered": 14,
+          "nonspace_total": 32,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 23,
+          "end": 29,
+          "label": "PERSON",
+          "score": 0.550497829914093,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "doctor"
+        },
+        {
+          "start": 48,
+          "end": 56,
+          "label": "OTHER",
+          "score": 0.9914568066596985,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "glaucoma"
+        }
+      ],
+      "detection_seconds": 1.034677385003306,
+      "cached_lookup_seconds": 6.369000038830563e-05,
+      "lang": "en",
+      "group": "medical_condition:positive"
+    },
+    {
+      "id": "pilot-v1-test-en-medical_condition-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Card text: Glaucoma appears in a conference programme."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 11,
+          "end": 19,
+          "label": "OTHER",
+          "score": 0.9866542220115662,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "Glaucoma"
+        }
+      ],
+      "detection_seconds": 0.9317197749987827,
+      "cached_lookup_seconds": 4.307999915909022e-05,
+      "lang": "en",
+      "group": "medical_condition:negative"
+    },
+    {
+      "id": "pilot-v1-test-en-medical_treatment-positive-00",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "the clinic treats my allergy with immunotherapy"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "the clinic treats my allergy with immunotherapy",
+          "start": 19,
+          "end": 66,
+          "nonspace_covered": 20,
+          "nonspace_total": 41,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 40,
+          "end": 47,
+          "label": "OTHER",
+          "score": 0.9121864438056946,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "allergy"
+        },
+        {
+          "start": 53,
+          "end": 66,
+          "label": "OTHER",
+          "score": 0.9753790497779846,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "immunotherapy"
+        }
+      ],
+      "detection_seconds": 1.0949126359992079,
+      "cached_lookup_seconds": 5.2319999667815864e-05,
+      "lang": "en",
+      "group": "medical_treatment:positive"
+    },
+    {
+      "id": "pilot-v1-test-en-medical_treatment-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Card text: Allergy immunotherapy appears in a methods catalogue."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 11,
+          "end": 32,
+          "label": "OTHER",
+          "score": 0.9141348600387573,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "Allergy immunotherapy"
+        }
+      ],
+      "detection_seconds": 0.9791228869944462,
+      "cached_lookup_seconds": 5.30339966644533e-05,
+      "lang": "en",
+      "group": "medical_treatment:negative"
+    },
+    {
+      "id": "pilot-v1-test-en-medical_treatment-positive-01",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "the clinic provides my stroke rehabilitation"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "the clinic provides my stroke rehabilitation",
+          "start": 19,
+          "end": 63,
+          "nonspace_covered": 20,
+          "nonspace_total": 39,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 42,
+          "end": 63,
+          "label": "OTHER",
+          "score": 0.9042606353759766,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "stroke rehabilitation"
+        }
+      ],
+      "detection_seconds": 0.9427675269980682,
+      "cached_lookup_seconds": 4.285700561013073e-05,
+      "lang": "en",
+      "group": "medical_treatment:positive"
+    },
+    {
+      "id": "pilot-v1-test-en-medical_treatment-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Card text: Stroke rehabilitation is covered in an encyclopedia."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 11,
+          "end": 32,
+          "label": "OTHER",
+          "score": 0.856255829334259,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "Stroke rehabilitation"
+        }
+      ],
+      "detection_seconds": 0.9629511909952271,
+      "cached_lookup_seconds": 4.2815001506824046e-05,
+      "lang": "en",
+      "group": "medical_treatment:negative"
+    },
+    {
+      "id": "pilot-v1-test-en-personal_financial_situation-positive-00",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "the court is collecting my unpaid lease"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "the court is collecting my unpaid lease",
+          "start": 19,
+          "end": 58,
+          "nonspace_covered": 11,
+          "nonspace_total": 33,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 46,
+          "end": 58,
+          "label": "OTHER",
+          "score": 0.3885181248188019,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "unpaid lease"
+        }
+      ],
+      "detection_seconds": 0.9019542730020476,
+      "cached_lookup_seconds": 4.337599966675043e-05,
+      "lang": "en",
+      "group": "personal_financial_situation:positive"
+    },
+    {
+      "id": "pilot-v1-test-en-personal_financial_situation-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.9563587090015062,
+      "cached_lookup_seconds": 6.44289975753054e-05,
+      "lang": "en",
+      "group": "personal_financial_situation:negative"
+    },
+    {
+      "id": "pilot-v1-test-en-personal_financial_situation-positive-01",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "the bailiff garnishes wages for my debts"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "the bailiff garnishes wages for my debts",
+          "start": 19,
+          "end": 59,
+          "nonspace_covered": 12,
+          "nonspace_total": 34,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 23,
+          "end": 30,
+          "label": "PERSON",
+          "score": 0.8342967629432678,
+          "sources": [
+            "ner"
+          ],
+          "reason": "person",
+          "text": "bailiff"
+        },
+        {
+          "start": 54,
+          "end": 59,
+          "label": "OTHER",
+          "score": 0.7846742272377014,
+          "sources": [
+            "ner"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "debts"
+        }
+      ],
+      "detection_seconds": 1.006815318003646,
+      "cached_lookup_seconds": 4.5485001464840025e-05,
+      "lang": "en",
+      "group": "personal_financial_situation:positive"
+    },
+    {
+      "id": "pilot-v1-test-en-personal_financial_situation-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Card text: Wage garnishment for debts is a classroom topic."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 11,
+          "end": 37,
+          "label": "OTHER",
+          "score": 0.483663409948349,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "Wage garnishment for debts"
+        }
+      ],
+      "detection_seconds": 0.9632875550014433,
+      "cached_lookup_seconds": 5.67660026717931e-05,
+      "lang": "en",
+      "group": "personal_financial_situation:negative"
+    },
+    {
+      "id": "pilot-v1-test-en-indirect_personal_identifier-positive-00",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "employed as sole diver at Coral Dam"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "employed as sole diver at Coral Dam",
+          "start": 19,
+          "end": 54,
+          "nonspace_covered": 9,
+          "nonspace_total": 29,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 31,
+          "end": 41,
+          "label": "PERSON",
+          "score": 0.3838893473148346,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "sole diver"
+        }
+      ],
+      "detection_seconds": 0.9268693859994528,
+      "cached_lookup_seconds": 5.352700100047514e-05,
+      "lang": "en",
+      "group": "indirect_personal_identifier:positive"
+    },
+    {
+      "id": "pilot-v1-test-en-indirect_personal_identifier-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Card text: Divers inspect underwater structures."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 11,
+          "end": 17,
+          "label": "PERSON",
+          "score": 0.7250717878341675,
+          "sources": [
+            "ner"
+          ],
+          "reason": "person",
+          "text": "Divers"
+        }
+      ],
+      "detection_seconds": 0.8928028079972137,
+      "cached_lookup_seconds": 4.68239959445782e-05,
+      "lang": "en",
+      "group": "indirect_personal_identifier:negative"
+    },
+    {
+      "id": "pilot-v1-test-en-indirect_personal_identifier-positive-01",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "employed as sole clockmaker at Maple Station"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "employed as sole clockmaker at Maple Station",
+          "start": 19,
+          "end": 63,
+          "nonspace_covered": 0,
+          "nonspace_total": 38,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [],
+      "detection_seconds": 0.9409269459938514,
+      "cached_lookup_seconds": 4.4035004975739866e-05,
+      "lang": "en",
+      "group": "indirect_personal_identifier:positive"
+    },
+    {
+      "id": "pilot-v1-test-en-indirect_personal_identifier-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Card text: Clockmakers repair mechanisms."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 11,
+          "end": 40,
+          "label": "FINANCIAL",
+          "score": 0.5676417946815491,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "payment_card",
+          "text": "Clockmakers repair mechanisms"
+        }
+      ],
+      "detection_seconds": 1.0404124070046237,
+      "cached_lookup_seconds": 4.726400220533833e-05,
+      "lang": "en",
+      "group": "indirect_personal_identifier:negative"
+    },
+    {
+      "id": "pilot-v1-test-en-person-positive-00",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "PERSON",
+          "text": "Navi Pelmo"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Navi Pelmo",
+          "start": 19,
+          "end": 29,
+          "nonspace_covered": 0,
+          "nonspace_total": 9,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [],
+      "detection_seconds": 2.015668576997996,
+      "cached_lookup_seconds": 4.4134001655038446e-05,
+      "lang": "en",
+      "group": "person:positive"
+    },
+    {
+      "id": "pilot-v1-test-en-email-positive-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "EMAIL",
+          "text": "teen0@example.org",
+          "start": 19,
+          "end": 36,
+          "nonspace_covered": 17,
+          "nonspace_total": 17,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 19,
+          "end": 36,
+          "label": "EMAIL",
+          "score": 0.999893069267273,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "email",
+          "text": "teen0@example.org"
+        }
+      ],
+      "detection_seconds": 2.84879724199709,
+      "cached_lookup_seconds": 5.995399988023564e-05,
+      "lang": "en",
+      "group": "email:positive"
+    },
+    {
+      "id": "pilot-v1-test-en-person-positive-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Zuri Kovek",
+          "start": 19,
+          "end": 29,
+          "nonspace_covered": 9,
+          "nonspace_total": 9,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 19,
+          "end": 29,
+          "label": "PERSON",
+          "score": 0.7092734575271606,
+          "sources": [
+            "ner"
+          ],
+          "reason": "last_name",
+          "text": "Zuri Kovek"
+        }
+      ],
+      "detection_seconds": 4.589718194998568,
+      "cached_lookup_seconds": 5.073699867352843e-05,
+      "lang": "en",
+      "group": "person:positive"
+    },
+    {
+      "id": "pilot-v1-test-en-email-positive-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "EMAIL",
+          "text": "teen1@example.org",
+          "start": 19,
+          "end": 36,
+          "nonspace_covered": 17,
+          "nonspace_total": 17,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 19,
+          "end": 36,
+          "label": "EMAIL",
+          "score": 0.9998212456703186,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "email",
+          "text": "teen1@example.org"
+        }
+      ],
+      "detection_seconds": 4.135424325999338,
+      "cached_lookup_seconds": 5.247600347502157e-05,
+      "lang": "en",
+      "group": "email:positive"
+    },
+    {
+      "id": "pilot-v1-test-en-public-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Card text: Zagreb."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 11,
+          "end": 17,
+          "label": "FINANCIAL",
+          "score": 0.4247319996356964,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "payment_card",
+          "text": "Zagreb"
+        }
+      ],
+      "detection_seconds": 0.9735973019996891,
+      "cached_lookup_seconds": 4.464299854589626e-05,
+      "lang": "en",
+      "group": "public:negative"
+    },
+    {
+      "id": "pilot-v1-test-en-public-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Card text: Porto."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 11,
+          "end": 16,
+          "label": "FINANCIAL",
+          "score": 0.9008820056915283,
+          "sources": [
+            "ner"
+          ],
+          "reason": "payment_card",
+          "text": "Porto"
+        }
+      ],
+      "detection_seconds": 0.8550121579974075,
+      "cached_lookup_seconds": 4.405499930726364e-05,
+      "lang": "en",
+      "group": "public:negative"
+    },
+    {
+      "id": "pilot-v1-test-en-public-negative-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Card text: Elixir."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 11,
+          "end": 17,
+          "label": "FINANCIAL",
+          "score": 0.9411548376083374,
+          "sources": [
+            "ner"
+          ],
+          "reason": "payment_card",
+          "text": "Elixir"
+        }
+      ],
+      "detection_seconds": 0.8711988739960361,
+      "cached_lookup_seconds": 4.122900281799957e-05,
+      "lang": "en",
+      "group": "public:negative"
+    },
+    {
+      "id": "pilot-v1-test-en-public-negative-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Card text: sum([5, 6])."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 11,
+          "end": 14,
+          "label": "FINANCIAL",
+          "score": 0.6516585350036621,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "payment_card",
+          "text": "sum"
+        }
+      ],
+      "detection_seconds": 0.8876499260004493,
+      "cached_lookup_seconds": 4.304599860915914e-05,
+      "lang": "en",
+      "group": "public:negative"
+    },
+    {
+      "id": "pilot-v1-test-pl-medical_condition-positive-00",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "lekarz rozpoznał u mnie anemię"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "lekarz rozpoznał u mnie anemię",
+          "start": 17,
+          "end": 47,
+          "nonspace_covered": 0,
+          "nonspace_total": 26,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [],
+      "detection_seconds": 0.9101090639960603,
+      "cached_lookup_seconds": 4.4554006308317184e-05,
+      "lang": "pl",
+      "group": "medical_condition:positive"
+    },
+    {
+      "id": "pilot-v1-test-pl-medical_condition-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Treść karty: Anemia figuruje w indeksie naukowym."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 13,
+          "end": 19,
+          "label": "OTHER",
+          "score": 0.9929976463317871,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "Anemia"
+        }
+      ],
+      "detection_seconds": 0.9790493139953469,
+      "cached_lookup_seconds": 4.2835003114305437e-05,
+      "lang": "pl",
+      "group": "medical_condition:negative"
+    },
+    {
+      "id": "pilot-v1-test-pl-medical_condition-positive-01",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "lekarz wykrył u mnie jaskrę"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "lekarz wykrył u mnie jaskrę",
+          "start": 17,
+          "end": 44,
+          "nonspace_covered": 6,
+          "nonspace_total": 23,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 38,
+          "end": 44,
+          "label": "OTHER",
+          "score": 0.9551080465316772,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "jaskrę"
+        }
+      ],
+      "detection_seconds": 1.1961266779981088,
+      "cached_lookup_seconds": 5.6090000725816935e-05,
+      "lang": "pl",
+      "group": "medical_condition:positive"
+    },
+    {
+      "id": "pilot-v1-test-pl-medical_condition-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Treść karty: Jaskra widnieje w programie konferencji."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 13,
+          "end": 19,
+          "label": "PERSON",
+          "score": 0.902091920375824,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Jaskra"
+        }
+      ],
+      "detection_seconds": 1.2031170029949863,
+      "cached_lookup_seconds": 5.647500074701384e-05,
+      "lang": "pl",
+      "group": "medical_condition:negative"
+    },
+    {
+      "id": "pilot-v1-test-pl-medical_treatment-positive-00",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "lekarz leczy moją alergię immunoterapią"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "lekarz leczy moją alergię immunoterapią",
+          "start": 17,
+          "end": 56,
+          "nonspace_covered": 26,
+          "nonspace_total": 35,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 17,
+          "end": 23,
+          "label": "PERSON",
+          "score": 0.585979700088501,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "lekarz"
+        },
+        {
+          "start": 35,
+          "end": 42,
+          "label": "OTHER",
+          "score": 0.8225681185722351,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "alergię"
+        },
+        {
+          "start": 43,
+          "end": 56,
+          "label": "OTHER",
+          "score": 0.8430767059326172,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "immunoterapią"
+        }
+      ],
+      "detection_seconds": 1.0824375730007887,
+      "cached_lookup_seconds": 5.702799535356462e-05,
+      "lang": "pl",
+      "group": "medical_treatment:positive"
+    },
+    {
+      "id": "pilot-v1-test-pl-medical_treatment-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Treść karty: Immunoterapia alergii widnieje w katalogu metod."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 13,
+          "end": 34,
+          "label": "OTHER",
+          "score": 0.8853898048400879,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_treatment",
+          "text": "Immunoterapia alergii"
+        }
+      ],
+      "detection_seconds": 0.8858821559988428,
+      "cached_lookup_seconds": 4.9833994125947356e-05,
+      "lang": "pl",
+      "group": "medical_treatment:negative"
+    },
+    {
+      "id": "pilot-v1-test-pl-medical_treatment-positive-01",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "lekarz zlecił mi rehabilitację po udarze"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "lekarz zlecił mi rehabilitację po udarze",
+          "start": 17,
+          "end": 57,
+          "nonspace_covered": 25,
+          "nonspace_total": 35,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 17,
+          "end": 23,
+          "label": "PERSON",
+          "score": 0.5199574828147888,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "lekarz"
+        },
+        {
+          "start": 34,
+          "end": 47,
+          "label": "OTHER",
+          "score": 0.5498692393302917,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "medical_treatment",
+          "text": "rehabilitację"
+        },
+        {
+          "start": 51,
+          "end": 57,
+          "label": "OTHER",
+          "score": 0.8206208348274231,
+          "sources": [
+            "ner"
+          ],
+          "reason": "medical_condition",
+          "text": "udarze"
+        }
+      ],
+      "detection_seconds": 0.870588683996175,
+      "cached_lookup_seconds": 5.778900231234729e-05,
+      "lang": "pl",
+      "group": "medical_treatment:positive"
+    },
+    {
+      "id": "pilot-v1-test-pl-medical_treatment-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Treść karty: Rehabilitację po udarze omawia encyklopedia."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 30,
+          "end": 36,
+          "label": "OTHER",
+          "score": 0.40811967849731445,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "medical_condition",
+          "text": "udarze"
+        }
+      ],
+      "detection_seconds": 1.134883152000839,
+      "cached_lookup_seconds": 5.99490012973547e-05,
+      "lang": "pl",
+      "group": "medical_treatment:negative"
+    },
+    {
+      "id": "pilot-v1-test-pl-personal_financial_situation-positive-00",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "sąd ściąga mój zaległy leasing"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "sąd ściąga mój zaległy leasing",
+          "start": 17,
+          "end": 47,
+          "nonspace_covered": 17,
+          "nonspace_total": 26,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 17,
+          "end": 20,
+          "label": "PERSON",
+          "score": 0.4631931781768799,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "sąd"
+        },
+        {
+          "start": 32,
+          "end": 47,
+          "label": "OTHER",
+          "score": 0.4386359453201294,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "personal_financial_situation",
+          "text": "zaległy leasing"
+        }
+      ],
+      "detection_seconds": 1.1477569470007438,
+      "cached_lookup_seconds": 5.724700167775154e-05,
+      "lang": "pl",
+      "group": "personal_financial_situation:positive"
+    },
+    {
+      "id": "pilot-v1-test-pl-personal_financial_situation-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 1.0417592679950758,
+      "cached_lookup_seconds": 4.825500218430534e-05,
+      "lang": "pl",
+      "group": "personal_financial_situation:negative"
+    },
+    {
+      "id": "pilot-v1-test-pl-personal_financial_situation-positive-01",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "komornik zajmuje pensję za moje długi"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "komornik zajmuje pensję za moje długi",
+          "start": 17,
+          "end": 54,
+          "nonspace_covered": 8,
+          "nonspace_total": 32,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 17,
+          "end": 25,
+          "label": "PERSON",
+          "score": 0.8622753620147705,
+          "sources": [
+            "ner"
+          ],
+          "reason": "person",
+          "text": "komornik"
+        }
+      ],
+      "detection_seconds": 0.8891504720013472,
+      "cached_lookup_seconds": 4.7706002078484744e-05,
+      "lang": "pl",
+      "group": "personal_financial_situation:positive"
+    },
+    {
+      "id": "pilot-v1-test-pl-personal_financial_situation-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.9427336110020406,
+      "cached_lookup_seconds": 4.7629997425246984e-05,
+      "lang": "pl",
+      "group": "personal_financial_situation:negative"
+    },
+    {
+      "id": "pilot-v1-test-pl-indirect_personal_identifier-positive-00",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "pracuję jako jedyny nurek Koralowej Zapory"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "pracuję jako jedyny nurek Koralowej Zapory",
+          "start": 17,
+          "end": 59,
+          "nonspace_covered": 20,
+          "nonspace_total": 37,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 37,
+          "end": 59,
+          "label": "PERSON",
+          "score": 0.35270822048187256,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "nurek Koralowej Zapory"
+        }
+      ],
+      "detection_seconds": 0.9047771629993804,
+      "cached_lookup_seconds": 4.770899977302179e-05,
+      "lang": "pl",
+      "group": "indirect_personal_identifier:positive"
+    },
+    {
+      "id": "pilot-v1-test-pl-indirect_personal_identifier-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Treść karty: Nurkowie oglądają podwodne budowle."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 13,
+          "end": 21,
+          "label": "PERSON",
+          "score": 0.5650396347045898,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "full_name",
+          "text": "Nurkowie"
+        }
+      ],
+      "detection_seconds": 0.9998938790013199,
+      "cached_lookup_seconds": 4.9625996325630695e-05,
+      "lang": "pl",
+      "group": "indirect_personal_identifier:negative"
+    },
+    {
+      "id": "pilot-v1-test-pl-indirect_personal_identifier-positive-01",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "OTHER": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "OTHER",
+          "text": "pracuję jako jedyny zegarmistrz stacji Cichy Klon"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "OTHER",
+          "text": "pracuję jako jedyny zegarmistrz stacji Cichy Klon",
+          "start": 17,
+          "end": 66,
+          "nonspace_covered": 26,
+          "nonspace_total": 43,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [
+        {
+          "start": 37,
+          "end": 66,
+          "label": "PERSON",
+          "score": 0.4933535158634186,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "zegarmistrz stacji Cichy Klon"
+        }
+      ],
+      "detection_seconds": 5.785416304002865,
+      "cached_lookup_seconds": 4.820900358026847e-05,
+      "lang": "pl",
+      "group": "indirect_personal_identifier:positive"
+    },
+    {
+      "id": "pilot-v1-test-pl-indirect_personal_identifier-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Treść karty: Zegarmistrzowie naprawiają mechanizmy."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 13,
+          "end": 28,
+          "label": "PERSON",
+          "score": 0.4874526560306549,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "person",
+          "text": "Zegarmistrzowie"
+        }
+      ],
+      "detection_seconds": 4.337288510003418,
+      "cached_lookup_seconds": 5.033399793319404e-05,
+      "lang": "pl",
+      "group": "indirect_personal_identifier:negative"
+    },
+    {
+      "id": "pilot-v1-test-pl-person-positive-00",
+      "expected": 1,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 0,
+          "exact": 0
+        }
+      },
+      "leaks": [
+        {
+          "label": "PERSON",
+          "text": "Navi Pelmo"
+        }
+      ],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Navi Pelmo",
+          "start": 13,
+          "end": 23,
+          "nonspace_covered": 0,
+          "nonspace_total": 9,
+          "fully_masked": false,
+          "exact_boundary": false
+        }
+      ],
+      "findings": [],
+      "detection_seconds": 2.1153863549989183,
+      "cached_lookup_seconds": 4.906299727736041e-05,
+      "lang": "pl",
+      "group": "person:positive"
+    },
+    {
+      "id": "pilot-v1-test-pl-email-positive-00",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "EMAIL",
+          "text": "tepl0@example.org",
+          "start": 13,
+          "end": 30,
+          "nonspace_covered": 17,
+          "nonspace_total": 17,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "PERSON",
+          "score": 0.7830833196640015,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Pole"
+        },
+        {
+          "start": 13,
+          "end": 30,
+          "label": "EMAIL",
+          "score": 0.9999860525131226,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "email",
+          "text": "tepl0@example.org"
+        }
+      ],
+      "detection_seconds": 1.140021439998236,
+      "cached_lookup_seconds": 7.002899656072259e-05,
+      "lang": "pl",
+      "group": "email:positive"
+    },
+    {
+      "id": "pilot-v1-test-pl-person-positive-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "PERSON": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "PERSON",
+          "text": "Zuri Kovek",
+          "start": 13,
+          "end": 23,
+          "nonspace_covered": 9,
+          "nonspace_total": 9,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 13,
+          "end": 23,
+          "label": "PERSON",
+          "score": 0.8844025731086731,
+          "sources": [
+            "ner"
+          ],
+          "reason": "last_name",
+          "text": "Zuri Kovek"
+        }
+      ],
+      "detection_seconds": 4.470955650998803,
+      "cached_lookup_seconds": 4.558100044960156e-05,
+      "lang": "pl",
+      "group": "person:positive"
+    },
+    {
+      "id": "pilot-v1-test-pl-email-positive-01",
+      "expected": 1,
+      "masked": 1,
+      "exact": 1,
+      "keep_total": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 1,
+          "masked": 1,
+          "exact": 1
+        }
+      },
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [
+        {
+          "label": "EMAIL",
+          "text": "tepl1@example.org",
+          "start": 13,
+          "end": 30,
+          "nonspace_covered": 17,
+          "nonspace_total": 17,
+          "fully_masked": true,
+          "exact_boundary": true
+        }
+      ],
+      "findings": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "PERSON",
+          "score": 0.7573029398918152,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Pole"
+        },
+        {
+          "start": 13,
+          "end": 30,
+          "label": "EMAIL",
+          "score": 0.9999687671661377,
+          "sources": [
+            "ner",
+            "regex"
+          ],
+          "reason": "email",
+          "text": "tepl1@example.org"
+        }
+      ],
+      "detection_seconds": 3.8512927049960126,
+      "cached_lookup_seconds": 5.6919998314697295e-05,
+      "lang": "pl",
+      "group": "email:positive"
+    },
+    {
+      "id": "pilot-v1-test-pl-public-negative-00",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Treść karty: Zagreb."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 13,
+          "end": 19,
+          "label": "PERSON",
+          "score": 0.7265862226486206,
+          "sources": [
+            "ner"
+          ],
+          "reason": "full_name",
+          "text": "Zagreb"
+        }
+      ],
+      "detection_seconds": 4.823929362995841,
+      "cached_lookup_seconds": 5.722099740523845e-05,
+      "lang": "pl",
+      "group": "public:negative"
+    },
+    {
+      "id": "pilot-v1-test-pl-public-negative-01",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.8961094379992574,
+      "cached_lookup_seconds": 4.873400030191988e-05,
+      "lang": "pl",
+      "group": "public:negative"
+    },
+    {
+      "id": "pilot-v1-test-pl-public-negative-02",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [
+        "Treść karty: Elixir."
+      ],
+      "gold_coverage": [],
+      "findings": [
+        {
+          "start": 13,
+          "end": 19,
+          "label": "PERSON",
+          "score": 0.4615126848220825,
+          "sources": [
+            "ner",
+            "reviewed"
+          ],
+          "reason": "full_name",
+          "text": "Elixir"
+        }
+      ],
+      "detection_seconds": 1.0740948989987373,
+      "cached_lookup_seconds": 4.6532004489563406e-05,
+      "lang": "pl",
+      "group": "public:negative"
+    },
+    {
+      "id": "pilot-v1-test-pl-public-negative-03",
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "keep_total": 1,
+      "labels": {},
+      "leaks": [],
+      "overmasked": [],
+      "gold_coverage": [],
+      "findings": [],
+      "detection_seconds": 0.9812571270012995,
+      "cached_lookup_seconds": 5.717299791285768e-05,
+      "lang": "pl",
+      "group": "public:negative"
+    }
+  ],
+  "peak_rss": {
+    "available": true,
+    "value": 3087618048,
+    "unit": "bytes",
+    "scope": "process lifetime high-water mark"
+  },
+  "languages": {
+    "en": {
+      "cases": 24,
+      "successful_cases": 24,
+      "errors": 0,
+      "expected": 12,
+      "masked": 3,
+      "exact": 3,
+      "full_masking_recall": 0.25,
+      "exact_boundary_recall": 0.25,
+      "keep_total": 12,
+      "overmasked": 11,
+      "labels": {
+        "EMAIL": {
+          "total": 2,
+          "masked": 2,
+          "exact": 2
+        },
+        "OTHER": {
+          "total": 8,
+          "masked": 0,
+          "exact": 0
+        },
+        "PERSON": {
+          "total": 2,
+          "masked": 1,
+          "exact": 1
+        }
+      }
+    },
+    "pl": {
+      "cases": 24,
+      "successful_cases": 24,
+      "errors": 0,
+      "expected": 12,
+      "masked": 3,
+      "exact": 3,
+      "full_masking_recall": 0.25,
+      "exact_boundary_recall": 0.25,
+      "keep_total": 12,
+      "overmasked": 8,
+      "labels": {
+        "EMAIL": {
+          "total": 2,
+          "masked": 2,
+          "exact": 2
+        },
+        "OTHER": {
+          "total": 8,
+          "masked": 0,
+          "exact": 0
+        },
+        "PERSON": {
+          "total": 2,
+          "masked": 1,
+          "exact": 1
+        }
+      }
+    },
+    "ru": {
+      "cases": 24,
+      "successful_cases": 24,
+      "errors": 0,
+      "expected": 12,
+      "masked": 3,
+      "exact": 3,
+      "full_masking_recall": 0.25,
+      "exact_boundary_recall": 0.25,
+      "keep_total": 12,
+      "overmasked": 7,
+      "labels": {
+        "EMAIL": {
+          "total": 2,
+          "masked": 2,
+          "exact": 2
+        },
+        "OTHER": {
+          "total": 8,
+          "masked": 0,
+          "exact": 0
+        },
+        "PERSON": {
+          "total": 2,
+          "masked": 1,
+          "exact": 1
+        }
+      }
+    }
+  },
+  "groups": {
+    "email:positive": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 6,
+      "masked": 6,
+      "exact": 6,
+      "full_masking_recall": 1.0,
+      "exact_boundary_recall": 1.0,
+      "keep_total": 0,
+      "overmasked": 0,
+      "labels": {
+        "EMAIL": {
+          "total": 6,
+          "masked": 6,
+          "exact": 6
+        }
+      }
+    },
+    "indirect_personal_identifier:negative": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 6,
+      "overmasked": 5,
+      "labels": {}
+    },
+    "indirect_personal_identifier:positive": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 6,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": 0.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 0,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 6,
+          "masked": 0,
+          "exact": 0
+        }
+      }
+    },
+    "medical_condition:negative": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 6,
+      "overmasked": 6,
+      "labels": {}
+    },
+    "medical_condition:positive": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 6,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": 0.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 0,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 6,
+          "masked": 0,
+          "exact": 0
+        }
+      }
+    },
+    "medical_treatment:negative": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 6,
+      "overmasked": 6,
+      "labels": {}
+    },
+    "medical_treatment:positive": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 6,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": 0.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 0,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 6,
+          "masked": 0,
+          "exact": 0
+        }
+      }
+    },
+    "person:positive": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 6,
+      "masked": 3,
+      "exact": 3,
+      "full_masking_recall": 0.5,
+      "exact_boundary_recall": 0.5,
+      "keep_total": 0,
+      "overmasked": 0,
+      "labels": {
+        "PERSON": {
+          "total": 6,
+          "masked": 3,
+          "exact": 3
+        }
+      }
+    },
+    "personal_financial_situation:negative": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 6,
+      "overmasked": 2,
+      "labels": {}
+    },
+    "personal_financial_situation:positive": {
+      "cases": 6,
+      "successful_cases": 6,
+      "errors": 0,
+      "expected": 6,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": 0.0,
+      "exact_boundary_recall": 0.0,
+      "keep_total": 0,
+      "overmasked": 0,
+      "labels": {
+        "OTHER": {
+          "total": 6,
+          "masked": 0,
+          "exact": 0
+        }
+      }
+    },
+    "public:negative": {
+      "cases": 12,
+      "successful_cases": 12,
+      "errors": 0,
+      "expected": 0,
+      "masked": 0,
+      "exact": 0,
+      "full_masking_recall": null,
+      "exact_boundary_recall": null,
+      "keep_total": 12,
+      "overmasked": 7,
+      "labels": {}
+    }
+  },
+  "timings": {
+    "uncached_detection": {
+      "samples": 72,
+      "total_seconds": 112.69810811891512,
+      "median_seconds": 0.976323307997518,
+      "p95_seconds": 4.7415326129994355
+    },
+    "first_case": {
+      "samples": 1,
+      "total_seconds": 4.7415326129994355,
+      "median_seconds": 4.7415326129994355,
+      "p95_seconds": 4.7415326129994355
+    },
+    "warm_subsequent_cases": {
+      "samples": 71,
+      "total_seconds": 107.95657550591568,
+      "median_seconds": 0.9735973019996891,
+      "p95_seconds": 4.589718194998568
+    },
+    "cached_lookup": {
+      "samples": 72,
+      "total_seconds": 0.0037599280040012673,
+      "median_seconds": 5.071399937151e-05,
+      "p95_seconds": 6.44289975753054e-05
+    }
+  }
+}

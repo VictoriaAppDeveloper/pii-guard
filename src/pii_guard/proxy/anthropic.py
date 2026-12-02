@@ -8,12 +8,16 @@ from __future__ import annotations
 
 from typing import Any
 
-from pii_guard.proxy.session import MaskSession, unmask_values
+from pii_guard.proxy.session import (
+    PLACEHOLDER_HINT,
+    InvalidRequestError,
+    MaskSession,
+    UnsupportedContentError,
+    object_list,
+    object_value,
+    unmask_values,
+)
 from pii_guard.vault import StreamUnmasker, Vault
-
-UNTOUCHED_BLOCKS = {"thinking", "redacted_thinking"}
-# Structural fields of unknown block types that must not be rewritten.
-STRUCTURAL_KEYS = {"type", "id", "tool_use_id", "name", "signature", "media_type", "cache_control", "citations"}
 
 
 def mask_request(body: dict[str, Any], s: MaskSession) -> dict[str, Any]:
@@ -22,50 +26,74 @@ def mask_request(body: dict[str, Any], s: MaskSession) -> dict[str, Any]:
         body["system"] = s.text(system)
     elif isinstance(system, list):
         body["system"] = [_block(b, s) for b in system]
-    for message in body.get("messages", []):
+    elif system is not None:
+        s.text(system)
+    for message in object_list(body.get("messages", [])):
         content = message.get("content")
         if isinstance(content, str):
             message["content"] = s.text(content)
         elif isinstance(content, list):
             message["content"] = [_block(b, s) for b in content]
+        else:
+            s.text(content)
+        s.fields(message, {"role", "content"})
+    s.fields(body, {"system", "messages", "model"})
     return body
 
 
+def add_hint(body: dict[str, Any]) -> None:
+    system = body.get("system")
+    if isinstance(system, str) and system:
+        body["system"] = f"{system}\n\n{PLACEHOLDER_HINT}"
+    elif isinstance(system, list):
+        body["system"] = [*system, {"type": "text", "text": PLACEHOLDER_HINT}]
+    else:
+        body["system"] = PLACEHOLDER_HINT
+
+
 def _block(block: Any, s: MaskSession) -> Any:
-    if not isinstance(block, dict):
-        return block
+    block = object_value(block)
     kind = block.get("type")
-    if kind in UNTOUCHED_BLOCKS:
+    if not isinstance(kind, str):
+        raise InvalidRequestError("Expected a content block type")
+    if kind == "thinking":
+        s.signed_text(block.get("thinking", ""))
+        return block
+    if kind == "redacted_thinking":
         return block
     if kind == "text":
-        block["text"] = s.text(str(block.get("text", "")))
+        block["text"] = s.text(block.get("text", ""))
+        s.fields(block, {"type", "text", "cache_control"})
     elif kind == "image":
         s.binary("image")
     elif kind == "document":
         _document(block, s)
     elif kind == "tool_use":
         block["input"] = s.values(block.get("input", {}))
+        s.fields(block, {"type", "id", "name", "input", "cache_control"})
     elif kind == "tool_result":
         content = block.get("content")
         if isinstance(content, str):
             block["content"] = s.text(content)
         elif isinstance(content, list):
             block["content"] = [_block(b, s) for b in content]
+        elif content is not None:
+            s.text(content)
+        s.fields(block, {"type", "tool_use_id", "content", "cache_control"})
     else:
-        for key, value in block.items():
-            if key not in STRUCTURAL_KEYS:
-                block[key] = s.values(value)
+        raise UnsupportedContentError("Unsupported Anthropic content block")
     return block
 
 
 def _document(block: dict[str, Any], s: MaskSession) -> None:
-    source = block.get("source", {})
+    source = object_value(block.get("source", {}))
     if source.get("type") == "text":
-        source["data"] = s.text(str(source.get("data", "")))
+        source["data"] = s.text(source.get("data", ""))
     elif source.get("type") == "content" and isinstance(source.get("content"), list):
         source["content"] = [_block(b, s) for b in source["content"]]
     else:
         s.binary("document")
+    s.fields(block, {"type", "source", "cache_control"})
 
 
 def unmask_response(body: dict[str, Any], vault: Vault) -> dict[str, Any]:

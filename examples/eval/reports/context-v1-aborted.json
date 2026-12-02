@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-16",
+  "protocol": "context-v1-protocol-v2.json",
+  "status": "aborted-before-heldout-predictions",
+  "last_observed_optimizer_steps": 153,
+  "requested_steps": 288,
+  "exit_code": 130,
+  "reason": "Allpositive query1 and allnegative query26: schema cardinality perfectly predicts polarity. Loss cannot establish context learning.",
+  "final_adapter_present": false,
+  "heldout_predictions_observed": false,
+  "artifact_policy": "Preserve ignored partialrun and smoke files; no continuation or quality claims. Corrected attempt will start from originalbase with samefixedbudget."
+}

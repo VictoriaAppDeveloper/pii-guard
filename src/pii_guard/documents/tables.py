@@ -33,6 +33,9 @@ HEADER_HINTS: tuple[tuple[str, Label, float], ...] = (
     (r"\bname\b|\bnom\b|\bnombre\b|название|клиент|client|customer", Label.PERSON, WEAK_HEADER_SCORE),
 )
 _COMPILED = tuple((re.compile(p, re.IGNORECASE), label, score) for p, label, score in HEADER_HINTS)
+NON_PERSON_NAME = re.compile(
+    r"(?i)^(?:product|file|table|column|field|package|project)[ _-]?name$|^название (?:товара|файла)$"
+)
 
 
 def serialize(rows: Rows) -> str:
@@ -47,6 +50,8 @@ def deserialize(text: str) -> Rows:
 def column_hints(header: list[str]) -> dict[int, tuple[Label, float]]:
     hints: dict[int, tuple[Label, float]] = {}
     for idx, title in enumerate(header):
+        if NON_PERSON_NAME.fullmatch(title.strip()):
+            continue
         for regex, label, score in _COMPILED:
             if regex.search(title):
                 hints[idx] = (label, score)
