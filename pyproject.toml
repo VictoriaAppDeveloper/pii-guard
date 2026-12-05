@@ -38,6 +38,10 @@ dev = [
     "types-openpyxl>=3.1.5.20261017",
 ]
 
+[tool.uv]
+# Security floor for the transitive locking library used by dev and NER tooling.
+constraint-dependencies = ["filelock>=4.3.3"]
+
 # CPU-only PyTorch: the default wheels bundle CUDA and weigh several GB.
 [[tool.uv.index]]
 name = "pytorch-cpu"
