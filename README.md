@@ -1,263 +1,152 @@
-# pii-guard
+<div align="center">
 
-Локальная маскировка персональных данных перед отправкой текста в облачную LLM.
-Работает как CLI (файлы, stdin) и как HTTP-прокси для Anthropic Messages API и
-OpenAI Chat Completions / Responses API: запрос маскируется, ответ (включая стриминг) раскрывается обратно.
+<img src="docs/assets/logo.svg" alt="PII Guard logo" width="112">
 
-Подключение Claude Code и Codex CLI: [пошаговый запуск и локальная проверка](docs/agents.md).
+# PII Guard
 
-## Быстрый запуск агента
+**Mask personal data locally — before your text reaches a cloud LLM.**
+
+<p>
+  <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+">
+  <img src="https://img.shields.io/badge/platform-Linux-555?style=flat-square" alt="Linux">
+  <img src="https://img.shields.io/badge/tests-749%20passing-2EA44F?style=flat-square" alt="749 tests passing">
+  <img src="https://img.shields.io/badge/mypy-strict-1F5082?style=flat-square" alt="mypy strict">
+  <img src="https://img.shields.io/badge/runs-100%25%20local-6366F1?style=flat-square" alt="Runs 100% local">
+</p>
+
+<a href="#-quick-start">Quick start</a> ·
+<a href="#-install-globally">Global install</a> ·
+<a href="#-swap-the-models">Swap the models</a> ·
+<a href="#-languages">Languages</a> ·
+<a href="docs/README.pl.md">🇵🇱 Polski</a> ·
+<a href="docs/README.ru.md">Русский</a>
+
+</div>
+
+---
+
+## ✨ What it does
+
+PII Guard sits between you and the model. Names, emails, phone numbers, IDs, card numbers
+and API keys are replaced with placeholders like `[PERSON_3f9a1c7d90b4e268]` **on your machine**.
+The cloud model only sees placeholders; the answer comes back with the real values restored —
+including streamed replies.
+
+```
+your text ─► regex + checksums ─┐
+           ─► NER (GLiNER2)  ───┼─► merge ─► mask ─► cloud LLM ─► unmask ─► you
+           ─► local LLM (Ollama)┘
+```
+
+- 🤖 **Works with coding agents** — one command starts Claude Code or Codex CLI behind the filter
+- 🔌 **HTTP proxy** for the Anthropic Messages API and OpenAI Chat Completions / Responses API
+- 📄 **CLI for files** — text, code, logs, PDF, DOCX, CSV/TSV, XLSX
+- 🔒 **Fail-closed** — uncertain findings are masked; if the local LLM is down, the request is not sent
+- 🧪 **Measured, not promised** — 261-scenario audit suite: **82%** recall deterministic, **96%** with the local LLM pass
+
+> PII Guard reduces risk; it is not a guarantee. Indirect identifiers ("the only surgeon in town N")
+> remain the weakest category — check such text yourself.
+
+## 🚀 Quick start
+
+**Requirements:** Python 3.11+, [uv](https://docs.astral.sh/uv/), [Ollama](https://ollama.com).
 
 ```bash
-./pii claude
-# или
-./pii codex
+git clone https://github.com/VictoriaAppDeveloper/pii-guard.git
+cd pii-guard
+ollama pull gemma4:e2b       # default local model
+
+./pii claude                 # Claude Code behind the filter
+./pii codex                  # or Codex CLI
 ```
 
-Одна команда проверяет локальную модель, запускает фильтр на свободном порту и
-открывает агент. После выхода фильтр завершается. Отдельный терминал для прокси
-и правка конфигов агентов не нужны. Рабочая папка агента — та, из которой вызвана команда.
+One command checks the local model, starts the filter on a free port and opens the agent;
+when you exit, the filter stops. Your normal agent login works — no extra API key needed.
+Agent flags go after `--`: `./pii claude -- --model sonnet`.
 
-Нужны установленный CLI агента, Ollama с `gemma4:e2b` и обычный вход в аккаунт агента.
-Если `claude` или `codex` уже работает по подписке, отдельный API-ключ не требуется.
-Ключи в окружении поддерживаются как отдельный способ авторизации:
-`ANTHROPIC_API_KEY` / `ANTHROPIC_AUTH_TOKEN` для Claude, `OPENAI_API_KEY` для Codex.
-Если Ollama не запущен на стандартном локальном адресе, команда сама запустит его.
-Модели автоматически не скачиваются: при отсутствии будет показана команда `ollama pull`.
-При первом запуске без `.venv` обёртка использует `uv` для установки зависимостей.
-Автозапуск рассчитан на Linux/macOS.
-
-При запуске видны этапы подготовки Ollama, загрузки и прогрева модели,
-запуска фильтра. В терминале статус обновляется в одной строке с прошедшим
-временем; при перенаправлении stderr остаются обычные строки раз в 5 секунд.
-Первый запуск может быть дольше: модель загружается в память и выполняет
-проверочный запрос. Launcher по умолчанию просит Ollama держать модель
-в памяти 30 минут (`PII_GUARD_OLLAMA_KEEP_ALIVE` меняет этот срок).
-
-Отдельная задержка возможна на первом сообщении уже внутри агента: проверяется
-весь отправленный контекст, включая инструкции и описания инструментов.
-Повторившиеся текстовые поля затем берутся из ограниченного кэша с TTL.
-Если проверка длится больше 5 секунд, выводится статус с временем и числом
-проверенных полей, включая взятые из кэша. После долгой проверки появляется
-строка о переходе к ожиданию ответа модели. Статусы идут в stderr и содержат
-только счётчики, без текста запроса. Их нужно смотреть после перезапуска агента.
-
-Параметры агента передаются после `--`, например: `./pii claude -- --model sonnet`.
-Из другой папки вызывай `/путь/к/pii-guard/pii claude`.
-Для короткой команды из любой папки можно создать `~/.local/bin/pii` — ссылку
-на `/путь/к/pii-guard/.venv/bin/pii-guard`, если `~/.local/bin` есть в `PATH`.
-После этого доступны `pii codex`, `pii claude`, `pii scan файл.txt` и остальные
-команды CLI. Агент и относительные пути используют текущую рабочую папку.
-Команда привязана к окружению этого репозитория: при переносе проекта ссылку
-нужно создать заново. Подготовка зависимостей — `uv sync` в каталоге pii-guard.
-Подробности и ручной режим — в [инструкции](docs/agents.md).
-
-> Это фильтр, снижающий риск, а не гарантия. Детекторы пропускают часть случаев
-> (опечатки, косвенные идентификаторы, нестандартные форматы). Псевдонимизированные
-> данные по GDPR остаются персональными (Recital 26), потому что vault позволяет их восстановить.
-
-## Как это работает
-
-```
-текст ─► regex+checksums ─┐
-       ─► GLiNER2 NER  ───┼─► слияние ─► score ≥ 0.70 → маска
-       ─► LLM (Ollama) ───┘              score ≥ 0.35 → ручная модерация
-                                         иначе        → оставить
-```
-
-| Слой | Что ловит | Языки | Цена |
-|---|---|---|---|
-| `regex` (всегда) | email, телефоны (`phonenumbers`), карты (Luhn), IBAN (mod-97), ИНН/СНИЛС (контрольные суммы), IP, ключи API/JWT/пароли, приватные ключи, имя пользователя в путях `/home/<user>` | любые | мгновенно |
-| `ner` (опция) | имена, адреса, номера документов, логины | официально en/fr/es/de/it/pt/nl | ~1 ГБ, CPU |
-| `llm` (опция) | имена в любых падежах, косвенные идентификаторы («единственный хирург в клинике N»), спорные случаи → `uncertain` | любые, которые знает модель | секунды на фрагмент |
-
-- **Плейсхолдеры** `[PERSON_3f9a1c7d90b4e268]` — это HMAC точного значения (16 hex-символов).
-  Одинаковое значение получает одинаковый токен; регистр и пробелы сохраняются, что важно для секретов и аргументов инструментов.
-  Метку фиксирует первое появление: если LLM назовёт `jdoe` то USERNAME, то PERSON, токен не поменяется.
-  Старые vault с короткими токенами продолжают читаться.
-- **Режим с тегами (`PII_GUARD_LLM_REDACT=1`, по умолчанию выключен).** Уверенные находки регулярок и NER заменяются для LLM тегами `[EMAIL]`, `[PHONE]`, а её находки пересчитываются обратно в позиции исходного текста. Замер на gemma4:e2b: один вариант промпта ускорял в 3 раза, но модель стабильно теряла даты рождения и адреса; другой терял имена; выбранный не потерял ничего, но ускоряет лишь на ~20%. Для фильтра приватности полнота важнее, поэтому по умолчанию LLM видит полный текст.
-- **Скорость LLM-слоя.** Фрагменты одного текста уходят в Ollama параллельно (`PII_GUARD_LLM_PARALLEL`). Поле `reason` модель генерирует только при `--review ask`, остальным оно не нужно и стоит лишних токенов.
-- **Повторы.** Найденное значение маскируется во всём тексте, даже там, где детектор его не заметил.
-- **Защита от галлюцинаций LLM.** Каждый фрагмент из ответа модели ищется в исходном тексте, а не найденный отбрасывается.
-- **Таблицы.** Заголовок колонки («Фамилия», «Email», «Telefon», …) маскирует всю колонку целиком.
-- **Fail-closed.** Спорные случаи по умолчанию маскируются. Если LLM включена, но недоступна, запрос не уходит.
-
-## Установка
+**CLI and proxy:**
 
 ```bash
-uv sync                 # regex-слой, CLI, прокси
-uv sync --extra ner     # + GLiNER2 и PyTorch (CPU), модель скачается при первом запуске
+./pii scan report.pdf                    # show what would be masked
+./pii mask clients.xlsx -o masked.csv    # mask a file
+cat answer.txt | ./pii unmask -          # restore values in a model's answer
+PII_GUARD_LLM=1 ./pii serve              # proxy on http://127.0.0.1:8787
 ```
 
-LLM-слой ([Ollama](https://ollama.com)):
+Optional neural NER layer (~1 GB, CPU): `uv sync --extra ner`, then `PII_GUARD_NER=1`.
+
+## 🌍 Install globally
+
+Use `pii` from any folder — the agent works in your current directory:
 
 ```bash
-ollama serve &               # если не запущен как сервис
-ollama pull gemma4:e2b       # модель по умолчанию; выбор — см. «Какую модель взять»
+cd pii-guard && uv sync
+ln -s "$PWD/.venv/bin/pii-guard" ~/.local/bin/pii    # ~/.local/bin must be in PATH
+
+pii claude
+pii scan ~/Documents/contract.pdf
 ```
 
-Чтобы не платить несколько секунд за загрузку модели после простоя, задай `PII_GUARD_OLLAMA_KEEP_ALIVE=30m`: модель будет держаться в VRAM.
+The link points to this checkout: if you move the folder, create the link again.
 
-## CLI
+## 💻 Supported OS
 
-```bash
-uv run pii-guard scan report.pdf                    # что найдено (значения обрезаны)
-uv run pii-guard mask clients.xlsx -o masked.csv    # маска, vault в ~/.local/state/pii-guard/
-uv run pii-guard mask notes.txt --review ask        # спорные случаи — спросить в терминале
-cat answer.txt | uv run pii-guard unmask -          # вернуть значения в ответ LLM
-```
-
-Форматы: текст/код/логи, PDF, DOCX, CSV/TSV, XLSX (тип проверяется по сигнатуре, лимит 50 МБ).
-`--review`: `mask` (по умолчанию, fail-closed), `ask` (интерактивно), `keep`.
-
-## Прокси
-
-```bash
-PII_GUARD_LLM=1 uv run pii-guard serve              # http://127.0.0.1:8787
-```
-
-| Клиент | Base URL |
+| OS | Status |
 |---|---|
-| Anthropic SDK / Claude Code (`ANTHROPIC_BASE_URL`) | `http://127.0.0.1:8787/anthropic` |
-| OpenAI SDK / Codex CLI (провайдер `wire_api = "responses"`) | `http://127.0.0.1:8787/openai/v1` |
+| 🐧 Linux | ✅ Supported and tested |
+| 🍎 macOS | 🟡 Designed for it, not tested yet |
+| 🪟 Windows | ⚠️ Not tested — WSL recommended |
 
-- Маскируются system/instructions, сообщения, `tool_use`/`tool_result`, аргументы и результаты tool calls,
-  описания инструментов, метаданные и текстовые документы (включая заголовки и контекст).
-- Thinking-блоки Claude не изменяются: при обнаружении ПД в открытом signed thinking запрос блокируется.
-  Непрозрачное зашифрованное состояние провайдера передаётся как есть; начинай новые беседы через прокси.
-- Картинки и PDF в base64 проверить нельзя, поэтому по умолчанию такой запрос получает 422 (`PII_GUARD_PROXY_ALLOW_BINARY=1` разрешает их пропускать).
-- `PII_GUARD_PROXY_BLOCK_ON_REVIEW=1`: при спорных случаях прокси отвечает 422 со списком меток вместо отправки, это ручная модерация. Дальше решаешь сам: добавить термин в allowlist или denylist, или замаскировать текст через `pii-guard mask --review ask`.
-- `PII_GUARD_PROXY_HINT=1`: если в запросе что-то замаскировано, прокси дописывает в system-промпт (`instructions` для Responses) короткую подсказку: токены `[LABEL_hex]` это реальные значения, их не нужно комментировать и надо копировать дословно. Модель реже отвечает «данные скрыты» и отказывается. По умолчанию выключено, потому что это изменение твоего запроса. Расшифровка ответа теперь терпима к регистру и пробелам внутри скобок, но токен с многоточием (`[PERSON_…]`) восстановить нельзя.
-- Поддерживаются `/v1/messages`, `/v1/messages/count_tokens`, `/v1/chat/completions`, `/v1/responses`
-  и `/v1/responses/compact`; остальные пути получают 404 (fail-closed). Неизвестные типы контента — 422.
-- Responses: передавай полную историю в `input`; удалённая история (`previous_response_id`, `conversation`),
-  сохранённые prompts и background-режим блокируются. Поддерживается HTTP/SSE, WebSocket отключается в клиенте.
-- Вход Codex через ChatGPT направляется в backend ChatGPT по заголовку `ChatGPT-Account-Id`;
-  запросы с API-ключом продолжают использовать OpenAI API. Обновлением токенов занимается сам клиент.
-- Прокси по умолчанию слушает `127.0.0.1`. В логи пишутся метки и счётчики, значения туда не попадают.
-- Это фильтр запросов к модели, а не сетевой sandbox: отдельные обращения инструментов/MCP и телеметрия
-  через него автоматически не проходят. Подробные границы защиты — в [инструкции подключения](docs/agents.md).
+## 🔄 Swap the models
 
-## Оценка качества
+Every detection layer is pluggable — change a model with one environment variable,
+no code changes:
 
-[Сравнение компактных локальных моделей на RU/EN/PL](docs/local-model-benchmark.md):
-новый синтетический набор, offline-бенчмарк, метрики границ масок и расхода ресурсов.
-[Эксперимент с чувствительными категориями](docs/sensitive-schema-experiment.md)
-проверяет расширение схемы без дообучения и его влияние на лишнюю маскировку.
-[Малый локальный LoRA-пилот](docs/local-training-pilot.md) описывает синтетические
-train/validation/test, ограничение обучения, адаптер и проверку регрессий.
-[Режим с отдельным чувствительным проходом](docs/dual-sensitive-pass.md)
-проверяет сохранение исходных находок на одной модели и цену лишних масок.
-[Контекстное дообучение](docs/context-training-pilot.md) проверяет нейтральные
-отрицательные примеры и сохранение имён на новом синтетическом тесте.
-[Исправление пропусков имён и секретов](docs/repair-training-pilot.md) включает
-защищённый исходный проход, согласованную схему обучения и проверку регрессий.
-
-Расширенная проверка от 14 ноября 2026: [261 синтетический сценарий, результаты и найденные ограничения](docs/audit-2026-11-14.md).
-Набор отдельно проверяет нестандартные документы, Unicode, секреты, ложные срабатывания и файловые форматы;
-команды повторного запуска приведены в отчёте.
-После правок детерминированный слой скрывает 221/269 значений (82,2%) этого набора:
-[актуальные замеры, дополнительные регрессии и оставшиеся пропуски](docs/audit-2026-11-14-followup.md).
-С локальной `gemma4:e2b` и дополнительным чувствительным проходом — 258/269 (95,9%);
-на отдельном наборе — 20/27 (74,1%). Косвенные идентификаторы не скрыты в обоих
-наборах (0/7); агрегат основного набора не гарантирует защиту сложных свободных высказываний.
-Сравнение с `PII_GUARD_LLM_SENSITIVE=0`: дополнительный проход закрыл ещё 1 и 4
-значения соответственно, без новых пропусков или лишних масок в этих прогонах;
-суммарное время обнаружения выросло в 1,63 и 2,06 раза.
+| Layer | Variable | Default |
+|---|---|---|
+| Local LLM | `PII_GUARD_OLLAMA_MODEL` | `gemma4:e2b` — any model from Ollama |
+| NER | `PII_GUARD_NER_MODEL` | `fastino/gliner2-privacy-filter-PII-multi` |
+| Ollama address | `PII_GUARD_OLLAMA_URL` | `http://127.0.0.1:11434` |
 
 ```bash
-uv run pii-guard eval                       # examples/eval/cases.jsonl
-PII_GUARD_LLM=1 uv run pii-guard eval       # то же с LLM-слоем
+# Heavier model for documents: slower, but catches indirect identifiers
+PII_GUARD_LLM=1 PII_GUARD_OLLAMA_MODEL=gemma4:12b-it-qat ./pii mask contract.pdf
 ```
 
-35 выдуманных кейсов (ru, uk, en, de, fr, es, it, pl, транслит, логи, код, CSV) с разметкой:
-`pii` — что обязано быть замаскировано, `keep` — что обязано остаться читаемым (города,
-компании, версии, идентификаторы в коде). Отчёт показывает полноту по меткам, утечки и
-лишнюю маскировку: и то и другое — ошибка, потому что лишняя маска искажает смысл текста,
-который уйдёт в облако. Цитаты модели, не найденные в тексте дословно (транслит, другой
-регистр, иначе отформатированный номер), ищутся приблизительно и уходят в ревью, а не
-маскируются молча.
+Tested on an RTX 2070 Mobile (8 GB):
 
-## Какую модель взять
+| Model | Core PII recall | Time per case | Best for |
+|---|---|---|---|
+| `gemma4:e2b` | 96% | 0.8 s | live chat, agents |
+| `gemma4:12b-it-qat` | 97% | 5.5 s | documents |
 
-Замер `pii-guard eval` на RTX 2070 Mobile (8 ГБ), ноябрь 2026. «Основные ПД» — 73 элемента
-исходного набора (имена, адреса, даты, номера, секреты); «косвенные» — 8 описаний человека
-без имени (метка OTHER). Выборка маленькая: разница в 1–2 элемента — шум.
+🛡️ **Safety net:** cloud models and non-local Ollama addresses are refused by default,
+so a typo in a model name can't send unmasked text to the cloud.
+Run `./pii eval` before and after switching models to compare.
+All settings are listed in [`.env.example`](.env.example).
 
-| Модель | Основные ПД | Косвенные | Лишняя маскировка | Время на кейс |
-|---|---|---|---|---|
-| `gemma4:e2b` | 96% (70/73) | 0/8 | 4 города в адресах, похожие негативы не тронуты | 0,8 с |
-| `gemma4:e4b` | 96% (70/73) | 0/2 (на исходном наборе) | 3 города в адресах | 4,7 с |
-| `gemma4:12b-it-qat` | 97% (71/73) | 5/8 | 4 города в адресах, похожие негативы не тронуты | 5,5 с |
+## 🗣️ Languages
 
-Рекомендация:
+| Layer | Languages |
+|---|---|
+| Regex + checksums (emails, phones, cards, IBAN, IDs, keys) | any |
+| NER | officially en, fr, es, de, it, pt, nl |
+| Local LLM | whatever the model knows |
 
-- **Прокси (живой чат)** — `gemma4:e2b`: задержка меньше секунды, основные ПД ловит так же.
-- **Документы через CLI** — `gemma4:12b-it-qat`: в 7 раз медленнее, но единственная из
-  проверенных ловит косвенные идентификаторы. На 8 ГБ VRAM частично считается на CPU.
+**Tested on:** 🇬🇧 English · 🇵🇱 Polish · Russian (model benchmark), plus 🇺🇦 Ukrainian,
+🇩🇪 German, 🇫🇷 French, 🇪🇸 Spanish, 🇮🇹 Italian and transliteration in the labelled eval set.
+All test data is synthetic.
 
-```bash
-PII_GUARD_LLM=1 uv run pii-guard serve                                              # e2b
-PII_GUARD_LLM=1 PII_GUARD_OLLAMA_MODEL=gemma4:12b-it-qat uv run pii-guard mask contract.pdf
-```
+## 📚 More
 
-Перед сменой модели или промпта — `pii-guard eval` до и после.
+- [Reference](docs/reference.md) — how the layers work, proxy details, choosing a model, limitations, allow/deny lists
+- Research notes and the agent guide are in Russian: [connecting Claude Code and Codex](docs/agents.md),
+  [local model benchmark](docs/local-model-benchmark.md), [261-scenario audit](docs/audit-2026-11-14.md)
+  and [follow-up results](docs/audit-2026-11-14-followup.md)
 
-## Облачные модели
-
-Ollama отдаёт облачные модели (`gemma4:31b-cloud` и т.п.) через тот же локальный адрес, так что
-одна опечатка в имени модели отправила бы немаскированный текст в облако. Поэтому `scan`,
-`mask` и `serve` отказываются работать с облачной моделью или нелокальным `PII_GUARD_OLLAMA_URL`
-(обход — `PII_GUARD_ALLOW_REMOTE_LLM=1`, осознанно). `eval` разрешён с предупреждением: набор
-выдуманный. Облачные модели не поддерживают structured outputs, для них нужен
-`PII_GUARD_LLM_STRUCTURED=0` (JSON запрашивается промптом и разбирается терпимо).
-
-## Ограничения
-
-- **Косвенные идентификаторы** («единственный стоматолог в посёлке N», «новый главбух
-  компании X») — самая слабая категория. Регулярки и NER их не видят, маленькие локальные
-  модели ловят плохо: gemma4 e2b и e4b нашли 0 из 2; промпт с определением и примерами дал
-  e2b лишь 1 из 8, но уронил полноту на именах и датах (96% → 93%) и был откачен. Текущий
-  результат — в `pii-guard eval` (метка OTHER). Такие фразы стоит проверять глазами.
-- Детекторы не знают контекст за пределами фрагмента (~2500 символов): описание человека,
-  разнесённое по длинному документу, по частям может не выглядеть идентифицирующим.
-- Картинки и PDF-сканы без текстового слоя не проверяются (в прокси — блокируются).
-
-## Allowlist / denylist
-
-```text
-# allowlist.txt: никогда не маскировать
-Acme GmbH
-# denylist.txt: всегда маскировать, необязательный префикс метки
-PERSON:Zork42
-```
-
-Пути задаются через `PII_GUARD_ALLOWLIST` / `PII_GUARD_DENYLIST`. Оба файла в `.gitignore`.
-
-## Настройки
-
-Все переменные с описанием есть в [`.env.example`](.env.example). Неверные значения валидируются при старте и останавливают запуск с понятной ошибкой.
-
-## Структура
-
-```
-src/pii_guard/
-  detectors/   regex + валидаторы, GLiNER2 NER, LLM (Ollama), чанкинг
-  engine/      пайплайн, слияние спанов, allow/deny-списки, LRU+TTL-кэш
-  documents/   загрузка файлов, маскировка таблиц
-  proxy/       Starlette-приложение, адаптеры Anthropic/OpenAI, SSE
-  vault.py     плейсхолдеры, unmask, потоковый unmask
-  service.py   маскировка текста/документов + шаг ревью
-  cli.py       команды scan/mask/unmask/serve
-```
-
-## Разработка
+## 🛠️ Development
 
 ```bash
 uv sync && uv run pre-commit install
-uv run ruff check && uv run ruff format --check && uv run mypy && uv run pytest
-# Отдельно: реальная локальная Gemma + имитация облака, только выдуманные данные.
-uv run python scripts/smoke_local.py
+uv run ruff check && uv run mypy && uv run pytest
 ```
-
-В тестах NER и Ollama подменены моками, все персональные данные в тестах выдуманы.

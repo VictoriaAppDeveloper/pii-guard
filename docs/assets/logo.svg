@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="PII Guard logo">
+  <defs>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <!-- Face features are cut out of the head, so the shield gradient shows through -->
+    <mask id="face">
+      <rect width="128" height="128" fill="#FFFFFF"/>
+      <circle cx="52" cy="59" r="5" fill="#000000"/>
+      <circle cx="76" cy="59" r="5" fill="#000000"/>
+      <rect x="49" y="70" width="30" height="6" rx="3" fill="#000000"/>
+    </mask>
+  </defs>
+  <!-- Shield with rounded corners -->
+  <path d="M60 7.4 Q64 6 68 7.4 L108.5 21.8 Q112 23 112 26.7 V58 C112 90 91 112 66.5 121 Q64 122 61.5 121 C37 112 16 90 16 58 V26.7 Q16 23 19.5 21.8 Z" fill="url(#shield)"/>
+  <!-- Robot: antenna -->
+  <line x1="64" y1="36" x2="64" y2="44" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="64" cy="33" r="5" fill="#FFFFFF"/>
+  <!-- Robot: ears -->
+  <rect x="31" y="56" width="7" height="16" rx="3.5" fill="#FFFFFF"/>
+  <rect x="90" y="56" width="7" height="16" rx="3.5" fill="#FFFFFF"/>
+  <!-- Robot: head with eyes and a redaction-bar mouth cut out -->
+  <rect x="38" y="44" width="52" height="40" rx="11" fill="#FFFFFF" mask="url(#face)"/>
+</svg>
