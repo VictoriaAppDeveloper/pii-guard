@@ -12,7 +12,7 @@
   },
   "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
   "metric_scope": "Successful cases only; each gold fragment requires all occurrences. Exact boundaries ignore labels. Keep checks are sparse, not precision or F1.",
-  "model_dir": "/home/vi/pii-guard/.cache/pii-models/pii",
+  "model_dir": "./.cache/pii-models/pii",
   "timing_scope": "First scored case uses a fresh pipeline; neural detectors have already completed warmup. Cached lookup is retrieval only, not repeated inference; p95 uses nearest rank.",
   "warmup_load_seconds": 8.232639235000534,
   "schema_name": "sensitive-v1",

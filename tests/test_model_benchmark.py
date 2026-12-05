@@ -186,8 +186,8 @@ def test_preflight_error_written_as_failed_report(tmp_path: Path) -> None:
     output = tmp_path / "preflight.json"
     assert main(["--backend", "gliner2", "--cases", str(tmp_path / "missing.jsonl"), "--output", str(output)]) == 1
     report = json.loads(output.read_text())
-    assert report["error_scope"] == "preflight"
-    assert report["runtime_error"] == "ValueError"
+    assert report["report_format"] == "public-summary-v1"
+    assert report["runtime_failed"] is True
     assert "totals" not in report
 
 

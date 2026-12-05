@@ -4,6 +4,7 @@ import json
 import os
 import signal
 import socket
+import ssl
 import subprocess
 import sys
 import textwrap
@@ -89,6 +90,11 @@ def local_services(monkeypatch: pytest.MonkeyPatch) -> Iterator[LocalServices]:
     for key in list(os.environ):
         if key.startswith("PII_GUARD_"):
             monkeypatch.delenv(key)
+    # These fixtures own every HTTP endpoint; an inherited workstation proxy
+    # must not route fake provider traffic outside the local test servers.
+    for key in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY"):
+        monkeypatch.delenv(key, raising=False)
+        monkeypatch.delenv(key.lower(), raising=False)
     url = f"http://127.0.0.1:{server.server_port}"
     monkeypatch.setenv("PII_GUARD_OLLAMA_URL", url)
     monkeypatch.setenv("PII_GUARD_OPENAI_UPSTREAM", url)
@@ -179,7 +185,7 @@ def test_managed_launch_masks_requests_preserves_cwd_and_stops_proxy(
     assert EMAIL not in json.dumps(local_services.received)
     assert "[EMAIL_" in json.dumps(local_services.received)
     assert EMAIL in json.dumps(report["reply"])
-    with httpx.Client(trust_env=False, timeout=1) as client:
+    with httpx.Client(trust_env=False, timeout=1, verify=ssl.create_default_context()) as client:
         with pytest.raises(httpx.ConnectError):
             client.get(report["proxy"] + "/health")
         assert client.get(os.environ["PII_GUARD_OLLAMA_URL"] + "/api/version").status_code == 200
@@ -252,7 +258,10 @@ def test_sigterm_stops_agent_and_proxy(fake_agents: Path, local_services: LocalS
         assert process.returncode == 128 + signal.SIGTERM
         with pytest.raises(ProcessLookupError):
             os.kill(report["pid"], 0)
-        with httpx.Client(trust_env=False, timeout=1) as client, pytest.raises(httpx.ConnectError):
+        with (
+            httpx.Client(trust_env=False, timeout=1, verify=ssl.create_default_context()) as client,
+            pytest.raises(httpx.ConnectError),
+        ):
             client.get(report["proxy"] + "/health")
     finally:
         if process.poll() is None:

@@ -38,6 +38,10 @@ dev = [
     "types-openpyxl>=3.1.5.20261017",
 ]
 
+[tool.uv]
+# Security floor for the transitive locking library used by dev and NER tooling.
+constraint-dependencies = ["filelock>=4.3.3"]
+
 # CPU-only PyTorch: the default wheels bundle CUDA and weigh several GB.
 [[tool.uv.index]]
 name = "pytorch-cpu"
@@ -64,8 +68,11 @@ python_version = "3.11"
 files = ["src", "tests", "scripts"]
 
 [[tool.mypy.overrides]]
-# torch and peft come with the optional `ner` extra, which CI does not install.
-module = ["gliner2", "gliner2.*", "docx", "docx.*", "pypdf", "phonenumbers", "torch", "torch.*", "peft", "peft.*"]
+# Neural dependencies come with the optional `ner` extra, which CI does not install.
+module = [
+    "gliner2", "gliner2.*", "docx", "docx.*", "pypdf", "phonenumbers",
+    "torch", "torch.*", "peft", "peft.*", "safetensors.torch", "transformers",
+]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

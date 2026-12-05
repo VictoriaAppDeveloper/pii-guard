@@ -72,7 +72,7 @@
     }
   },
   "training_config": {
-    "output_dir": "/home/vi/pii-guard/.cache/pilot-v1-corrected-run",
+    "output_dir": "./.cache/pilot-v1-corrected-run",
     "num_epochs": 2,
     "max_steps": 180,
     "batch_size": 1,

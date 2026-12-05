@@ -168,7 +168,7 @@ timeout --signal=TERM --kill-after=10s 600s \
   --model-dir .cache/pii-models/multi \
   --train-file examples/train/pilot-v1/train.jsonl \
   --output-dir .cache/pilot-v1-corrected-run \
-  --report examples/eval/reports/pilot-v1-corrected-training.json \
+  --include-sensitive --report .cache/reports/pilot-v1-corrected-training.json \
   --max-steps 180
 ```
 
@@ -184,7 +184,7 @@ timeout --signal=TERM --kill-after=10s 600s \
   --backend gliner2 --model-dir .cache/pii-models/multi \
   --adapter-dir .cache/pilot-v1-corrected-run/final \
   --schema sensitive-v1 --cases examples/train/pilot-v1/test.jsonl \
-  --output examples/eval/reports/pilot-v1-test-adapter.json
+  --include-sensitive --output .cache/reports/pilot-v1-test-adapter.json
 ```
 
 Исходная точка сравнения запускается с теми же аргументами без

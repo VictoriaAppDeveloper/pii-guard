@@ -230,7 +230,7 @@ production-проходом по границам, меткам и оценка�
   --adapter-dir .cache/pilot-v1-corrected-run/final \
   --schema sensitive-v1 --composition dual-sensitive-v1 --threshold 0.35 \
   --cases examples/eval/dual-pass-test-v1.jsonl \
-  --output examples/eval/reports/dual-pass-test-dual-v1.json
+  --include-sensitive --output .cache/reports/dual-pass-test-dual-v1.json
 ```
 
 Для исходного сравнения убрать `--adapter-dir` и `--composition`, задать

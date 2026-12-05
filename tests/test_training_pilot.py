@@ -302,12 +302,6 @@ def test_fake_training_validates_before_trainer_and_reports_final(
     class Model:
         processor = SimpleNamespace(tokenizer="fake", token_pooling="first", word_splitter=splitter)
 
-        @classmethod
-        def from_pretrained(cls, path: str, **kwargs: object) -> Model:
-            assert events == ["offline"]
-            assert kwargs == {"local_files_only": True, "token": False}
-            return cls()
-
         def to(self, device: str) -> Model:
             assert device == "cpu"
             return self
@@ -352,7 +346,14 @@ def test_fake_training_validates_before_trainer_and_reports_final(
         "torch",
         SimpleNamespace(manual_seed=lambda seed: None, use_deterministic_algorithms=lambda enabled: None),
     )
-    monkeypatch.setitem(sys.modules, "gliner2", SimpleNamespace(GLiNER2=Model))
+    from pii_guard.detectors import model_loading
+
+    def load_local(path: str) -> Model:
+        assert events == ["offline"]
+        assert Path(path) == base.resolve()
+        return Model()
+
+    monkeypatch.setattr(model_loading, "load_local_model", load_local)
     monkeypatch.setitem(
         sys.modules, "gliner2.processor", SimpleNamespace(SamplingConfig=Sampling, SchemaTransformer=SimpleNamespace)
     )

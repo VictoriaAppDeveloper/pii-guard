@@ -1,10 +1,12 @@
 repos:
-  - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.1
-    hooks:
-      - id: gitleaks
   - repo: local
     hooks:
+      - id: gitleaks
+        name: Detect hardcoded secrets
+        entry: .cache/tools/gitleaks git --pre-commit --redact --staged --no-banner
+        language: system
+        pass_filenames: false
+        always_run: true
       - id: ruff-check
         name: ruff check
         entry: uv run ruff check

@@ -160,7 +160,7 @@ timeout --signal=TERM --kill-after=10s 1200s .venv/bin/python scripts/train_pilo
   --model-dir .cache/pii-models/multi \
   --train-file examples/train/repair-v1/boundary/train.jsonl \
   --output-dir .cache/repair-v1-boundary-restart-run --max-steps 480 \
-  --report examples/eval/reports/repair-v1-boundary-restart-training.json
+  --include-sensitive --report .cache/reports/repair-v1-boundary-restart-training.json
 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 \
 .venv/bin/python scripts/benchmark_models.py --backend gliner2 \
   --model-dir .cache/pii-models/multi --adapter-dir .cache/repair-v1-boundary-restart-run/final \

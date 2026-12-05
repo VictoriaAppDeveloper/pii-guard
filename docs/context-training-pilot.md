@@ -93,13 +93,13 @@ timeout --signal=TERM --kill-after=10s 900s .venv/bin/python scripts/train_pilot
   --model-dir .cache/pii-models/multi \
   --train-file examples/train/context-v2/train.jsonl \
   --output-dir .cache/context-v2-run --max-steps 288 \
-  --report examples/eval/reports/context-v2-training.json
+  --include-sensitive --report .cache/reports/context-v2-training.json
 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 \
 .venv/bin/python scripts/benchmark_models.py --backend gliner2 \
   --model-dir .cache/pii-models/multi --adapter-dir .cache/context-v2-run/final \
   --schema sensitive-v1 --threshold 0.35 \
   --cases examples/train/context-v2/test.jsonl \
-  --output examples/eval/reports/context-v2-test-new.json
+  --include-sensitive --output .cache/reports/context-v2-test-new.json
 ```
 
 Существующие результаты не перезаписываются: для повторного запуска

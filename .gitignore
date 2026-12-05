@@ -10,6 +10,16 @@ dist/
 # Vaults map placeholders back to real personal data: never commit them.
 .pii-vault.json
 *.vault.json
+vault.json
+
+# Local input, private reports, credentials and editor state.
+local-data/
+private-reports/
+*.key
+*.pem
+*.log
+!examples/sample.log
+.idea/
 
 # Local term lists may contain real names.
 allowlist.txt

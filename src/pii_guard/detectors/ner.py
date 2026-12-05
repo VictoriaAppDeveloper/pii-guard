@@ -16,6 +16,7 @@ from typing import Any
 
 from pii_guard.detectors.base import DetectorError
 from pii_guard.detectors.chunking import chunks, locate, shift
+from pii_guard.detectors.model_loading import load_local_model
 from pii_guard.types import Label, Span
 
 CHUNK_SIZE = 1200
@@ -110,20 +111,20 @@ class NerDetector:
 
     def _load(self) -> Any:
         if self._model is None:
-            try:
-                from gliner2 import GLiNER2
-            except ImportError as exc:
-                raise DetectorError("NER is enabled but the `ner` extra is not installed") from exc
+            base = load_local_model(self._model_name)
             if self._adapter_dir is None:
-                self._model = GLiNER2.from_pretrained(self._model_name)
+                self._model = base
             else:
-                from peft import PeftModel
+                try:
+                    from peft import PeftModel
 
-                base = GLiNER2.from_pretrained(self._model_name, local_files_only=True, token=False)
-                self._model = PeftModel.from_pretrained(
-                    base, str(self._adapter_dir), is_trainable=False, local_files_only=True, token=False
-                )
-                self._model.eval()
+                    adapted = PeftModel.from_pretrained(
+                        base, str(self._adapter_dir), is_trainable=False, local_files_only=True, token=False
+                    )
+                    adapted.eval()
+                except Exception as exc:
+                    raise DetectorError("NER could not load the native local adapter") from exc
+                self._model = adapted
         return self._model
 
     def detect(self, text: str) -> list[Span]:

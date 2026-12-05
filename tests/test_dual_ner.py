@@ -177,7 +177,7 @@ def test_only_one_base_load_and_adapter_attachment(
 
     def load(*args: object, **kwargs: object) -> FakeModel:
         loads.append(args)
-        assert kwargs == {"local_files_only": True, "token": False}
+        assert kwargs == {}
         return model
 
     def attach(*args: object, **kwargs: object) -> FakeModel:
@@ -186,7 +186,7 @@ def test_only_one_base_load_and_adapter_attachment(
         assert kwargs == {"is_trainable": False, "local_files_only": True, "token": False}
         return model
 
-    monkeypatch.setitem(sys.modules, "gliner2", SimpleNamespace(GLiNER2=SimpleNamespace(from_pretrained=load)))
+    monkeypatch.setattr("pii_guard.detectors.ner.load_local_model", load)
     monkeypatch.setitem(sys.modules, "peft", SimpleNamespace(PeftModel=SimpleNamespace(from_pretrained=attach)))
     detector._model = None
     detector.detect("Mira has fake flu")
@@ -245,7 +245,7 @@ def test_name_completion_preserves_propagated_first_and_last_names_after_fake_pe
         loads.append("adapter")
         return model
 
-    monkeypatch.setitem(sys.modules, "gliner2", SimpleNamespace(GLiNER2=SimpleNamespace(from_pretrained=load)))
+    monkeypatch.setattr("pii_guard.detectors.ner.load_local_model", load)
     monkeypatch.setitem(sys.modules, "peft", SimpleNamespace(PeftModel=SimpleNamespace(from_pretrained=attach)))
     detector._model = None
     detector._regex_enabled = regex_enabled

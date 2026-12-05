@@ -67,7 +67,7 @@ Precision/F1 не вычисляются: результаты `keep` не оз�
 .venv/bin/python scripts/benchmark_models.py \
   --backend gliner2 --model-dir .cache/pii-models/pii \
   --schema sensitive-v1 --cases examples/eval/sensitive-schema-test-v1.jsonl \
-  --output examples/eval/reports/sensitive-schema-test-v1-pii-sensitive.json
+  --include-sensitive --output .cache/reports/sensitive-schema-test-v1-pii-sensitive.json
 ```
 
 Для контроля повторить с `--schema production`, а затем с каталогом

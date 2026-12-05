@@ -185,8 +185,8 @@
 Команды повторения прогонов без чувствительного прохода:
 
 ```bash
-.venv/bin/python scripts/audit_synthetic.py --llm --no-sensitive --output examples/eval/reports/2026-11-14-llm-no-sensitive.json
-.venv/bin/python scripts/audit_synthetic.py --llm --no-sensitive --cases examples/eval/holdout.jsonl --output examples/eval/reports/2026-11-14-llm-holdout-no-sensitive.json
+.venv/bin/python scripts/audit_synthetic.py --llm --no-sensitive --include-sensitive --output .cache/reports/2026-11-14-llm-no-sensitive.json
+.venv/bin/python scripts/audit_synthetic.py --llm --no-sensitive --cases examples/eval/holdout.jsonl --include-sensitive --output .cache/reports/2026-11-14-llm-holdout-no-sensitive.json
 ```
 
 Код 1 у аудита ожидаем при пропусках или лишних масках; он не мешает созданию
@@ -194,8 +194,8 @@
 Сравнение выполняется полностью офлайн:
 
 ```bash
-.venv/bin/python scripts/compare_audits.py examples/eval/reports/2026-11-14-llm-no-sensitive.json examples/eval/reports/2026-11-14-llm-followup.json
-.venv/bin/python scripts/compare_audits.py examples/eval/reports/2026-11-14-llm-holdout-no-sensitive.json examples/eval/reports/2026-11-14-llm-holdout.json
+.venv/bin/python scripts/compare_audits.py .cache/reports/2026-11-14-llm-no-sensitive.json .cache/reports/2026-11-14-llm-followup.json
+.venv/bin/python scripts/compare_audits.py .cache/reports/2026-11-14-llm-holdout-no-sensitive.json .cache/reports/2026-11-14-llm-holdout.json
 ```
 
 Первый аргумент — отчёт без чувствительного прохода, второй — с ним.
@@ -216,10 +216,10 @@
 ## Повторный запуск
 
 ```bash
-.venv/bin/python scripts/audit_synthetic.py --output examples/eval/reports/2026-11-14-regex-followup.json
-.venv/bin/python scripts/audit_synthetic.py --cases examples/eval/holdout.jsonl --output examples/eval/reports/2026-11-14-regex-holdout.json
-.venv/bin/python scripts/audit_synthetic.py --llm --output examples/eval/reports/2026-11-14-llm-followup.json
-.venv/bin/python scripts/audit_synthetic.py --llm --cases examples/eval/holdout.jsonl --output examples/eval/reports/2026-11-14-llm-holdout.json
+.venv/bin/python scripts/audit_synthetic.py --include-sensitive --output .cache/reports/2026-11-14-regex-followup.json
+.venv/bin/python scripts/audit_synthetic.py --cases examples/eval/holdout.jsonl --include-sensitive --output .cache/reports/2026-11-14-regex-holdout.json
+.venv/bin/python scripts/audit_synthetic.py --llm --include-sensitive --output .cache/reports/2026-11-14-llm-followup.json
+.venv/bin/python scripts/audit_synthetic.py --llm --cases examples/eval/holdout.jsonl --include-sensitive --output .cache/reports/2026-11-14-llm-holdout.json
 .venv/bin/pytest -q
 .venv/bin/ruff check
 .venv/bin/ruff format --check

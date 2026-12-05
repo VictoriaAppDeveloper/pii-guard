@@ -14,7 +14,7 @@
     ],
     "metadata_sha256": "8f00da24b23e3c5113083d68849fb5ea6527b6e065a27f81795e2de2d151ca6f"
   },
-  "adapter_dir": "/home/vi/pii-guard/.cache/repair-v1-run/final",
+  "adapter_dir": "./.cache/repair-v1-run/final",
   "adapter_fingerprints_sha256": {
     "adapter_config.json": "ba89edba7924f1039d0e1d03129ac69b516157bac519a5d51d12743128019fb3",
     "adapter_model.safetensors": "2de05e6a27a0a4b4b0a02acf8699e471038a47919e7b59a7a6c2694c9c691e19"
@@ -31,7 +31,7 @@
   },
   "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
   "metric_scope": "Successful cases only; each gold fragment requires all occurrences. Exact boundaries ignore labels. Keep checks are sparse, not precision or F1.",
-  "model_dir": "/home/vi/pii-guard/.cache/pii-models/multi",
+  "model_dir": "./.cache/pii-models/multi",
   "timing_scope": "First scored case uses a fresh pipeline; neural detectors have already completed warmup. Cached lookup is retrieval only, not repeated inference; p95 uses nearest rank.",
   "warmup_load_seconds": 20.771262337992084,
   "shared_model": true,

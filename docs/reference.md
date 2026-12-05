@@ -111,6 +111,23 @@ PII_GUARD_LLM=1 uv run pii-guard serve              # http://127.0.0.1:8787
 
 ## Quality evaluation
 
+Benchmark, synthetic audit and training CLI reports contain aggregate metrics by default.
+Detailed output requires `--include-sensitive` and a destination under `.cache/` or
+`private-reports/`; files use owner-only permissions. Details can contain original values,
+case IDs and local paths. Never publish them for real documents. Report comparison requires
+these private detailed inputs; its output is aggregate unless explicitly saved with that flag.
+
+NER inference requires a complete local native DeBERTa GLiNER2 snapshot with safetensors.
+Known model IDs use only the pinned project cache, prepared explicitly with
+`uv run python scripts/download_benchmark_models.py --model pii`. Other models require a
+local path in `PII_GUARD_NER_MODEL`; custom architectures and dynamic Python mappings are refused.
+
+Explicit sensitive string fields remain masked inside structured tool arguments and metadata.
+Sensitive numeric fields return 422 before upstream, preserving JSON type safety; malformed JSON
+function arguments return 400. Ordinary numeric fields, booleans and null retain their types.
+Schemas that reference a shared definition from a sensitive property return 422 because
+the referenced defaults/examples cannot safely inherit that property's privacy context.
+
 Research notes (in Russian):
 
 - [Compact local model benchmark on RU/EN/PL](local-model-benchmark.md): a new synthetic set, offline benchmark, mask boundary and resource metrics.

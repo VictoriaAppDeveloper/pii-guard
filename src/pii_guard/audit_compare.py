@@ -94,6 +94,8 @@ def compare_audits(before: Path, after: Path) -> dict[str, object]:
     containing real personal data or credentials.
     """
     off, on = (_object(json.loads(path.read_text(encoding="utf-8"))) for path in (before, after))
+    if any(report.get("report_format") == "public-summary-v1" for report in (off, on)):
+        raise ValueError("Comparison requires detailed local reports generated with --include-sensitive")
     if off["mode"] != "regex+llm" or on["mode"] != "regex+llm":
         raise ValueError("Both reports must include the LLM")
     if _text(off["corpus_sha256"]) != _text(on["corpus_sha256"]):
