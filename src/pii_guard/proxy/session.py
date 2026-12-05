@@ -8,8 +8,17 @@ from collections import Counter
 from typing import Any
 
 from pii_guard.engine.pipeline import Pipeline
+from pii_guard.proxy.structured import (
+    SCHEMA_FIELDS,
+    SCHEMA_LINKS,
+    SCHEMA_MAPS,
+    SCHEMA_REFERENCES,
+    SPECIFICATION_FIELDS,
+    SPECIFICATION_WRAPPERS,
+    field_label,
+)
 from pii_guard.service import mask_all, resolve
-from pii_guard.types import Decision, Finding
+from pii_guard.types import Decision, Finding, Label
 from pii_guard.vault import Vault
 
 MAX_REPORTED = 20
@@ -99,20 +108,96 @@ class MaskSession:
         self.labels.update(f.label.value for f in findings if f.decision is Decision.MASK)
         return self.vault.mask(value, findings, include_review=False)
 
-    def values(self, obj: Any) -> Any:
-        """Mask user data, including dictionary keys that can themselves contain PII."""
+    def values(self, obj: Any, label: Label | None = None) -> Any:
+        """Mask data with explicit field context; never coerce ordinary scalar types."""
+        if isinstance(obj, str):
+            if label is not None and obj:
+                self.labels[label.value] += 1
+                return self.vault.placeholder(obj, label.value)
+            return self.text(obj)
+        if isinstance(obj, list):
+            return [self.values(v, label) for v in obj]
+        if isinstance(obj, dict):
+            result = {}
+            for key, value in obj.items():
+                if not isinstance(key, str):
+                    raise InvalidRequestError("Expected string object keys")
+                result[self.text(key)] = self.values(value, label or field_label(key))
+            return result
+        if label is not None and isinstance(obj, (int, float)) and not isinstance(obj, bool):
+            # A string token would violate numeric tool schemas, and existing
+            # stream restoration cannot restore its original JSON scalar type.
+            raise UnsupportedContentError("Sensitive numeric fields cannot be safely represented upstream")
+        return obj
+
+    def specifications(self, obj: Any) -> Any:
+        """Inspect protocol tool/format declarations separately from user data."""
+        if isinstance(obj, list):
+            return [self.specifications(value) for value in obj]
+        if not isinstance(obj, dict):
+            return self.values(obj)
+        result = {}
+        for key, value in obj.items():
+            if key in SCHEMA_FIELDS:
+                result[self.text(key)] = self._schema(value)
+            elif key in SPECIFICATION_WRAPPERS:
+                result[self.text(key)] = self.specifications(value)
+            else:
+                result[self.text(key)] = self.values(value, field_label(key))
+        return result
+
+    def _schema(self, obj: Any, label: Label | None = None) -> Any:
+        """Inspect schema prose/data while keeping property and enum references stable."""
+        if isinstance(obj, list):
+            return [self._schema(value, label) for value in obj]
+        if not isinstance(obj, dict):
+            return self.values(obj, label)
+        if label is not None and obj.keys() & SCHEMA_LINKS:
+            # A shared definition may contain defaults/examples that need this
+            # property's privacy context. Do not forward it without resolving it.
+            raise UnsupportedContentError("Sensitive referenced schemas cannot be safely inspected")
+        if not obj.keys() & (SCHEMA_REFERENCES | SCHEMA_MAPS | {"items", "allOf", "anyOf", "oneOf", "not"}):
+            return self.values(obj, label)
+        result = {}
+        for key, value in obj.items():
+            if key in {"enum", "const", "default", "examples", "example"}:
+                result[key] = self.values(value, label)
+            elif key in SCHEMA_REFERENCES:
+                result[key] = self._schema_references(value)
+            elif key in SCHEMA_MAPS:
+                mapping = object_value(value)
+                result[key] = {}
+                for name, schema in mapping.items():
+                    result[key][self.text(name)] = (
+                        self._schema_references(schema)
+                        if key == "dependencies" and isinstance(schema, list)
+                        else self._schema(schema, (label or field_label(name)) if key == "properties" else None)
+                    )
+            elif isinstance(value, (dict, list)):
+                result[key] = self._schema(value, label or field_label(key))
+            else:
+                result[key] = self.values(value, field_label(key))
+        return result
+
+    def _schema_references(self, obj: Any) -> Any:
+        """Scan schema names/references without treating names as user-data fields."""
         if isinstance(obj, str):
             return self.text(obj)
         if isinstance(obj, list):
-            return [self.values(v) for v in obj]
+            return [self._schema_references(value) for value in obj]
         if isinstance(obj, dict):
-            return {self.text(k): self.values(v) for k, v in obj.items()}
+            return {self.text(key): self._schema_references(value) for key, value in obj.items()}
         return obj
 
     def fields(self, obj: dict[str, Any], handled: set[str]) -> None:
         """Inspect remaining request fields, preserving protocol field names."""
         for key in obj.keys() - handled:
-            obj[key] = self.values(obj[key])
+            if key in SCHEMA_FIELDS:
+                obj[key] = self._schema(obj[key])
+            elif key in SPECIFICATION_FIELDS:
+                obj[key] = self.specifications(obj[key])
+            else:
+                obj[key] = self.values(obj[key], field_label(key))
 
     def signed_text(self, value: str) -> None:
         """Signed plaintext cannot be changed: refuse it if masking is needed."""
@@ -124,7 +209,7 @@ class MaskSession:
         try:
             parsed = json.loads(raw)
         except ValueError:
-            return self.text(raw)
+            raise InvalidRequestError("Expected valid JSON function arguments") from None
         return json.dumps(self.values(parsed), ensure_ascii=False)
 
     def binary(self, kind: str) -> None:

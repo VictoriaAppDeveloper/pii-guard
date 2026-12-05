@@ -93,11 +93,9 @@ def test_local_native_adapter_loads_on_base_before_inference(tmp_path: Path, mon
     events: list[tuple[str, object, dict[str, object]]] = []
     fake = FakeModel()
 
-    class Loader:
-        @staticmethod
-        def from_pretrained(path: str, **kwargs: object) -> FakeModel:
-            events.append(("base", path, kwargs))
-            return fake
+    def load_base(path: str) -> FakeModel:
+        events.append(("base", path, {}))
+        return fake
 
     class Adapter:
         @staticmethod
@@ -106,12 +104,12 @@ def test_local_native_adapter_loads_on_base_before_inference(tmp_path: Path, mon
             events.append(("adapter", path, kwargs))
             return SimpleNamespace(extract_entities=fake.extract_entities, eval=lambda: None)
 
-    monkeypatch.setitem(sys.modules, "gliner2", SimpleNamespace(GLiNER2=Loader))
+    monkeypatch.setattr("pii_guard.detectors.ner.load_local_model", load_base)
     monkeypatch.setitem(sys.modules, "peft", SimpleNamespace(PeftModel=Adapter))
     detector = NerDetector(str(base), 0.35, adapter_dir=adapter)
     detector.detect("Mira has fictional flu.")
     assert events == [
-        ("base", str(base), {"local_files_only": True, "token": False}),
+        ("base", str(base), {}),
         ("adapter", str(adapter.resolve()), {"is_trainable": False, "local_files_only": True, "token": False}),
     ]
 

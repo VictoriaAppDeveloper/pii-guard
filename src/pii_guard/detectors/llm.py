@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+import ssl
 import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
@@ -159,7 +160,11 @@ class LlmDetector:
     ) -> None:
         self._model = model
         self._client = httpx.Client(
-            base_url=base_url, timeout=httpx.Timeout(timeout_s, connect=5.0), transport=transport, trust_env=False
+            base_url=base_url,
+            timeout=httpx.Timeout(timeout_s, connect=5.0),
+            transport=transport,
+            trust_env=False,
+            verify=ssl.create_default_context(),
         )
         self._pool = ThreadPoolExecutor(max_workers=parallel, thread_name_prefix="pii-llm")
         self._schema = response_schema(reasons)

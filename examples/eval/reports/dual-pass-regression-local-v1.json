@@ -1,7 +1,7 @@
 {
   "backend": "gliner2",
   "composition": "dual-sensitive-v1",
-  "adapter_dir": "/home/vi/pii-guard/.cache/pilot-v1-corrected-run/final",
+  "adapter_dir": "./.cache/pilot-v1-corrected-run/final",
   "adapter_fingerprints_sha256": {
     "adapter_config.json": "f68c55bc1e27737df1b589c889a80dac79760bf79271a72d8940bb454acdeb9a",
     "adapter_model.safetensors": "6bea039e538895c6369e0240c96ae241b21834f92331afe6ccc4218102c8cd6d"
@@ -18,7 +18,7 @@
   },
   "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
   "metric_scope": "Successful cases only; each gold fragment requires all occurrences. Exact boundaries ignore labels. Keep checks are sparse, not precision or F1.",
-  "model_dir": "/home/vi/pii-guard/.cache/pii-models/multi",
+  "model_dir": "./.cache/pii-models/multi",
   "timing_scope": "First scored case uses a fresh pipeline; neural detectors have already completed warmup. Cached lookup is retrieval only, not repeated inference; p95 uses nearest rank.",
   "warmup_load_seconds": 15.455247739999322,
   "shared_model": true,

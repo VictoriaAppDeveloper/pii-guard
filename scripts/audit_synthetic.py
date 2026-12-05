@@ -21,6 +21,7 @@ from pii_guard.config import DEFAULT_OLLAMA_MODEL, DEFAULT_OLLAMA_URL, Settings
 from pii_guard.detectors.llm import LlmDetector
 from pii_guard.engine.pipeline import Pipeline
 from pii_guard.evaluation import Case, evaluate, load_cases
+from pii_guard.reporting import validate_report_path, write_report
 from pii_guard.service import mask_text
 from pii_guard.types import Decision
 from pii_guard.vault import Vault
@@ -127,10 +128,11 @@ def main() -> int:
     parser.add_argument("--model", default=DEFAULT_OLLAMA_MODEL, help="installed local Ollama model")
     parser.add_argument("--no-sensitive", action="store_true", help="measure the original identity-only LLM pass")
     parser.add_argument("--output", type=Path, required=True, help="JSON report, containing only synthetic data")
+    parser.add_argument("--include-sensitive", action="store_true", help="write private details under .cache/ only")
     args = parser.parse_args()
+    validate_report_path(args.output, args.include_sensitive)
     report = run(args.llm, args.cases, args.model, not args.no_sensitive)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_report(report, args.output, include_sensitive=args.include_sensitive)
     print(json.dumps(report["totals"], ensure_ascii=False))
     return int(any(report["totals"][key] for key in ("leaks", "overmasked", "errors", "roundtrip_failures")))
 

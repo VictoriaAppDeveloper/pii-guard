@@ -28,7 +28,7 @@
     "adapter_model.safetensors": "6bea039e538895c6369e0240c96ae241b21834f92331afe6ccc4218102c8cd6d"
   },
   "training_options": {
-    "output_dir": "/home/vi/pii-guard/.cache/repair-v1-boundary-run",
+    "output_dir": "./.cache/repair-v1-boundary-run",
     "num_epochs": 2,
     "max_steps": 480,
     "batch_size": 1,

@@ -859,13 +859,13 @@
     "torch": "2.15.0+cpu",
     "peft": "0.21.2"
   },
-  "base_dir": "/home/vi/pii-guard/.cache/pii-models/multi",
+  "base_dir": "./.cache/pii-models/multi",
   "base_fingerprints_sha256": {
     "config.json": "7449d789b1be1423ce23549c02cc9bd87410d0fdf525a5468dcff4f0341f2986",
     "model.safetensors": "7d982cda9e478d98933854a976f777e75732bce6d9fa54c3ee243562b804b627",
     "tokenizer.json": "a1c7ccb287623cccb7c03150953b6d2a09dd95122933393c9151c3a60095c97e"
   },
-  "train_file": "/home/vi/pii-guard/examples/train/pilot-v1/train.jsonl",
+  "train_file": "./examples/train/pilot-v1/train.jsonl",
   "train_sha256": "d9ba26a2bc298e0a48316fcd7928347e29dda7f66a38498b08413f2f6e8601b6",
   "train_records": 144,
   "selected_records": 2,
@@ -899,7 +899,7 @@
     "unit": "bytes",
     "scope": "process lifetime high-water mark"
   },
-  "adapter_dir": "/home/vi/pii-guard/.cache/pilot-v1-corrected-smoke/final",
+  "adapter_dir": "./.cache/pilot-v1-corrected-smoke/final",
   "adapter_fingerprints_sha256": {
     "README.md": "3b6f79e31135bceda43785a52df89320ee00445d46846d3220bcfaa2be278989",
     "adapter_config.json": "bb4dea6373d17cbb355e15360d6d8ee41f87773008eb717c7ce46f4d3936e450",

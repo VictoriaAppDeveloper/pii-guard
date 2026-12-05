@@ -78,7 +78,7 @@ API проверен в [исходниках версии GLiNER2 2.1.0](https:
 ```bash
 .venv/bin/python scripts/benchmark_models.py \
   --backend regex --cases examples/eval/local-models-v1.jsonl \
-  --output examples/eval/reports/local-models-v1-regex.json
+  --include-sensitive --output .cache/reports/local-models-v1-regex.json
 ```
 
 Следующие две команды требуют сетевой загрузки зависимостей и весов.
@@ -108,11 +108,11 @@ UV_CACHE_DIR="$PWD/.cache/uv" uv sync --locked --inexact --extra ner
 .venv/bin/python scripts/benchmark_models.py \
   --backend gliner2 --model-dir .cache/pii-models/multi \
   --cases examples/eval/local-models-v1.jsonl \
-  --output examples/eval/reports/local-models-v1-multi.json
+  --include-sensitive --output .cache/reports/local-models-v1-multi.json
 .venv/bin/python scripts/benchmark_models.py \
   --backend gliner2 --model-dir .cache/pii-models/pii \
   --cases examples/eval/local-models-v1.jsonl \
-  --output examples/eval/reports/local-models-v1-pii.json
+  --include-sensitive --output .cache/reports/local-models-v1-pii.json
 ```
 
 Повторить те же команды для `adversarial.jsonl` и `holdout.jsonl`, меняя

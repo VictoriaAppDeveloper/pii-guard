@@ -98,7 +98,7 @@ def _item(item: dict[str, Any], s: MaskSession, index: int) -> None:
     elif kind == "additional_tools":
         # Responses Lite moves tool declarations into input history. Inspect names,
         # descriptions, nested namespaces and schemas just like top-level tools.
-        item["tools"] = s.values(object_list(item.get("tools")))
+        item["tools"] = s.specifications(object_list(item.get("tools")))
         handled.add("tools")
     elif kind == "configuration_update":
         reasoning = object_value(item.get("reasoning"))

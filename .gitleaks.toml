@@ -1,9 +1,88 @@
 [extend]
 useDefault = true
 
+# Exact reviewed synthetic fixtures and public fingerprints, including historical reports.
+# New values in tests and examples remain subject to every default rule.
+
 [[allowlists]]
-description = "Fabricated secrets in tests and examples exist to exercise the detectors"
-paths = [
-  '''^tests/''',
-  '''^examples/''',
+description = "Exact reviewed aws-access-token fixtures"
+condition = "AND"
+targetRules = ["aws-access-token"]
+paths = ["^tests/", "^examples/", "^\\.gitleaks\\.toml$"]
+regexTarget = "secret"
+regexes = [
+  "^AKIAABCDEFGHIJKLMNOP$",
+]
+
+[[allowlists]]
+description = "Exact reviewed generic-api-key fixtures"
+condition = "AND"
+targetRules = ["generic-api-key"]
+paths = ["^tests/", "^examples/", "^\\.gitleaks\\.toml$"]
+regexTarget = "secret"
+regexes = [
+  "^a1c7ccb287623cccb7c03150953b6d2a09dd95122933393c9151c3a60095c97e$",
+  "^b1fbef7d737751c355f81cde89d02b721ed94bd6e17a209401f1de83f40173e0$",
+  "^c7a1982079b16ecba417945334ca2d05ccff26436015db1decc39513a8b432fd$",
+  "^d83c4fcae163c699490ea84c680613dbbfffc7a5509f3b693cd0a4613073bc64$",
+  "^f6df10ec83bea993035b2dd7c39345a3d4fcf23421c2adb6cb4ffc1e6d1bc4b5$",
+  "^interleaved-thinking-2025-05-14$",
+]
+
+[[allowlists]]
+description = "Exact reviewed gitlab-pat fixtures"
+condition = "AND"
+targetRules = ["gitlab-pat"]
+paths = ["^tests/", "^examples/", "^\\.gitleaks\\.toml$"]
+regexTarget = "secret"
+regexes = [
+  "^glpat-FakeOnlyFakeOnlyFake$",
+]
+
+[[allowlists]]
+description = "Exact reviewed jwt fixtures"
+condition = "AND"
+targetRules = ["jwt"]
+paths = ["^tests/", "^examples/", "^\\.gitleaks\\.toml$"]
+regexTarget = "secret"
+regexes = [
+  "^eyJhbGciOiJIUzI1NiJ9\\.eyJzdWIiOiIxMjM0NTY3ODkwIn0\\.c2lnbmF0dXJlLWZha2U$",
+  "^eyJhbGciOiJIUzI1NiJ9\\.eyJzdWIiOiJmYWtlLXVzZXIifQ\\.ZmFrZS1zaWduYXR1cmU$",
+  "^eyJhbGciOiJIUzI1NiJ9\\.eyJzdWIiOiJmYWtlLXVzZXIifQ\\.ZmFrZS1zaWduYXR1cmU\\\\n$",
+]
+
+[[allowlists]]
+description = "Exact reviewed private-key fixtures"
+condition = "AND"
+targetRules = ["private-key"]
+paths = ["^tests/", "^examples/", "^\\.gitleaks\\.toml$"]
+regexTarget = "secret"
+regexes = [
+  "^-----BEGIN OPENSSH PRIVATE KEY-----\\\\nRmFrZSBvbmx5LCBub3QgYSBrZXk=\\\\nTask: summarize the request\\.\", \"pii\": \\[\\{\"label\": \"SECRET\", \"text\": \"-----BEGIN OPENSSH PRIVATE KEY-----$",
+  "^-----BEGIN PRIVATE KEY-----\\\\nRmFrZSBvbmx5LCBub3QgYSBrZXk=\\\\n-----END PRIVATE KEY-----\",\n          \"label\": \"SECRET\",\n          \"score\": 1\\.0,\n          \"sources\": \\[\n            \"regex\"\n          \\]\n        \\}\n      \\],\n      \"group\": \"secrets\"\n    \\},\n    \\{\n      \"id\": \"secrets/private-key-truncated\",\n      \"expected\": 1,\n      \"masked\": 0,\n      \"keep_total\": 1,\n      \"leaks\": \\[\n        \\{\n          \"label\": \"SECRET\",\n          \"text\": \"-----BEGIN OPENSSH PRIVATE KEY-----$",
+  "^-----BEGIN PRIVATE KEY-----\\\\nRmFrZSBvbmx5LCBub3QgYSBrZXk=\\\\n-----END PRIVATE KEY-----\",\n          \"label\": \"SECRET\",\n          \"score\": 1\\.0,\n          \"sources\": \\[\n            \"regex\"\n          \\]\n        \\}\n      \\],\n      \"group\": \"secrets\"\n    \\},\n    \\{\n      \"id\": \"secrets/private-key-truncated\",\n      \"expected\": 1,\n      \"masked\": 1,\n      \"keep_total\": 1,\n      \"leaks\": \\[\\],\n      \"overmasked\": \\[\\],\n      \"unlocated\": \\[\\],\n      \"roundtrip_ok\": true,\n      \"seconds\": 0\\.0004,\n      \"output\": \"\\[SECRET_086c252f502612c9\\]\\\\nTask: summarize the request\\.\",\n      \"findings\": \\[\n        \\{\n          \"text\": \"-----BEGIN OPENSSH PRIVATE KEY-----$",
+  "^-----BEGIN PRIVATE KEY-----\\\\nRmFrZSBvbmx5LCBub3QgYSBrZXk=\\\\n-----END PRIVATE KEY-----\",\n          \"label\": \"SECRET\",\n          \"score\": 1\\.0,\n          \"sources\": \\[\n            \"regex\"\n          \\]\n        \\}\n      \\],\n      \"group\": \"secrets\"\n    \\},\n    \\{\n      \"id\": \"secrets/private-key-truncated\",\n      \"expected\": 1,\n      \"masked\": 1,\n      \"keep_total\": 1,\n      \"leaks\": \\[\\],\n      \"overmasked\": \\[\\],\n      \"unlocated\": \\[\\],\n      \"roundtrip_ok\": true,\n      \"seconds\": 0\\.1002,\n      \"output\": \"\\[SECRET_c193d8056d2f02c6\\]\\\\nTask: summarize the request\\.\",\n      \"findings\": \\[\n        \\{\n          \"text\": \"-----BEGIN OPENSSH PRIVATE KEY-----$",
+  "^-----BEGIN PRIVATE KEY-----\\\\nRmFrZSBvbmx5LCBub3QgYSBrZXk=\\\\n-----END PRIVATE KEY-----\",\n          \"label\": \"SECRET\",\n          \"score\": 1\\.0,\n          \"sources\": \\[\n            \"regex\"\n          \\]\n        \\}\n      \\],\n      \"group\": \"secrets\"\n    \\},\n    \\{\n      \"id\": \"secrets/private-key-truncated\",\n      \"expected\": 1,\n      \"masked\": 1,\n      \"keep_total\": 1,\n      \"leaks\": \\[\\],\n      \"overmasked\": \\[\\],\n      \"unlocated\": \\[\\],\n      \"roundtrip_ok\": true,\n      \"seconds\": 0\\.1996,\n      \"output\": \"\\[SECRET_88473dbd89bcaa0f\\]\\\\nTask: summarize the request\\.\",\n      \"findings\": \\[\n        \\{\n          \"text\": \"-----BEGIN OPENSSH PRIVATE KEY-----$",
+  "^-----BEGIN PRIVATE KEY-----\\\\nRmFrZSBvbmx5LCBub3QgYSBrZXk=\\\\n-----END PRIVATE KEY-----\\\\nTask: summarize the request\\.\", \"pii\": \\[\\{\"label\": \"SECRET\", \"text\": \"-----BEGIN PRIVATE KEY-----$",
+]
+
+[[allowlists]]
+description = "Exact reviewed slack-bot-token fixtures"
+condition = "AND"
+targetRules = ["slack-bot-token"]
+paths = ["^tests/", "^examples/", "^\\.gitleaks\\.toml$"]
+regexTarget = "secret"
+regexes = [
+  "^xoxb-0000000000-1111111111-FakeOnly$",
+]
+
+[[allowlists]]
+description = "Exact reviewed stripe-access-token fixtures"
+condition = "AND"
+targetRules = ["stripe-access-token"]
+paths = ["^tests/", "^examples/", "^\\.gitleaks\\.toml$"]
+regexTarget = "secret"
+regexes = [
+  "^sk_live_51HxFakeFakeFakeFake00$",
+  "^sk_test_FakeOnlyFakeOnlyFakeOnlyFakeOnly$",
 ]

@@ -9,6 +9,7 @@ import shlex
 import shutil
 import signal
 import socket
+import ssl
 import subprocess
 import sys
 import time
@@ -123,7 +124,8 @@ def local_ollama(settings: Settings) -> Iterator[None]:
     """Reuse an existing service; shut down only an Ollama started by this launcher."""
     process = None
     try:
-        with httpx.Client(timeout=2.0, trust_env=False) as client:
+        # Use the OS trust store while keeping proxy environment variables disabled.
+        with httpx.Client(timeout=2.0, trust_env=False, verify=ssl.create_default_context()) as client:
             if not _ollama_running(client, settings.ollama_url):
                 executable = shutil.which("ollama")
                 if executable is None or settings.ollama_url != DEFAULT_OLLAMA_URL:
@@ -179,7 +181,7 @@ def _warm_model(settings: Settings) -> None:
 
 def _wait_proxy(process: subprocess.Popen[bytes], url: str) -> None:
     deadline = time.monotonic() + STARTUP_TIMEOUT_S
-    with httpx.Client(timeout=0.5, trust_env=False) as client:
+    with httpx.Client(timeout=0.5, trust_env=False, verify=ssl.create_default_context()) as client:
         while time.monotonic() < deadline:
             if process.poll() is not None:
                 break

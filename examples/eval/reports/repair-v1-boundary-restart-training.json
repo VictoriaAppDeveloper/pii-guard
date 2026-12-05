@@ -1721,13 +1721,13 @@
     "torch": "2.15.0+cpu",
     "peft": "0.21.2"
   },
-  "base_dir": "/home/vi/pii-guard/.cache/pii-models/multi",
+  "base_dir": "./.cache/pii-models/multi",
   "base_fingerprints_sha256": {
     "config.json": "7449d789b1be1423ce23549c02cc9bd87410d0fdf525a5468dcff4f0341f2986",
     "model.safetensors": "7d982cda9e478d98933854a976f777e75732bce6d9fa54c3ee243562b804b627",
     "tokenizer.json": "a1c7ccb287623cccb7c03150953b6d2a09dd95122933393c9151c3a60095c97e"
   },
-  "train_file": "/home/vi/pii-guard/examples/train/repair-v1/boundary/train.jsonl",
+  "train_file": "./examples/train/repair-v1/boundary/train.jsonl",
   "train_sha256": "19de5d4c6fabfea3c8cd98a24868600f92fd0d000df95d014055de563072eb97",
   "train_records": 312,
   "selected_records": 312,
@@ -2290,7 +2290,7 @@
     "unit": "bytes",
     "scope": "process lifetime high-water mark"
   },
-  "adapter_dir": "/home/vi/pii-guard/.cache/repair-v1-boundary-restart-run/final",
+  "adapter_dir": "./.cache/repair-v1-boundary-restart-run/final",
   "adapter_fingerprints_sha256": {
     "README.md": "3b6f79e31135bceda43785a52df89320ee00445d46846d3220bcfaa2be278989",
     "adapter_config.json": "9226200457353a4e8bfbc8f7429fc22f3d4c11ba1f080bcf0647bd4890e9625c",

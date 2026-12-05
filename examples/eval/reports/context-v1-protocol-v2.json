@@ -92,7 +92,7 @@
     }
   },
   "training_options": {
-    "output_dir": "/home/vi/pii-guard/.cache/context-v1-run",
+    "output_dir": "./.cache/context-v1-run",
     "num_epochs": 1,
     "max_steps": 288,
     "batch_size": 1,

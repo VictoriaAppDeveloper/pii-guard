@@ -9,7 +9,7 @@
 <p>
   <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+">
   <img src="https://img.shields.io/badge/platform-Linux-555?style=flat-square" alt="Linux">
-  <img src="https://img.shields.io/badge/tests-749%20passing-2EA44F?style=flat-square" alt="749 тестов проходят">
+  <img src="https://img.shields.io/badge/tests-872%20passing-2EA44F?style=flat-square" alt="872 тестов проходят">
   <img src="https://img.shields.io/badge/mypy-strict-1F5082?style=flat-square" alt="mypy strict">
   <img src="https://img.shields.io/badge/runs-100%25%20local-6366F1?style=flat-square" alt="Работает полностью локально">
 </p>
@@ -73,7 +73,9 @@ cat answer.txt | ./pii unmask -          # вернуть значения в о
 PII_GUARD_LLM=1 ./pii serve              # прокси на http://127.0.0.1:8787
 ```
 
-Дополнительный нейросетевой слой NER (~1 ГБ, CPU): `uv sync --extra ner`, затем `PII_GUARD_NER=1`.
+Дополнительный слой NER (~1 ГБ, CPU): `uv sync --extra ner`, затем явная загрузка
+закреплённого snapshot командой `uv run python scripts/download_benchmark_models.py --model pii`
+и `PII_GUARD_NER=1`. Распознавание работает локально; произвольные Hub ID и код моделей запрещены.
 
 ## 🌍 Глобальная установка
 
@@ -147,6 +149,10 @@ eval-наборе. Все тестовые данные выдуманы.
 ## 🛠️ Разработка
 
 ```bash
-uv sync && uv run pre-commit install
+uv sync
+uv run python scripts/install_gitleaks.py  # загрузка сканера в .cache/ с проверкой SHA-256
+uv run pre-commit install
 uv run ruff check && uv run mypy && uv run pytest
 ```
+
+Правила публикации и сообщения об уязвимостях — в [Security](../SECURITY.md).

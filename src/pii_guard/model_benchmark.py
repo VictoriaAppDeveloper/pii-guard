@@ -27,6 +27,7 @@ from pii_guard.detectors.dual_ner import DualSensitiveDetector, composition_meta
 from pii_guard.detectors.regex import RegexDetector
 from pii_guard.engine.pipeline import Pipeline
 from pii_guard.evaluation import Case, CaseFileError, evaluate, load_cases
+from pii_guard.reporting import validate_report_path, write_report
 from pii_guard.service import mask_all, resolve
 from pii_guard.types import Decision
 
@@ -417,11 +418,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--adapter-dir", type=Path)
     parser.add_argument("--cases", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--include-sensitive", action="store_true", help="write private details under .cache/ only")
     parser.add_argument("--threshold", type=float, default=0.35)
     parser.add_argument("--without-regex", action="store_true")
     parser.add_argument("--composition", choices=("single", "dual-sensitive-v1"), default="single")
     parser.add_argument("--schema", choices=SCHEMA_NAMES, default="production")
     args = parser.parse_args(argv)
+    validate_report_path(args.output, args.include_sensitive)
     try:
         report = run(
             args.backend,
@@ -435,7 +438,6 @@ def main(argv: list[str] | None = None) -> int:
         )
     except (ValueError, OSError) as exc:
         report = {"runtime_error": type(exc).__name__, "error_scope": "preflight", "cases": []}
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    write_report(report, args.output, include_sensitive=args.include_sensitive)
     print(json.dumps(report.get("totals", {"runtime_error": report.get("runtime_error")})))
     return int("runtime_error" in report or report["totals"]["errors"] > 0)

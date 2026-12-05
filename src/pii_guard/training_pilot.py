@@ -17,6 +17,7 @@ from typing import Any
 
 from pii_guard.benchmark_schema import SENSITIVE_DESCRIPTIONS, checkpoint_limits, schema_definition, schema_metadata
 from pii_guard.model_benchmark import ROOT, _model_fingerprints, _peak_rss, configure_offline
+from pii_guard.reporting import validate_report_path, write_report
 
 MAX_TRAIN_BYTES = 32 * 1024 * 1024
 MAX_TRAIN_RECORDS = 10_000
@@ -227,7 +228,6 @@ def run(
     os.environ["WANDB_MODE"] = "disabled"
     os.environ["CUDA_VISIBLE_DEVICES"] = ""
     import torch
-    from gliner2 import GLiNER2
     from gliner2.processor import SamplingConfig, SchemaTransformer
     from gliner2.training.data import InputExample, TrainingDataset
     from gliner2.training.trainer import ExtractorTrainer, TrainingConfig
@@ -235,7 +235,9 @@ def run(
     random.seed(seed)
     torch.manual_seed(seed)
     torch.use_deterministic_algorithms(True)
-    model = GLiNER2.from_pretrained(str(model_dir.resolve()), local_files_only=True, token=False).to("cpu").float()
+    from pii_guard.detectors.model_loading import load_local_model
+
+    model = load_local_model(str(model_dir.resolve())).to("cpu").float()
     sampling = SamplingConfig(
         remove_entities_prob=0, shuffle_entities=False, remove_entity_prob=0, synthetic_entity_label_prob=0
     )
@@ -348,12 +350,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-steps", type=int, default=180)
     parser.add_argument("--max-train-samples", type=int)
     parser.add_argument("--seed", type=int, default=20261116)
+    parser.add_argument("--include-sensitive", action="store_true", help="write private details under .cache/ only")
     args = parser.parse_args(argv)
+    validate_report_path(args.report, args.include_sensitive)
     if args.report.exists():
         raise ValueError("report already exists")
     report = run(args.model_dir, args.train_file, args.output_dir, args.max_steps, args.max_train_samples, args.seed)
-    args.report.parent.mkdir(parents=True, exist_ok=True)
-    with args.report.open("x", encoding="utf-8") as stream:
-        json.dump(report, stream, ensure_ascii=False, indent=2, allow_nan=False)
-        stream.write("\n")
+    write_report(report, args.report, include_sensitive=args.include_sensitive, exclusive=True)
     return 0

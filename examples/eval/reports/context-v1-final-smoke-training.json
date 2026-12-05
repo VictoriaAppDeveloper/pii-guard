@@ -1599,13 +1599,13 @@
     "torch": "2.15.0+cpu",
     "peft": "0.21.2"
   },
-  "base_dir": "/home/vi/pii-guard/.cache/pii-models/multi",
+  "base_dir": "./.cache/pii-models/multi",
   "base_fingerprints_sha256": {
     "config.json": "7449d789b1be1423ce23549c02cc9bd87410d0fdf525a5468dcff4f0341f2986",
     "model.safetensors": "7d982cda9e478d98933854a976f777e75732bce6d9fa54c3ee243562b804b627",
     "tokenizer.json": "a1c7ccb287623cccb7c03150953b6d2a09dd95122933393c9151c3a60095c97e"
   },
-  "train_file": "/home/vi/pii-guard/examples/train/context-v1/train.jsonl",
+  "train_file": "./examples/train/context-v1/train.jsonl",
   "train_sha256": "16e84f5d05f515da1fd5a0a71d3eaa23b92579a5edd163bba6035cdeb99fc2f6",
   "train_records": 288,
   "selected_records": 2,
@@ -1639,7 +1639,7 @@
     "unit": "bytes",
     "scope": "process lifetime high-water mark"
   },
-  "adapter_dir": "/home/vi/pii-guard/.cache/context-v1-final-smoke/final",
+  "adapter_dir": "./.cache/context-v1-final-smoke/final",
   "adapter_fingerprints_sha256": {
     "README.md": "3b6f79e31135bceda43785a52df89320ee00445d46846d3220bcfaa2be278989",
     "adapter_config.json": "3d94c65801b6ca72ab288a188f33122538fbee46dc780b2470b5e3453de48c7b",
