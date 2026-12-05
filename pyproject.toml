@@ -35,7 +35,7 @@ dev = [
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "ruff>=0.17.4",
-    "types-openpyxl>=3.1.5.20261017",
+    "types-openpyxl>=3.1.5.20261122",
 ]
 
 [tool.uv]
