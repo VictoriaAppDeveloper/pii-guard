@@ -20,7 +20,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # Neural NER (GLiNER2 + PyTorch CPU build, ~1 GB with the model).
-ner = ["gliner2[local]>=2.1.0", "torch>=2.6"]
+ner = ["gliner2[local]>=2.2.0", "torch>=2.6"]
 
 [project.scripts]
 pii-guard = "pii_guard.cli:main"
